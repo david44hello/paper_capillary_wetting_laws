@@ -1,0 +1,1180 @@
+\pdfcompresslevel=9
+\pdfobjcompresslevel=3
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{array,graphicx,placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Pressure-Stable 3D Hanging Drops Strictly Beat Tate's 1864 Law and Hydrophobic Cylindrical Pores Obey Path-Independent Wetting-Barrier Bounds},
+  pdfauthor={Dave Goel}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Ha}{\mathcal{H}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\Bo}{\mathrm{Bo}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ez}{\mathbf{e}_z}
+\newcommand{\ee}{\mathbf{e}}
+\newcommand{\nm}{\mathbf{m}_M}
+\newcommand{\ns}{\mathbf{n}_\Sigma}
+\newcommand{\tg}{\mathbf{t}_\Gamma}
+\newcommand{\nuE}{\nu_E}
+\newcommand{\nuS}{\nu_S}
+\newcommand{\Fcap}{\mathcal{F}_{\mathrm{cap}}}
+\newcommand{\Ugrav}{U_{\mathrm{grav}}}
+
+\title[3D Hanging-Drop and Wetting-Barrier Capillary Laws]{Pressure-Stable 3D Hanging Drops Strictly Beat Tate's 1864 Law and Hydrophobic Cylindrical Pores Obey Path-Independent Wetting-Barrier Bounds}
+\author{Dave Goel}
+\subjclass[2020]{Primary 76B45; Secondary 49Q20, 53A10, 35J93}
+\keywords{capillary surfaces, Gauss--Capillary functional, superomniphobic surfaces, Cassie--Wenzel barrier, pendant drops, capillary bridges, contact-angle hysteresis}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25700491}{December 27, 2026, 23:55 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/XLTPZ.CMCLQ}{mathpreprints.org/XLTPZ.CMCLQ}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Equilibrium capillary phenomena---superomniphobic breakthrough, Cassie-to-Wenzel barriers, sessile and pendant drops, capillary bridges, and droplet pinning---obey the three-dimensional Gauss--Capillary functional, yet classical criteria assume axial symmetry, small slopes, or heuristic pathways. We prove five non-perturbative three-dimensional variational and stability theorems without symmetry or small-slope assumptions (with exact regularity and domain hypotheses stated in Theorems~1--5). First, for $C^2$ menisci trapping gas pockets at $p_{\mathrm{top}}>0$ under smooth-facet or two-facet-ridge contact-point admissibility, we prove non-graph overhang necessity ($\sup_\Sigma(\theta_Y^+ + \psi_+) > \pi$), a universal horizontal-projection traction bound ($|(\mathbf{m}_M\cdot\mathbf{e}_z)\,ds| \le d\sigma_{xy}$) giving sharp local Tier~II--III smooth-facet ceilings at $g=0$, and a rigid-transport pore-throat ceiling ($\Delta p \le 2\gamma/R_{\mathrm{throat}}$ at $g=0$ with prescribed liquid and gas reservoirs). Second, at $g=0$ in vertical cylindrical pores $D_0\times(-H,0)$ with hydrophobic floors ($\theta_b\in[\pi/2,\pi]$, proved sharp by a two-wedge counterexample), BV vertical rearrangement, Bregman calibration around a regular pinned meniscus ($\delta_{\mathrm{pin}}\ge 0$), and coarea reduction prove three-dimensional floor-free ($a_B=0$) Cassie uniqueness ($\theta_w\in(\pi/2,\pi]$, $0\le\Delta p<\Delta p_{\mathrm{crit}}$, $d_{\max}<H$), a path-independent one-dimensional Beltrami minimax floor on the three-dimensional nucleation barrier ($\theta_w\in[\pi/2,\pi]$), and conditional strict barrier positivity $\Delta E^\ddagger>0$ under $\theta_w\in(\pi/2,\pi]$, $0\le\Delta p<\Delta p_{\mathrm{crit}}$, $h_C\in W^{1,\infty}$ ($\delta_{\mathrm{pin}}\ge 0$), and positive floor clearance. Third, on homogeneous flat plates with free contact lines (the vertical virial holding pinned or patterned), we prove all-Bond-number three-dimensional sessile equipartition $U_{\mathrm{grav}}=\mathcal{F}_{\mathrm{cap}}-\frac{3}{2}\gamma\int_M(1-\nu_z^2)\,d\mathcal{H}^2<\mathcal{F}_{\mathrm{cap}}$, with $U_{\mathrm{grav}}/\mathcal{F}_{\mathrm{cap}}\to 1$ and $h_{\mathrm{eff}}/h_\infty\to 1$ for fixed-$\theta_Y$ global minimizers as $\mathrm{Bo}\to\infty$. Fourth, for Dirichlet (fixed-contact-line) pressure-stable three-dimensional pendant drops, testing $\phi=z$ cancels gravity against the vertical virial to prove $p_0 V\ge\gamma\int_M|A_M|^2 z^2\,d\mathcal{H}^2>0$ (exact at the $g=0$ hemisphere $\theta=\pi/2$), strictly improving Tate's 1864 law ($A_0>0$); on homogeneous free ceilings we prove exact $2$-to-$1$ duality ($|U_{\mathrm{grav}}|<\frac{1}{2}\mathcal{F}_{\mathrm{cap}}\iff p_0>0$), $p_0>0$ for all $\theta_Y\in[\pi/2,\pi)$, and hydrophobic quadratic ceilings ($g>0$). Fifth, we prove a gravity-included three-dimensional bridge pull-off virial, single-global-volume-constraint $g=0$ Rayleigh--Plateau ceilings (Dirichlet, and flat-plate Neumann under $C^1$ adhesion with $\theta_Y=\pi/2$ and vanishing normal adhesion gradient), sharp flat-plate Furmidge retention bounds ($k\le 1$ over measurable profiles on $\mathbf{e}$-convex footprints; $k_{\mathrm{aff}}=A_0/(wL)$ for endpoint-normalized affine-in-$x$ $\cos\theta(x)$) plus rough-pocket and $g_\perp=0$ narrow-stripe escapes, and a $Y$-periodic finite-perimeter Poisson wetting-energy identity. Sharp-interface numerical benchmarks and comparisons against 94 primary-source experimental records (plus 6 contextual friction pairs) test the theory.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/XLTPZ.CMCLQ}{mathpreprints.org/XLTPZ.CMCLQ} and \href{https://github.com/david44hello/paper_capillary_wetting_laws/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-27, 23:55 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25700491}{doi:10.5281/zenodo.25700491} (latest \href{https://doi.org/10.5281/zenodo.25700490}{25700490}) \textperiodcentered{} \href{https://github.com/david44hello/paper_capillary_wetting_laws/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_capillary_wetting_laws/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction, Standing Notation, and Main Theorems}
+\label{sec:intro}
+
+Capillary free-boundary equilibria govern phenomena spanning natural and engineered superomniphobic coatings \cite{lafuma2003,tuteja2007,tuteja2008,liukim2014,domingues2018,panter2019,wang2019natcomm,geyer2020}, pressure-induced wetting transitions and intrusion--extrusion cycles in nanoporous media \cite{patankar2004,zheng2005,giacomello2012prl,papadopoulos2013,lv2014,tinti2017}, sessile and pendant droplet metrology and stability \cite{tate1864,harkins1919,pitts1974,wente1980,wente1980stab,bostwick2015,lin2017,lecacheux2022}, capillary-bridge adhesion in granular and micro-electro-mechanical systems \cite{willett2000,vogel1987,butt2009,shi2018}, and lateral droplet retention and friction on chemically patterned or rough solids \cite{kawasaki1960,furmidge1962,extrand1995,elsherbini2006,pilat2012,gao2018,tadmor2019,mchale2022,stern2025}. Since Young \cite{young1805} and Gauss, all five domains have been recognized as manifestations of the same three-dimensional Gauss--Capillary variational principle \cite{finn1986,degennes2004,maggi2012}. Substantial mathematical and physical foundations already exist across each subfield: cylindrical capillary-graph existence and Cheeger criteria \cite{concus1974,giusti1978,finn1986,leonardi2018}; three-dimensional critical-pressure and failure-mechanism optimization for superomniphobic textures \cite{tuteja2007,tuteja2008,liukim2014,panter2019}; vertical-fiber subgraph reduction and vertical-deformation pressure identities in capillary wetting \cite{alberti2011} (Proposition~5.10 and \S\S 3.3--3.4) alongside numerical string-method and ansatz studies of Cassie-to-Wenzel barriers \cite{patankar2004,patankar2010,giacomello2012prl,giacomello2012langmuir,amabili2017,wang2023adma} (which can overestimate barriers by hundreds of $k_B T$ \cite{amabili2017}, with curved-meniscus variational minimization explicitly flagged as open \cite{wang2023adma}); $\Gamma$-convergence homogenization of Wenzel and Cassie--Baxter laws \cite{wenzel1936,cassie1944,alberti2005,caffarelli2007,alberti2011}; axial symmetry and stability of pendant and sessile drops \cite{pitts1974,wente1980,wente1980stab,lin2017,lecacheux2022} together with capillary Minkowski and bridge-stability analyses \cite{vogel1987,athanassenas1987,ros1997,wang2019minkowski,jia2023,mei2026,nagy2022}; and boundary-integral and step-profile formulations of Furmidge retention \cite{elsherbini2006,tadmor2019,stern2025}.
+
+Building on these foundations, this paper establishes a unified geometric-variational framework of non-perturbative three-dimensional capillary laws without assuming axial symmetry or small slopes. Our \emph{primary new analytical advances} are (i)~applying vertical-fiber subgraph reduction \cite{alberti2011} (Proposition~5.10(iv)) to the gas complement in finite-depth cylindrical pores with a floor-rebate term and proving its $\theta_b\ge\pi/2$ sharpness via an explicit two-wedge counterexample, then pairing it with exact Bregman calibration around a regular $W^{1,\infty}$ pinned meniscus ($\delta_{\mathrm{pin}}\ge 0$) and Fleming--Rishel coarea reduction to prove 3D floor-free Cassie uniqueness, a 1D minimax barrier floor, and conditional strict barrier positivity $\Delta E^\ddagger>0$ under $\theta_w\in(\pi/2,\pi]$, strict subcriticality $0\le\Delta p<\Delta p_{\mathrm{crit}}$, and positive floor clearance (Theorem~\ref{thm:barrier}); and (ii)~for Dirichlet (fixed-contact-line) pressure-stable pendant drops ($\delta^2\G_{p_0}[\phi]\ge 0$ for all $\phi\in H_0^1(M)$), combining the boundary-vanishing Jacobi test $\phi=z$ with the vertical virial so gravity cancels identically, proving the symmetry-free stability lower bound $p_0 V\ge\gamma\int_M|A_M|^2 z^2\,d\Ha^2>0$ and a strict 3D improvement over Tate's 1864 law (where the $p_0 A_0$ Laplace correction in the static force balance is classical \cite{lecacheux2022}, while the stability-based lower bound on $p_0$ without symmetry is new, complementing axisymmetric Problem~A of \cite{wente1980stab} and arbitrary-curve stability analyses \cite{lin2017}; Theorem~\ref{thm:pendant}A). Our \emph{extensions and syntheses} building on these foundations are (iii)~combining vertical deformation (cf.\ \cite{alberti2011}, Eqs.~(3.6)--(3.9) for fixed-contact-surface minimizers) with horizontal dilation to obtain all-Bond-number sessile equipartition and quantitative $\Bo^{-3/8}$ energy-sandwich convergence for global minimizers at fixed $\theta_Y$, 2-to-1 pendant duality on homogeneous free ceilings, and a pressure-eliminated gravity-included 3D capillary-bridge pull-off identity valid pinned or free (Theorems~\ref{thm:sessile}, \ref{thm:pendant}B, and~\ref{thm:bridge}A, providing symmetry-free derivations valid also for multi-component shared-pressure ensembles, with pinned or chemically patterned 3D drops and bridges outside Wente's connected-homogeneous symmetry class \cite{wente1980} governed specifically by Theorems~\ref{thm:sessile}A, \ref{thm:pendant}A, \ref{thm:pendant}C, and~\ref{thm:bridge}A rather than the homogeneous free-contact-line identities \ref{thm:sessile}B and \ref{thm:pendant}B); (iv)~formulating non-graph 3D overhang necessity, universal horizontal-projection traction ceilings, and rigid-transport pore-throat invariants building on \cite{tuteja2007,liukim2014,panter2019} (Theorem~\ref{thm:omniphobic}); and (v)~synthesizing chord-multiplicity and normalized affine-cosine Furmidge identities (building on the step-profile $k\le 1$ ceiling of \cite{tadmor2019}, Eqs.~(3.10)--(3.14)), exact rough-pocket and translation-invariant periodic narrow-stripe ($g_\perp=0$) fixed-volume pinning escapes, and a direct finite-perimeter Poisson-potential wetting-energy identity complementing \cite{tadmor2019,stern2025,alberti2005,caffarelli2007} (Theorem~\ref{thm:bridge}C--D). Throughout, all detachment and breakthrough ceilings refer to necessary static equilibrium and stability bounds rather than general dynamic detachment thresholds, and we explicitly separate equilibrium identities from stability criteria, equality constructions, and regularity hypotheses.
+
+\subsection{Unified Standing Notation and Conventions}
+\label{subsec:notation}
+
+We work in $\R^3$ with Cartesian coordinates $\mathbf{x}=(x,y,z)$ and upward vertical unit vector $\ez=(0,0,1)$.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Solid substrate and overhang angle:} Let $S\subset\R^3$ be a closed rigid solid with fluid-accessible complement $\Omega=\R^3\setminus S$ and boundary $\Sigma=\partial\Omega=\partial S$, assumed $C^2$ or piecewise-$C^2$ Lipschitz. At every smooth point $\mathbf{x}\in\Sigma$, let $\nuS(\mathbf{x})$ denote the \emph{outward unit normal of the solid $S$ pointing into the fluid $\Omega$} (thus $\nuS=+\ez$ on a flat floor $\{z=0\}$ with fluid above, and $\nuS=-\ez$ on a flat ceiling $\{z=0\}$ with fluid below). Define the \emph{wall overhang angle} $\psi(\mathbf{x})\in[0,\pi]$ by
+  \begin{equation}
+  \label{eq:overhang_def}
+    \nuS(\mathbf{x})\cdot\ez = \cos\psi(\mathbf{x}), \qquad \psi(\mathbf{x})\in[0,\pi].
+  \end{equation}
+  Thus $\psi=0$ is a horizontal floor, $\psi\in(0,\pi/2)$ a sloped non-re-entrant wall, $\psi=\pi/2$ a vertical wall, $\psi\in(\pi/2,\pi)$ a re-entrant overhang, and $\psi=\pi$ a horizontal ceiling/underside. At any point $\mathbf{x}\in\Sigma$ of a piecewise-$C^2$ Lipschitz solid $S$, let $N_S^{\mathrm{Clarke}}(\mathbf{x})$ denote the outward Clarke normal cone of $S$ pointing into $\Omega$, and define the local Clarke maximum overhang angle
+  \begin{equation*}
+    \psi_+(\mathbf{x}) := \sup\big\{\arccos(\nu\cdot\ez) : \nu\in N_S^{\mathrm{Clarke}}(\mathbf{x}),\;|\nu|=1\big\} \in [0,\pi],
+  \end{equation*}
+  which reduces to $\psi(\mathbf{x})$ at smooth points (note that at an inclined 3D ridge, unit normals in $N_S^{\mathrm{Clarke}}(\mathbf{x})$ can attain strictly larger $\psi$ than either adjacent facet alone). Assume $\theta_Y$ extends continuously to the closure of each smooth facet of $\Sigma$ with strictly positive values in $(0,\pi)$ (since modifying $\theta_Y$ on a 1D edge of $\Ha^2$-measure zero leaves $\F$ unchanged, one-sided facet traces govern edge equilibria); at a non-smooth point $\mathbf{x}\in\Sigma$, write $\theta_Y^+(\mathbf{x}):=\limsup_{\Sigma_{\mathrm{smooth}}\ni\mathbf{y}\to\mathbf{x}}\theta_Y(\mathbf{y})\in(0,\pi)$.
+  \item \textbf{Liquid region, free interface, and curvature:} An incompressible liquid occupies a measurable set of finite perimeter $E\subset\Omega$ of volume $V=|E|>0$, surrounded by gas at reference pressure $p_{\mathrm{gas}}=0$. Its free liquid--gas interface is $M=\partial^*E\cap\Omega$ (a $C^2$ surface with piecewise-$C^1$ boundary $\Gamma=\partial M\subset\Sigma$ in classical equilibrium statements), its wetted solid patch is $W=\partial^*E\cap\Sigma$ of area $A_0=|W|$ (or $A_0,A_H$ on two plates in Theorem~\ref{thm:bridge}), and its dry solid patch is $D=\Sigma\setminus W$. On $M$, $\nuE$ is the \emph{outward unit normal of the liquid $E$ pointing into the gas}, with vertical component $\nu_z:=\nuE\cdot\ez$. Our mean-curvature sign convention is
+  \begin{equation}
+  \label{eq:curv_def}
+    H_M := \divg_M \nuE = \kappa_1 + \kappa_2, \qquad |A_M|^2 := \kappa_1^2 + \kappa_2^2, \qquad K_M := \kappa_1\kappa_2,
+  \end{equation}
+  so $H_M=+2/R>0$ on a convex spherical liquid drop of radius $R$. Along $\Gamma=\partial M$, $\tg$ is the unit tangent to $\Gamma$, $\ns$ is the unit vector tangent to $\Sigma$ orthogonal to $\Gamma$ pointing \emph{from wetted solid $W$ into dry solid $D$}, and $\nm$ is the \emph{outward unit conormal of $M$} (tangent to $M$, orthogonal to $\Gamma$, pointing away from $M$ toward $\Sigma$).
+  \item \textbf{Gauss--Capillary functional and equilibrium equations:} Let $\gamma>0$ be the liquid--gas surface tension, $\Delta\rho=\rho_{\mathrm{liq}}-\rho_{\mathrm{gas}}>0$ the density contrast, $\mathbf{g}=-g\ez$ ($g\ge 0$) downward gravity (setting $\ell_c^{-2}:=\Delta\rho g/\gamma\ge 0$ for all $g\ge 0$, with capillary length $\ell_c:=\sqrt{\gamma/(\Delta\rho g)}$ when $g>0$ and $\ell_c^{-2}=0$ when $g=0$, and volume-based Bond number $\Bo:=\Delta\rho g V^{2/3}/\gamma$, related to the equivalent-sphere Bond number $\Bo_R:=\Delta\rho g R_{\mathrm{eq}}^2/\gamma$ with $R_{\mathrm{eq}}=(3V/(4\pi))^{1/3}$ by $\Bo_R=(3/(4\pi))^{2/3}\Bo$), and $\theta_Y(\mathbf{x})\in(0,\pi)$ the intrinsic Young contact angle measured through the liquid, with wetting parameter $\beta(\mathbf{x}):=-\cos\theta_Y(\mathbf{x})\in(-1,1)$. The \emph{three-dimensional Gauss--Capillary free-energy functional} is
+  \begin{equation}
+  \label{eq:gauss_capillary}
+    \F(E) := \underbrace{\gamma\!\left(\Ha^2(\partial^*E\cap\Omega) - \int_{\partial^*E\cap\Sigma}\cos\theta_Y(\mathbf{x})\,d\Ha^2(\mathbf{x})\right)}_{\Fcap(E)} + \underbrace{\Delta\rho g \int_E z\,d\mathbf{x}}_{\Ugrav(E)},
+  \end{equation}
+  with grand-canonical (pressure-controlled) functional $\G_{\Delta p}(E):=\F(E)-\Delta p\,|E|$. By first variation \cite{finn1986,maggi2012} (with boundary regularity on $C^{1,1}$ containers under Lipschitz adhesion established in \cite{dephilippis2015}), a $C^2$ equilibrium surface $M$ with piecewise-$C^1$ contact line $\Gamma$ satisfies the Young--Laplace equation $\gamma H_M(\mathbf{x})=p(\mathbf{x}):=p_0-\Delta\rho g z$ on $M$ (where $p_0=p_{\mathrm{liq}}(0)-p_{\mathrm{gas}}$) and, along a free contact line at smooth points of $\Sigma$, Young's law
+  \begin{equation}
+  \label{eq:young_frame}
+    \nuE\cdot\nuS = \cos\theta_Y, \qquad \nm = \cos\theta_Y\,\ns - \sin\theta_Y\,\nuS, \qquad \nuE = \sin\theta_Y\,\ns + \cos\theta_Y\,\nuS,
+  \end{equation}
+  while along a $C^1$ one-dimensional sharp ridge separating a wetted smooth facet $\Sigma_1$ and a dry smooth facet $\Sigma_2$, Gibbs' one-sided advancing inequality \cite{finn1986,maggi2012} governs contact-line pinning against advancing onto $\Sigma_2$. Throughout, we invoke the surface divergence theorem \cite{simon_gmt,maggi2012}: for every $\mathbf{X}\in C^1(\R^3;\R^3)$,
+  \begin{equation}
+  \label{eq:surf_div}
+    \int_M \divg_M\mathbf{X}\,d\Ha^2 = \int_M H_M(\mathbf{X}\cdot\nuE)\,d\Ha^2 + \oint_\Gamma \mathbf{X}\cdot\nm\,ds.
+  \end{equation}
+  \item \textbf{Stability ensembles:} Because pressure-controlled, fixed-volume, free-contact-line, and multi-component perturbations have distinct second variations, we distinguish three ensembles explicitly:
+  \begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+    \item \emph{Dirichlet (fixed-contact-line) pressure stability} (Theorem~\ref{thm:pendant}A): $\delta^2\G_{p_0}[\phi]\ge 0$ for all normal variations $\phi\in H_0^1(M)$ vanishing on $\Gamma$. This is necessary for pressure-controlled stability of pinned drops (and for fixed-footprint perturbations of free drops). By contrast, on a homogeneous flat ceiling with a \emph{free} contact line, isotropic dilation $\mathbf{x}\mapsto\lambda\mathbf{x}$ gives $G(\lambda):=\G_{p_0}(\lambda E)=\lambda^2\Fcap+\lambda^4\Ugrav-\lambda^3 p_0 V$, where stationarity $G'(1)=0$ yields $G''(1)=-2\Fcap+4\Ugrav=-2\Fcap-4|\Ugrav|<0$; hence no free-contact-line pendant drop on a homogeneous ceiling is pressure-stable against all free-boundary perturbations. Note also that passing the single test $\delta^2\G_{p_0}[z]\ge 0$ is necessary, not sufficient, for Dirichlet pressure stability.
+    \item \emph{Single-global-volume-constraint Dirichlet stability} (Theorems~\ref{thm:pendant}C and~\ref{thm:bridge}B): $\delta^2\F[\phi]\ge 0$ for all $\phi\in H_0^1(M)$ satisfying the single global constraint $\int_M\phi\,d\Ha^2=0$ (connected drop/bridge, or multiple components sharing one liquid reservoir; this excludes disjoint components subject to independent per-component volume constraints, as shown by two disjoint independently constrained pinned cylinders of height $H=2\pi R$, each marginally stable individually yet having union eigenvalue $\lambda_2^{\mathrm{Dir}}=\pi^2/H^2=1/(4R^2)<1/R^2$).
+    \item \emph{Neutral flat-plate ($C^1$ adhesion with $\theta_Y=\pi/2$ and vanishing normal adhesion gradient) Neumann stability} (Theorem~\ref{thm:bridge}B): $\delta^2\F[\phi]\ge 0$ for all $\phi\in H^1(M)$ with $\int_M\phi\,d\Ha^2=0$ on flat plates where $\cos\theta_Y$ is $C^1$ in a neighborhood of $\Gamma_0\cup\Gamma_H$ and satisfies \emph{both} $\theta_Y=\pi/2$ \emph{and} $\partial_{\mathbf{n}_{W_i}}(-\cos\theta_Y)=0$ along $\Gamma_0\cup\Gamma_H$ (for example, homogeneous neutral flat plates $\theta_Y\equiv\pi/2$ near $\Gamma_0\cup\Gamma_H$, or directly imposing the boundary-term-free Neumann quadratic form), so that both the geometric Robin term $\cot\theta_Y\,\mathrm{II}_M(\nm,\nm)$ and the adhesion-gradient Robin term vanish identically \cite{vogel1987,ros1997} (note that mere $C^0$ adhesion with pointwise vanishing normal derivative does not exclude nonzero boundary second variation). Neither condition alone suffices in general: (a)~on flat supports with spatially constant non-neutral $\theta_Y\neq\pi/2$ (zero adhesion gradient), the geometric Robin term survives (e.g., on the unit spherical zone $z\in[-1/2,1/2]$ at $g=0$ with constant $\theta_Y=120^\circ$, horizontal translation gives the mean-zero Jacobi field $\phi=x$ with $\partial_{\nm}x=-x/\sqrt{3}$ on both rims, so the boundary-free quadratic form gives $Q_N[x]=-\frac{1}{\sqrt{3}}\oint_{\partial M}x^2\,ds=-3\pi/4<0$ even though actual translation is neutral); and (b)~on chemically patterned flat plates with $C^1$ adhesion, pointwise $\theta_Y=90^\circ$ along $\Gamma_i$ alone fails: on a unit cylinder of height $H=3\pi/2>\pi$ ($z\in[-L,L]$, $L=3\pi/4$) at $g=0$ with radial adhesion $-\cos\theta_Y(r)=\tanh((r^2-1)/2)$, $\theta_Y(1)=90^\circ$ yet $\partial_r(-\cos\theta_Y)(1)=+1$ adds a stabilizing Robin term $+\int_{\partial M}\phi^2\,ds$ to $Q[\phi]$; decomposing into Fourier modes $e^{im\theta}$, every $|m|\ge 1$ mode has $m^2-1\ge 0$ and thus $Q\ge 0$, odd $m=0$ modes solve $\tan(kL)=-k$ with smallest positive root $k=1$ ($\lambda_{\mathrm{odd},1}=1$, attained by $\sin z$), and constrained even $m=0$ modes ($\int_{-L}^L u\,dz=0$) solve $f_{\mathrm{even}}(k):=\cos(kL)-(k+\frac{1}{kL})\sin(kL)=0$, which satisfies $f_{\mathrm{even}}(k)<0$ strictly on $(0,1]$ (since $\tan x>x$ on $(0,\pi/2)$ and $\cos x\le 0<\sin x$ on $[\pi/2,3\pi/4]$), proving $\lambda_{\mathrm{even},1}>1$ and hence $Q[\phi]\ge 0$ on the entire constrained space.
+  \end{enumerate}
+\end{itemize}
+
+\subsection{Statement of Main Theorems}
+\label{subsec:theorems}
+
+\begin{theorem}[3D Omniphobic Overhang Necessity, Projection Elimination, and Pore-Throat Ceilings]
+\label{thm:omniphobic}
+Let $\Sigma=\partial\Omega$ be a $C^2$ or piecewise-$C^2$ Lipschitz textured substrate whose Young angle $\theta_Y$ extends continuously to the closure of each smooth facet with values in $(0,\pi)$ (upper trace $\theta_Y^+(\mathbf{x})\in(0,\pi)$) and local Clarke maximum overhang angle $\psi_+(\mathbf{x})\in[0,\pi]$. Let $M=\partial E\cap\Omega$ be a $C^2$ equilibrium Cassie--Baxter meniscus of arbitrary 3D topology (no graph, symmetry, or connectedness assumptions) with piecewise-$C^1$ contact line $\Gamma=\partial M\subset\Sigma$ separating a pressurized liquid $E$ from a gas region $V_{\mathrm{air}}=\Omega\setminus\overline{E}$. In parts \textup{(1A)}--\textup{(1B)}, assume $V_{\mathrm{air}}$ is a bounded or laterally periodic trapped gas pocket whose upper height $z_{\max}:=\sup_{\overline{V_{\mathrm{air}}}} z<\infty$ is attained, with $p_{\mathrm{top}}:=p_0-\Delta\rho g z_{\max}>0$ (in particular $\Delta p>0$ when $g=0$). In part \textup{(1C)}, let $g=0$ and allow $(E,V_{\mathrm{air}})$ of locally finite perimeter inside any fluid-accessible pore cell or open domain $U\subset\Omega$, permitting unbounded open liquid and gas reservoirs.
+\begin{enumerate}[label=\textup{(1\Alph*)},leftmargin=2.4em,itemsep=2pt]
+  \item \textbf{3D Non-Graph Overhang Necessity:} Assume that if $z_{\max}$ is attained at a contact point $\mathbf{x}_*\in\Gamma\cap\{z=z_{\max}\}$, then $\mathbf{x}_*$ lies either on a smooth facet of $\Sigma$ (with a free contact line satisfying Young's law, excluding externally fixed smooth pins) or on a $C^1$ one-dimensional ridge separating one locally wetted smooth facet $\Sigma_1$ ($\Sigma_1\cap B_r(\mathbf{x}_*)\subset W$) and one locally dry smooth facet $\Sigma_2$ ($\Sigma_2\cap B_r(\mathbf{x}_*)\subset D$, excluding multi-facet substrate vertices) where unilateral advancing variations onto $\Sigma_2$ are admissible (Gibbs' advancing inequality), $\Gamma$ is $C^1$ at $\mathbf{x}_*$, and $M$ satisfies an interior-sphere condition at $\mathbf{x}_*$ (excluding sharp inward polygon vertices of $\Gamma$). Then necessarily
+  \begin{equation}
+  \label{eq:thm1a}
+    \sup_{\mathbf{x}\in\Sigma}\big(\theta_Y^+(\mathbf{x}) + \psi_+(\mathbf{x})\big) > \pi.
+  \end{equation}
+  In the separate zero-pressure case ($p_{\mathrm{top}}=0, g=0$), if every connected component of $M$ has nonempty contact line on $\Sigma$ (excluding a boundaryless laterally periodic flat sheet floating strictly inside $\Omega$) and the same maximizing-contact-point admissibility hypothesis holds whenever $z_{\max}$ is attained on $\Gamma\cap\{z=z_{\max}\}$ (dispensing only with the Hopf interior-sphere condition when $p_{\mathrm{top}}=0$; if $z_{\max}$ is attained at an interior point of a connected component $M_0\subset M$, the strong maximum principle forces $M_0\subset\{z=z_{\max}\}$, so every boundary point of $M_0$ lies at $z_{\max}$ and any admissible smooth-facet or two-facet-ridge contact point on $\partial M_0$ suffices), then $\sup_\Sigma(\theta_Y^++\psi_+)\ge\pi$. In particular, under this contact-point regularity, for any wetting liquid ($\sup_\Sigma\theta_Y^+\le\pi/2$), no non-re-entrant 3D substrate ($\sup_\Sigma\psi_+\le\pi/2$) can sustain any positive pressure $p_{\mathrm{top}}>0$ regardless of roughness amplitude or multi-scale hierarchy; and as $\sup_\Sigma\theta_Y^+\to 0^+$, full overhang $\sup_\Sigma\psi_+\to\pi$ is necessary.
+  \item \textbf{Horizontal-Projection Ceiling and Three-Tier Classification ($g=0$, $\Delta p>0$):} Let $d\sigma_{xy}:=\sqrt{1-(\tg\cdot\ez)^2}\,ds$ be the horizontal projected arc-length element along $\Gamma$ and $A_{\mathrm{proj}}(M):=-\int_M(\nuE\cdot\ez)\,d\Ha^2$ the signed horizontal projected area of $M$. If $E$ fills the top inlet above a periodic or bounded pore cell $U$ (interpreted relative to the cell $U$ when an exterior liquid reservoir above the inlet is held fixed), then
+  \begin{equation}
+  \label{eq:thm1b_force}
+    \Delta p\,A_{\mathrm{proj}}(M) = \gamma\oint_\Gamma (\nm\cdot\ez)\,ds,
+  \end{equation}
+  with zero contribution from 0D corner vertices. Purely from orthogonality $\nm\perp\tg$, the universal pointwise projection inequality
+  \begin{equation}
+  \label{eq:thm1b_proj}
+    |(\nm\cdot\ez)\,ds| \le d\sigma_{xy}, \qquad\text{with }(\sin\psi\sin\phi)^2 + \big(\cos^2\psi+\sin^2\psi\cos^2\phi\big) \equiv 1\text{ on }\Sigma_{\mathrm{smooth}},
+  \end{equation}
+  holds along every piecewise-$C^1$ contact line (smooth facets and 1D pinned ridges alike), capping vertical capillary traction pointwise by the horizontal projected arc-length element $\gamma\,d\sigma_{xy}$ rather than unprojected 3D arc length $ds$ (so vertical length proliferation along $\Gamma$ can never raise the global vertical force ceiling above $\gamma\int_\Gamma d\sigma_{xy}$, giving $\Delta p\le\frac{\gamma}{A_{\mathrm{proj}}(M)}\int_\Gamma d\sigma_{xy}$ whenever $A_{\mathrm{proj}}(M)>0$). Along smooth free-contact-line segments of $\Gamma\subset\Sigma_{\mathrm{smooth}}$, decomposing $\ez=(\sin\psi\sin\phi)\tg - (\sin\psi\cos\phi)\ns + (\cos\psi)\nuS$ in the orthonormal frame $\{\tg,\ns,\nuS\}$ with $c:=-\cos\psi$ and $u:=-\ns\cdot\ez=\sin\psi\cos\phi$ (so $d\sigma_{xy}/ds=\sqrt{c^2+u^2}$) separates the global Theorem~\ref{thm:omniphobic}(1A) obstruction from local smooth-facet traction regimes for wetting liquids $\theta_Y(\mathbf{x})\in(0,\pi/2)$:
+  \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+    \item \emph{Global Tier I obstruction (non-re-entrant substrates, $\sup_\Sigma\psi_+\le\pi/2$):} By Theorem~\ref{thm:omniphobic}(1A) (under its contact-point regularity), no equilibrium with $\Delta p>0$ exists ($\Delta p_{\max}\equiv 0$).
+    \item \emph{Local Tier II bound (smooth singly re-entrant overhanging segments, $\psi\in(\pi/2,\pi]$ so $c>0$, with wetted solid above or level with dry solid along $\Gamma$, i.e., $u=-\ns\cdot\ez\ge 0$):} Here $d\sigma_{xy}/ds=\sqrt{c^2+u^2}\ge c>0$ strictly and $(\nm\cdot\ez)\,ds=(c\sin\theta_Y-u\cos\theta_Y)\,ds\le\sin\theta_Y(\mathbf{x})\,d\sigma_{xy}$, with equality iff $u=0$ (either a horizontal underside $\psi=\pi$, or a steepest-slope non-vertical contact line $\phi=\pm\pi/2$ with $\ns\cdot\ez=0$ on an overhanging wall $\psi\in(\pi/2,\pi)$). When $A_{\mathrm{proj}}(M)>0$ and every segment of $\Gamma$ is smooth Tier~II, $\Delta p\le\frac{\gamma}{A_{\mathrm{proj}}(M)}\int_\Gamma\sin\theta_Y(\mathbf{x})\,d\sigma_{xy}$, vanishing linearly as $\sup_\Gamma\theta_Y\to 0^+$ along any family with uniformly bounded projected perimeter-to-area ratio $\frac{1}{A_{\mathrm{proj}}(M)}\int_\Gamma d\sigma_{xy}$.
+    \item \emph{Local Tier III bound (smooth doubly re-entrant lip segments, $\psi\in[\pi/2,\pi]$ so $c\ge 0$, where dry solid lies above or level with wetted solid along $\Gamma$, i.e., $v:=\ns\cdot\ez=-u\ge 0$):} In unnormalized differential form (valid even along vertical contact-line segments $c=v=0$, where both sides vanish identically), $(\nm\cdot\ez)\,ds=(c\sin\theta_Y+v\cos\theta_Y)\,ds\le\sqrt{c^2+v^2}\,ds=d\sigma_{xy}$. Wherever $c^2+v^2>0$, dividing yields $(\nm\cdot\ez)/(d\sigma_{xy}/ds)=(c\sin\theta_Y+v\cos\theta_Y)/\sqrt{c^2+v^2}\le 1$, recovering $\cos\theta_Y\to 1$ on a horizontal contact line along a vertical inner lip ($c=0,v=1$ \cite{liukim2014}) and attaining exact equality for every $\theta_Y\in(0,\pi/2)$ at $v/c=\cot\theta_Y$ (while on 1D pinned ridges, the universal projection bound $|(\nm\cdot\ez)\,ds|\le d\sigma_{xy}$ holds directly).
+  \end{itemize}
+  \item \textbf{Rigid-Transport Comparison Ceiling, Pure Pore-Throat Invariant, and Weighted Equilibrium Quotient ($g=0$):} Let $U\subset\Omega$ be a fluid-accessible pore cell (so $\overline{K_t}\subset U$ implies strict clearance from $\Sigma=\partial\Omega$), with $(E,V_{\mathrm{air}})$ of locally finite perimeter separated inside $U$ by the $C^2$ equilibrium interface $M=\partial E\cap\Omega$. Given $(E,V_{\mathrm{air}})$ in $U$, let $\mathcal{T}(U;E,V_{\mathrm{air}})$ denote the family of comparison bodies $K\subset\R^3$ with $H_{\max}(K):=\max_{\partial K}H_{\partial K}>0$ of either of two types: (a)~any smooth \emph{compact} body $K\subset\R^3$ transported by a continuous family of rigid motions $\{R_t\}_{t\in[0,1]}\subset SE(3)$ such that $K_t:=R_t(K)$ satisfies (i)~$\overline{K_t}\subset U$ (strict interior clearance from $\Sigma$) for all $t\in[0,1]$, (ii)~$K_0\subset\operatorname{int}(E)\cap U$, and (iii)~$K_1\cap V_{\mathrm{air}}\neq\emptyset$; or (b)~whenever $(U,E,V_{\mathrm{air}})$ are all invariant under a translation symmetry $Y$ (a 1D line or 2D lattice with compact quotient cross-section, such as a 2D slit invariant along $\mathbf{e}_0$), any smooth $Y$-periodic cylinder $K$ whose quotient $K/Y\subset\R^3/Y$ is compact, transported by a continuous family $\{R_t\}_{t\in[0,1]}\subset SE(3)$ of \emph{$Y$-preserving} rigid motions (leaving the symmetry subgroup $Y$ invariant so $K_t/Y$ varies continuously as a compact subset of $\R^3/Y$) satisfying $\overline{K_t/Y}\subset U/Y$ for all $t\in[0,1]$, $K_0/Y\subset\operatorname{int}(E/Y)\cap(U/Y)$, and $(K_1/Y)\cap(V_{\mathrm{air}}/Y)\neq\emptyset$. Set $R_{\mathrm{touch}}(U;E,V_{\mathrm{air}}):=\sup\{R>0:B_R\in\mathcal{T}(U;E,V_{\mathrm{air}})\}$ (with the standard conventions $\inf\emptyset=+\infty$ and $\sup\emptyset=0$, so empty transport families yield vacuous $+\infty$ upper bounds). If in addition $E$ contains a prescribed liquid feed reservoir $\mathcal{R}_L\subset\operatorname{int}(E)\cap U$ and $V_{\mathrm{air}}$ contains a prescribed gas plastron reservoir $\mathcal{R}_G\subset V_{\mathrm{air}}\cap U$ (also $Y$-invariant in case~(b)), let $\mathcal{T}_{\mathrm{throat}}(U;\mathcal{R}_L,\mathcal{R}_G)$ be the purely geometric subclass of bodies $K$ rigidly transportable inside $U$ (strictly away from $\Sigma$, preserving $Y$ in case~(b)) from $K_0\subset\mathcal{R}_L$ to $K_1\subset\mathcal{R}_G$, with pure pore-throat invariant radius $R_{\mathrm{throat}}(U;\mathcal{R}_L,\mathcal{R}_G):=\sup\{R>0:B_R\in\mathcal{T}_{\mathrm{throat}}(U;\mathcal{R}_L,\mathcal{R}_G)\}$ (independent of the meniscus position). Then $\mathcal{T}_{\mathrm{throat}}\subseteq\mathcal{T}$, $R_{\mathrm{throat}}\le R_{\mathrm{touch}}$, and for all $\theta_Y\in(0,\pi)$ and all 3D topologies (including doubly re-entrant pores),
+  \begin{equation}
+  \label{eq:thm1c}
+    \Delta p \le \gamma\inf_{K\in\mathcal{T}(U;E,V_{\mathrm{air}})} H_{\max}(K) \le \gamma\inf_{K\in\mathcal{T}_{\mathrm{throat}}(U;\mathcal{R}_L,\mathcal{R}_G)} H_{\max}(K) \le \frac{2\gamma}{R_{\mathrm{throat}}(U;\mathcal{R}_L,\mathcal{R}_G)},
+  \end{equation}
+  with $\Delta p\le 2\gamma/R_{\mathrm{touch}}(U;E,V_{\mathrm{air}})$ also holding unconditionally (noting that without prescribed reservoirs, $R_{\mathrm{touch}}$ depends on the pocket location---for instance, closed-bottom pores with $\theta_Y>3\pi/4$ can trap Concus--Finn corner pockets at arbitrarily high $\Delta p$ with shrinking $R_{\mathrm{touch}}=O(\gamma/\Delta p)$). The ball ceiling $2\gamma/R_{\mathrm{throat}}$ is sharp for every $\theta_Y\in(0,\pi)$ on the unbounded separating doubly re-entrant bevelled-ridge plate
+  \begin{equation*}
+    S_{\mathrm{DR}}:=\Big\{(r,z)\in\R^3:\, r\ge R_{\mathrm{throat}},\;-t+\min\!\big((r-R_{\mathrm{throat}})\cot\beta,\,\tfrac{t}{2}\big)\le z\le 0\Big\} \qquad (t>0)
+  \end{equation*}
+  in fluid domain $U=\R^3\setminus S_{\mathrm{DR}}$ with bevel wedge angle $0<\beta\le\min(\theta_Y,\pi/2)$ (taking $\beta=\pi/2$ horizontal underside when $\theta_Y>\pi/2$, or $0<\beta<\min(\theta_Y,\pi/2)$ when $\theta_Y\le\pi/2$ for strict pinning margins everywhere), feed reservoir $\mathcal{R}_L=\{z>0\}$, and open gas reservoir $\mathcal{R}_G=\{z<-t-R_{\mathrm{throat}}\}$: $S_{\mathrm{DR}}$ contains the unbroken infinite slab $\{r\ge R_{\mathrm{throat}},-t/2\le z\le 0\}$ blocking every ball of radius $a>R_{\mathrm{throat}}$ across $\{z=-t/4\}$, while every ball $B_a(0,0,z_c)$ of radius $a<R_{\mathrm{throat}}$ clears $S_{\mathrm{DR}}$ by $\ge R_{\mathrm{throat}}-a>0$, so $R_{\mathrm{throat}}(U;\mathcal{R}_L,\mathcal{R}_G)=R_{\mathrm{throat}}$ identically; meanwhile the lower hemispherical meniscus pinned at $\{r=R_{\mathrm{throat}},z=-t\}$ separates $\mathcal{R}_L$ from $\mathcal{R}_G$, satisfies Gibbs' bilateral pinning inequalities (receding margin $1+\cos\theta_Y>0$, advancing margin $\cos\beta-\cos\theta_Y\ge 0$, strict when $\beta<\theta_Y$), and attains $\Delta p=2\gamma/R_{\mathrm{throat}}$. (By contrast, for an acute smooth optimal lip $\psi_{\mathrm{lip}}=\pi/2+\theta_Y$ with $\theta_Y<\pi/2$, the lip protrudes into the hemisphere-concentric ball $B_{R_{\mathrm{contact}}}(O)$ near an equatorial contact point $\mathbf{q}$, so that concentric ball does not clear the lip; that smooth lip realizes equality in the local Tier~III projected traction bound $\Delta p=2\gamma/R_{\mathrm{contact}}$ without identifying $R_{\mathrm{contact}}$ with $R_{\mathrm{throat}}$.) The comparison infimum is likewise sharp on 2D slits of width $w$ (approached via slit-axis-preserving translations of strictly interior circular cylinders of radii $r\uparrow w/2$, giving limiting infimum $2\gamma/w$ attained by the semicircular meniscus). Moreover, for any admissible finite-perimeter air pocket $A\subset U$ with $0<|A|<\infty$ preserving the liquid trace on the entire artificial open boundary $\partial U\cap\Omega$ ($\Ha^2(\partial^*A\cap(\partial U\cap\Omega))=0$, reducing to top-inlet trace preservation in a closed-bottom pore), define the individual quotient and renormalized grand-potential excess relative to the full-liquid state $U$ by
+  \begin{align*}
+    Q(A) &:= \frac{\gamma}{|A|}\!\left(-\int_{\partial^*A\cap\Sigma}\cos\theta_Y\,d\Ha^2 - \Ha^2(\partial^*A\cap U)\right), \\
+    \Delta\G_A &:= |A|\big(\Delta p - Q(A)\big), \qquad \Delta p_{\mathrm{eq}}(U,\theta_Y) := \sup_A Q(A).
+  \end{align*}
+  Whenever $U$ has finite volume, finite solid boundary area, and finite perimeter (including its artificial open boundary $\partial U\cap\Omega$), $\Delta\G_A=\G_{\Delta p}(U\setminus A)-\G_{\Delta p}(U)$ identically; unconditionally, $\Delta\G_A\le 0\iff\Delta p\le Q(A)$ for each specified competitor $A$. Hence an energetically preferred Cassie competitor ($\Delta\G_A<0$) exists whenever $\Delta p<\Delta p_{\mathrm{eq}}$ (without asserting existence of an equilibrium minimizer), the full-liquid Wenzel state strictly beats every admissible Cassie competitor ($\Delta\G_A>0$) whenever $\Delta p>\Delta p_{\mathrm{eq}}$, and at $\Delta p=\Delta p_{\mathrm{eq}}$ a zero-excess competitor ($\Delta\G_A=0$) exists iff the supremum is attained.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Path-Independent 3D Cassie-to-Wenzel Nucleation Barrier Lower Bound]
+\label{thm:barrier}
+Let $D_0\subset\R^2$ be a bounded connected Lipschitz pore cross-section (or connected Lipschitz periodic pillar-complement cell $Y\setminus S_0\subset\T^2$), and let $U:=D_0\times(-H,0)$ be a vertical cylindrical pore of depth $H>0$ with open liquid inlet $\Gamma_{\mathrm{top}}:=D_0\times\{0\}$, vertical sidewall $\Sigma_{\mathrm{wall}}:=\partial D_0\times(-H,0)$, and horizontal floor $\Sigma_{\mathrm{bot}}:=D_0\times\{-H\}$. Let $\theta_w\in(0,\pi]$ and $\theta_b\in[\pi/2,\pi]$ (with $\beta_w:=-\cos\theta_w\in(-1,1]$ and hydrophobic floor $\beta_b:=-\cos\theta_b\in[0,1]$; part \textup{(2A)} holds for all $\theta_w\in(0,\pi]$, while parts \textup{(2B)} and \textup{(2C)} further assume hydrophobic sidewalls $\theta_w\in(\pi/2,\pi]$ and $\theta_w\in[\pi/2,\pi]$, respectively). For any finite-perimeter intrusion $E\subset U$, define the excess grand-canonical energy relative to the flat Cassie state ($E=\emptyset$) at $g=0$ and $\Delta p\ge 0$ by
+\begin{equation}
+\label{eq:deltaG}
+  \Delta\G(E) := \gamma\Big[\Ha^2(\partial^*E\cap U) - \Ha^2(\partial^*E\cap\Gamma_{\mathrm{top}}) + \beta_w\Ha^2(\partial^*E\cap\Sigma_{\mathrm{wall}}) + \beta_b\Ha^2(\partial^*E\cap\Sigma_{\mathrm{bot}})\Big] - \Delta p\,|E|.
+\end{equation}
+Let $h(x,y):=\int_{-H}^0\mathbf{1}_E(x,y,z)\,dz\in[0,H]$ be the vertical fiber height, $E^*:=\{-h(x,y)<z<0\}$ its vertical rearrangement, $a_B:=|\{h=H\}|$ the rearranged floor-contact area, and define the 2D weighted isoperimetric profile and critical pressures
+\begin{align*}
+  \Phi_{D_0,\beta_w}(a) &:= \inf_{\substack{F\subset D_0\\|F|=a}}\!\big(\Ha^1(\partial^*F\cap D_0)+\beta_w\Ha^1(\partial^*F\cap\partial D_0)\big), \\
+  \Delta p_{\mathrm{crit}}^{\mathrm{mean}} &:= \frac{\gamma\beta_w\Ha^1(\partial D_0)}{|D_0|}, \qquad \Delta p_{\mathrm{crit}} := \gamma\inf_{0<a\le|D_0|}\frac{\Phi_{D_0,\beta_w}(a)}{a} \le \Delta p_{\mathrm{crit}}^{\mathrm{mean}}.
+\end{align*}
+\begin{enumerate}[label=\textup{(2\Alph*)},leftmargin=2.4em,itemsep=2pt]
+  \item \textbf{3D-to-2D BV Vertical Rearrangement (Sharp Floor Hypothesis $\theta_b\in[\pi/2,\pi]$, Arbitrary $\theta_w\in(0,\pi]$):} Applying vertical subgraph reduction \cite{alberti2011} (Proposition~5.10(iv)) to the gas complement $U\setminus E$ in finite-depth cylindrical pores (proved directly below for self-containedness and equality rigidity), for every finite-perimeter $E\subset U$ (arbitrary non-graph overhangs, handles, or disconnected pockets), $h\in BV(D_0;[0,H])$, $|E^*|=|E|$, and
+  \begin{equation}
+  \label{eq:thm2a}
+  \begin{aligned}
+    \Delta\G(E) \ge \Delta\G(E^*) &= \gamma\!\left[\int_{\{0<h<H\}}\!\big(\sqrt{1+|\nabla h|^2}-1\big)\,dx\,dy + |D^s h|(D_0) + \beta_w\int_{\partial D_0}h\,d\Ha^1\right] \\
+    &\quad - \gamma(1-\beta_b)\,a_B - \Delta p\int_{D_0}h\,dx\,dy.
+  \end{aligned}
+  \end{equation}
+  Moreover, $\theta_b\ge\pi/2$ is sharp and necessary for the universal vertical rearrangement inequality $\Delta\G(E)\ge\Delta\G(E^*)$ over all cylindrical pores $D_0\times(-H,0)$: for every hydrophilic floor $\theta_b\in[0,\pi/2)$ (and any $\theta_w\in(0,\pi]$), an explicit two-wedge intrusion in a rectangular pore satisfies $\Delta\G(E)<\Delta\G(E^*)$.
+  \item \textbf{Exact Bregman Calibration and 3D Floor-Free Global Uniqueness of the Bulged Cassie State ($\theta_w\in(\pi/2,\pi]$):} Suppose $0\le\Delta p<\Delta p_{\mathrm{crit}}$ (so $\Delta p_{\mathrm{crit}}>0$ and $\beta_w>0$), and suppose there exists a regular pinned Cassie equilibrium $h_C\in C^2(D_0)\cap C(\overline{D_0})$ satisfying $h_C=0$ on $\partial D_0$, $\divg\mathbf{q}_C=-\Delta p/\gamma$ for $\mathbf{q}_C:=\nabla h_C/\sqrt{1+|\nabla h_C|^2}$, maximum sag $d_{\max}:=\max_{\overline{D_0}}h_C<H$, and nonnegative Gibbs margin $\delta_{\mathrm{pin}}:=\beta_w+[\mathbf{q}_C\cdot\mathbf{n}]\ge 0$ $\Ha^1$-a.e.\ on the Lipschitz boundary $\partial D_0$ (in the sense of Anzellotti's weak normal trace $[\mathbf{q}_C\cdot\mathbf{n}]\in L^\infty(\partial D_0;\Ha^1)$). (This explicit pinning hypothesis holds on a disk of radius $R$ across the strict subcritical range $0\le\Delta p<2\gamma\beta_w/R=\Delta p_{\mathrm{crit}}^{\mathrm{mean}}$ with $h_C\in W^{1,\infty}(B_R)$ provided $d_{\max}<H$---and at the critical endpoint $\Delta p=2\gamma\beta_w/R$ in $C^2(B_R)\cap C(\overline{B_R})$ provided $d_{\max}<H$---via the spherical cap, and on smooth strictly convex domains at sufficiently small $\Delta p$; on non-circular domains at larger $\Delta p$, re-entrant corners with $\beta_w<1$, or asymmetric multiply connected domains such as thin annuli, equal-height Dirichlet pinning with $\delta_{\mathrm{pin}}\ge 0$ need not hold under subcriticality alone.) With $E_C:=\{-h_C<z<0\}$, every finite-perimeter $E\subset U$ obeys
+  \begin{equation}
+  \label{eq:thm2b}
+    \Delta\G(E)-\Delta\G(E_C) \ge \gamma\,\B_{h_C}(h) + \gamma\int_{\partial D_0}\delta_{\mathrm{pin}}\,h\,d\Ha^1 - \gamma(1-\beta_b)\,a_B,
+  \end{equation}
+  where $\B_{h_C}(h):=\int_{D_0}(\sqrt{1+|\nabla h|^2}-\sqrt{1+|\nabla h_C|^2}-\mathbf{q}_C\cdot(\nabla h-\nabla h_C))\,dx\,dy + \int_{D_0}(1-\mathbf{q}_C\cdot\nu_{D^s h})\,d|D^s h|\ge 0$ vanishes iff $\nabla h=\nabla h_C$ a.e.\ and $D^s h=0$ (i.e., $h-h_C$ is constant on connected $D_0$). Since $\int_{\partial D_0}\delta_{\mathrm{pin}}\,d\Ha^1=(\Delta p_{\mathrm{crit}}^{\mathrm{mean}}-\Delta p)|D_0|/\gamma>0$, the full floor-free excess $\mathcal{J}(h)-\mathcal{J}(h_C):=\gamma\B_{h_C}(h)+\gamma\int_{\partial D_0}\delta_{\mathrm{pin}}\,h\,d\Ha^1\ge 0$ vanishes iff $h=h_C$ a.e., and equality in Eq.~\eqref{eq:thm2a} further forces $E=E_C$ up to a 3D Lebesgue-null set; thus $E_C$ is the unique global minimizer of $\Delta\G$ among all \emph{floor-free} 3D intrusions---defined throughout Theorem~\ref{thm:barrier} by the rearranged full-fiber condition $a_B:=|\{h=H\}|=0$ (which can differ from literal absence of bottom contact before rearrangement). If additionally $h_C\in W^{1,\infty}(D_0)$ with $M_C:=\|\nabla h_C\|_{L^\infty(D_0)}<\infty$, then with $\kappa_C:=(2(1+M_C^2)^{3/2})^{-1}$ and $w:=(h-h_C)_+$,
+  \begin{equation}
+  \label{eq:thm2b_breg}
+    \B_{h_C}(h) \ge \kappa_C\!\left[\int_{D_0}\big(\sqrt{1+|\nabla w|^2}-1\big)\,dx\,dy + |D^s w|(D_0)\right].
+  \end{equation}
+  \item \textbf{1D Coarea Beltrami Minimax Floor ($\theta_w\in[\pi/2,\pi]$) and Separate Conditional Strict Positivity $\Delta E^\ddagger>0$ ($\theta_w\in(\pi/2,\pi]$):} Let $a(s):=|\{h>s\}|$ ($s\in(0,H)$) be the non-increasing distribution function of $h$, with $a(H^-)=a_B=|\{h=H\}|$. Then
+  \begin{equation}
+  \label{eq:thm2c_1d}
+  \begin{aligned}
+    \Delta\G(E) \ge \mathcal{J}_{1\mathrm{D}}[a] &:= \gamma\int_0^H\!\Big(\sqrt{a'(s)^2+\Phi_{D_0,\beta_w}(a(s))^2}+a'(s)\Big)\,ds \\
+    &\quad - \Delta p\int_0^H a(s)\,ds - \gamma(1-\beta_b)a(H^-).
+  \end{aligned}
+  \end{equation}
+  \emph{(i) Arbitrary-reference 1D minimax inequality:} For any reference state $E_C\subset U$ of volume $v_C$ (in particular $E_C=\{-h_C<z<0\}$ under (2B), or the flat meniscus $E_C=\emptyset$, $v_C=0$, $\Delta\G(E_C)=0$ at the neutral-wall endpoint $\theta_w=\pi/2$, $\Delta p=0$ where $\Delta p_{\mathrm{crit}}=0$) and every $L^1(U)$-continuous 3D transition pathway $\{E_t\}_{t\in[0,1]}$ from $E_0=E_C$ to $E_1=U$ (volume $V_U=H|D_0|$), the 3D mountain-pass barrier $\Delta E^\ddagger:=\inf_{\{E_t\}}\sup_{t\in[0,1]}(\Delta\G(E_t)-\Delta\G(E_C))$ satisfies the analytical 1D Beltrami minimax floor
+  \begin{equation}
+  \label{eq:thm2c_minimax}
+    \Delta E^\ddagger \ge \Delta E^\ddagger_{\mathrm{1D,minimax}} := \sup_{v\in[v_C,V_U]}\!\left(\inf_{\substack{a\text{ non-incr.\ on }[0,H]\\0\le a\le|D_0|,\;\int_0^H a=v}}\mathcal{J}_{1\mathrm{D}}[a] - \Delta\G(E_C)\right).
+  \end{equation}
+  \emph{(ii) Regular pinned-reference strict barrier positivity:} Separately, under the standing hypotheses of (2B) ($\theta_w\in(\pi/2,\pi]$, strict subcriticality $0\le\Delta p<\Delta p_{\mathrm{crit}}$, and regular pinned $h_C$ with $\delta_{\mathrm{pin}}\ge 0$) together with $h_C\in W^{1,\infty}(D_0)$ and positive clearance $\delta_0:=H-d_{\max}>0$, letting $c_{\mathrm{rel}}>0$ be the unweighted 2D relative isoperimetric constant of $D_0$, setting $\rho_*:=\min\big(\frac{\delta_0}{4}|D_0|,\,\frac{c_{\mathrm{rel}}^2\delta_0^3}{32},\,\frac{(\sqrt{2}-1)^2\kappa_C^2 c_{\mathrm{rel}}^2\delta_0^3}{16(1-\beta_b)^2},\,V_U-v_C\big)$ (omitting the third argument when $\beta_b=1$) enforces on the entire $L^1$-sphere $\mathcal{S}_{\rho_*}:=\{\|h-h_C\|_{L^1(D_0)}=\rho_*\}$ the $|D_0|$-independent dominance
+  \begin{equation}
+  \label{eq:thm2c_fing}
+    \B_{h_C}(h) \ge \frac{\sqrt{2}-1}{2}\,\kappa_C c_{\mathrm{rel}}\delta_0\sqrt{a_B} \ge 2(1-\beta_b)\,a_B, \qquad \Delta\G(E)-\Delta\G(E_C) \ge \frac{1}{2}\big(\mathcal{J}(h)-\mathcal{J}(h_C)\big),
+  \end{equation}
+  which proves strict barrier positivity $\Delta E^\ddagger>0$ by $L^1$-lower semicontinuity of $\mathcal{J}$ and floor-free uniqueness of $h_C$. Uniform vertical shifts $h=h_C+\Delta z$ ($0<\Delta z<\delta_0$) satisfy $\B_{h_C}(h)=0$ and exact depinning cost $\Delta E_{\mathrm{depin}}=(\Delta p_{\mathrm{crit}}^{\mathrm{mean}}-\Delta p)|D_0|\Delta z$, whereas an explicit three-stage logarithmic-dimple path to $U$ shows that shallow-pore sagging barriers can vanish as $o(\gamma\delta_0^2)$ as $\delta_0\to 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[3D Sessile-Drop Gravitational--Capillary Equipartition Law and All-Bond-Number Bounds]
+\label{thm:sessile}
+Let $E\subset\{z>0\}$ be a bounded $C^2$ equilibrium 3D sessile drop of volume $V=|E|>0$ resting on the flat plane $\Sigma=\{z=0\}$ under downward gravity $\mathbf{g}=-g\ez$ ($g\ge 0$, arbitrary $\Bo\in[0,\infty)$, no symmetry assumptions), with free surface $M$, wetted footprint $W$ of area $A_0=|W|$, piecewise-$C^1$ contact line $\Gamma=\partial W$, base pressure jump $p_0$, and $\Ugrav(E)=\Delta\rho g V\bar{z}\ge 0$.
+\begin{enumerate}[label=\textup{(3\Alph*)},leftmargin=2.4em,itemsep=2pt]
+  \item \textbf{Substrate-Independent Vertical Virial:} Whether $\Gamma$ is pinned on an arbitrary non-circular pad $W$ or free on an arbitrarily chemically patterned substrate $\theta_Y(x,y)$,
+  \begin{equation}
+  \label{eq:thm3a}
+    p_0 V = \gamma\int_M (1-\nu_z^2)\,d\Ha^2 + 2\Ugrav(E).
+  \end{equation}
+  \item \textbf{Exact All-Bond-Number Equipartition and Global Energy Sandwich (Homogeneous Flat Plate, Free Contact Line):} If $\theta_Y\in(0,\pi)$ is constant and $\Gamma$ is free (noting that every connected regular such equilibrium is axisymmetric by Wente's Theorem~1.1 \cite{wente1980}, whereas the virial proof below requires no symmetry and also holds for multi-component shared-pressure ensembles), then
+  \begin{equation}
+  \label{eq:thm3b}
+    p_0 V = 2\gamma\int_M \nu_z^2\,d\Ha^2 - 2\gamma\cos\theta_Y\,A_0, \qquad \Ugrav(E) = \Fcap(E) - \frac{3}{2}\gamma\int_M(1-\nu_z^2)\,d\Ha^2 < \Fcap(E).
+  \end{equation}
+  At $\Bo=0$, Eq.~\eqref{eq:thm3b} reduces to the exact identity $\Fcap(E)=\frac{3}{2}\gamma\int_M(1-\nu_z^2)\,d\Ha^2$, satisfied identically by spherical caps for all $\theta_Y\in(0,\pi)$. Moreover, at $g=0$ the global energy minimizer satisfies the exact Winterbottom equality $\F(E_{\min}(V))=\F(E_{\mathrm{cap}})=\gamma c_{\mathrm{cap}}(\theta_Y)V^{2/3}$, while for every $g>0$ ($\Bo>0$), with $E_{\mathrm{cyl}}$ the circular cylinder of volume $V$ and thickness $h_\infty:=2\ell_c\sin(\theta_Y/2)$,
+  \begin{equation}
+  \label{eq:thm3b_sandwich}
+    \max\!\left(\gamma c_{\mathrm{cap}}(\theta_Y)V^{2/3},\; \sqrt{2\gamma\Delta\rho g(1-\cos\theta_Y)}\,V\right) \le \F(E_{\min}(V)) \le \min\big(\F(E_{\mathrm{cap}}),\,\F(E_{\mathrm{cyl}})\big),
+  \end{equation}
+  where $c_{\mathrm{cap}}(\theta_Y):=[9\pi(2-3\cos\theta_Y+\cos^3\theta_Y)]^{1/3}$ is the exact 3D Winterbottom constant \cite{winterbottom1967,maggi2012}, the second lower bound equals $2\gamma\sin(\theta_Y/2)V/\ell_c$ for $g>0$, and both lower bounds are asymptotically exact (ratio $\to 1$) as $\Bo\to 0^+$ and $\Bo\to\infty$, respectively, at fixed $\theta_Y$. In particular, for global minimizers $E_{\min}(V)$ at fixed $\theta_Y$ as $\Bo\to\infty$, the energy sandwich forces asymptotic equipartition $\Ugrav(E_{\min})/\Fcap(E_{\min})=1-O(\Bo^{-3/8})\to 1$ together with relative puddle-thickness convergence $h_{\mathrm{eff}}/h_\infty=1+O(\Bo^{-3/8})\to 1$, where $A_{\mathrm{proj}}(E_{\min}):=|\{(x,y)\in\R^2:\int_0^\infty\mathbf{1}_{E_{\min}}(x,y,z)\,dz>0\}|$ denotes the nonnegative horizontal projected support area of $E_{\min}$ (distinct from the signed area $A_{\mathrm{proj}}(M)$ of Theorem~\ref{thm:omniphobic}B), $h_{\mathrm{eff}}:=V/A_{\mathrm{proj}}(E_{\min})$, and $h_\infty=2\ell_c\sin(\theta_Y/2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[3D Non-Axisymmetric Pendant-Drop Stability--Virial Duality and Strict Improvement over Tate's 1864 Law]
+\label{thm:pendant}
+Let $E\subset\{z<0\}$ be a bounded $C^2$ equilibrium 3D pendant drop of volume $V=|E|>0$ hanging under downward gravity $\mathbf{g}=-g\ez$ ($g\ge 0$) from the horizontal ceiling $\Sigma=\{z=0\}$ with arbitrary non-axisymmetric wetted patch $W$ of positive area $A_0=|W|>0$ and perimeter $P_0=\Ha^1(\Gamma)$, ceiling pressure jump $p_0$, center-of-mass depth $\bar{h}:=\frac{1}{V}\int_E|z|\,d\mathbf{x}>0$, and $|\Ugrav(E)|=\Delta\rho g V\bar{h}\ge 0$.
+\begin{enumerate}[label=\textup{(4\Alph*)},leftmargin=2.4em,itemsep=2pt]
+  \item \textbf{Universal Dirichlet Pressure-Stability Law, Zero Suction, and Strict 3D Tate Improvement (Pinned or Free, All $\theta_Y(\mathbf{x})\in(0,\pi)$):} If $E$ is Dirichlet (fixed-contact-line) pressure-stable ($\delta^2\G_{p_0}[\phi]\ge 0$ for all $\phi\in H_0^1(M)$), then without symmetry or homogeneity assumptions:
+  \begin{align}
+  \label{eq:thm4a_stab}
+    \frac{2V\bar{h}}{\ell_c^2} + \int_M|A_M|^2 z^2\,d\Ha^2 &\le \int_M(1-\nu_z^2)\,d\Ha^2 \le |M| - \frac{A_0^2}{|M|}, \\
+  \label{eq:thm4a_p0}
+    p_0 V &\ge \gamma\int_M|A_M|^2 z^2\,d\Ha^2 > 0, \\
+  \label{eq:thm4a_tate}
+    \Delta\rho g V &\le \gamma\oint_\Gamma\sin\theta(s)\,ds - \frac{\gamma A_0}{V}\int_M|A_M|^2 z^2\,d\Ha^2 < \gamma P_0.
+  \end{align}
+  Thus no Dirichlet pressure-stable 3D pendant drop can sustain ceiling suction ($p_0\le 0$), and Eq.~\eqref{eq:thm4a_p0} attains exact equality at the zero-gravity hemispherical pressure-stability bifurcation ($\theta=\pi/2$). (Whereas the $p_0 A_0$ Laplace correction in the vertical balance Eq.~\eqref{eq:tate_suction} is classical \cite{lecacheux2022}, Eq.~\eqref{eq:thm4a_p0} provides a non-axisymmetric stability-based lower bound on $p_0$, extending axisymmetric Problem~A of \cite{wente1980stab} and complementing arbitrary-pin stability analyses \cite{lin2017}.)
+  \item \textbf{Exact 2-to-1 Sessile-vs-Pendant Duality and Hydrophobic Quadratic Ceilings (Homogeneous Ceiling, Free Contact Line):} If $\theta_Y\in(0,\pi)$ is constant and $\Gamma$ is free (connected regular equilibria being axisymmetric by \cite{wente1980}, with the virial proof holding symmetry-free and for multi-component shared-pressure ensembles), then every equilibrium pendant drop satisfies
+  \begin{equation}
+  \label{eq:thm4b_dual}
+    p_0 V = 2\gamma\int_M\nu_z^2\,d\Ha^2 - 2\gamma\cos\theta_Y\,A_0, \qquad |\Ugrav(E)| = \frac{1}{2}\Fcap(E) - \frac{3}{4}p_0 V,
+  \end{equation}
+  so $|\Ugrav(E)|<\frac{1}{2}\Fcap(E)\iff p_0>0$. Hence $|\Ugrav|<\frac{1}{2}\Fcap$ holds both for every Dirichlet pressure-stable 3D pendant drop on a homogeneous ceiling with a free contact line at any $\theta_Y\in(0,\pi)$ and for every free-contact-line equilibrium pendant drop on any hydrophobic homogeneous ceiling $\theta_Y\in[\pi/2,\pi)$ (whereas volume-controlled hydrophilic suction drops with $p_0<0$ can violate it). Moreover, for every equilibrium drop with $\theta_Y\in[\pi/2,\pi)$ and $g>0$,
+  \begin{align}
+  \label{eq:thm4b_quad}
+    V &\le \frac{\ell_c^2\sin\theta_Y P_0}{2}\!\left(1+\sqrt{1-\frac{8A_0^2(-\cos\theta_Y+A_0/|M|)}{\ell_c^2\sin^2\theta_Y P_0^2}}\right) < \ell_c^2\sin\theta_Y P_0, \\
+  \label{eq:thm4b_hyd}
+    \frac{A_0}{P_0} &\le \frac{\ell_c\sin\theta_Y}{\sqrt{8(-\cos\theta_Y+A_0/|M|)}}.
+  \end{align}
+  \item \textbf{Single-Global-Volume-Constraint 3D Stability Ceilings (Pinned or Free):} If $\delta^2\F[\phi]\ge 0$ for all $\phi\in H_0^1(M)$ satisfying the single global constraint $\int_M\phi\,d\Ha^2=0$, then with $c:=\int_M z^2\,d\Ha^2/\int_M z\,d\Ha^2<0$, $(\bar{x},\bar{y}):=\int_M(x,y)z\,d\Ha^2/\int_M z\,d\Ha^2$, and $r_\perp^2:=(x-\bar{x})^2+(y-\bar{y})^2$,
+  \begin{equation}
+  \label{eq:thm4c_pinch}
+    \int_M(2z-c)^2(1-\nu_z^2)\,d\Ha^2 \ge \int_M|A_M|^2 z^2(z-c)^2\,d\Ha^2 - \frac{1}{\ell_c^2}\int_E 2z(z-c)(2z-c)\,d\mathbf{x},
+  \end{equation}
+  \begin{equation}
+  \label{eq:thm4c_tilt}
+    \int_M\!\big(|\nabla_M((x-\bar{x})z)|^2+|\nabla_M((y-\bar{y})z)|^2\big)\,d\Ha^2 \ge \int_M|A_M|^2 r_\perp^2 z^2\,d\Ha^2 + \frac{2}{\ell_c^2}\int_E r_\perp^2|z|\,d\mathbf{x}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[3D Capillary-Bridge Virial Law, Stability Ceilings, Pinning Decomposition, and Finite-Drop Homogenization Sandwich]
+\label{thm:bridge}
+\leavevmode
+\begin{enumerate}[label=\textup{(5\Alph*)},leftmargin=2.4em,itemsep=2pt]
+  \item \textbf{Gravity-Included 3D Capillary-Bridge Pull-Off Identity and Sufficient Attraction/Repulsion Conditions:} Let $E\subset\R^2\times(0,H)$ be a bounded $C^2$ equilibrium 3D capillary bridge (arbitrary non-circular or multi-component footprints $W_0\subset\{z=0\},W_H\subset\{z=H\}$ of areas $A_0,A_H$, with boundaries $\Gamma_i=\partial W_i$, in-plane outward normals $\mathbf{n}_{W_i}$, and local contact angles $\theta_i(s)\in(0,\pi)$ for $i\in\{0,H\}$, either pinned or free) between horizontal plates under gravity $\mathbf{g}=-g\ez$ ($g\ge 0$). Let $F_{\mathrm{top}}$ be the downward pull on the top plate, $F_{\mathrm{bot}}=F_{\mathrm{top}}-\Delta\rho g V$ the upward pull on the bottom plate, $\bar{F}:=\frac{1}{2}(F_{\mathrm{top}}+F_{\mathrm{bot}})$, and $B_i:=\frac{\gamma}{2}\oint_{\Gamma_i}\cos\theta_i(s)(\mathbf{x}_\perp\cdot\mathbf{n}_{W_i})\,ds$ ($\mathbf{x}_\perp=(x,y,0)$). Then
+  \begin{equation}
+  \label{eq:thm5a}
+    H F_{\mathrm{top}} = B_0 + B_H + \frac{\gamma}{2}\int_M(1-3\nu_z^2)\,d\Ha^2 + \Delta\rho g V\bar{z},
+  \end{equation}
+  and $H\bar{F}$ replaces $\bar{z}$ by $\bar{z}-H/2$ (note that by horizontal force balance $\oint_{\Gamma_0}\cos\theta_0\,\mathbf{n}_{W_0}\,ds+\oint_{\Gamma_H}\cos\theta_H\,\mathbf{n}_{W_H}\,ds=\mathbf{0}$, the sum $B_0+B_H$ is invariant under horizontal origin shifts even though each $B_i$ individually is not). On homogeneous plates with free contact lines ($\theta_0,\theta_H\in(0,\pi)$ constant), $B_0+B_H=\gamma(\cos\theta_0 A_0+\cos\theta_H A_H)$ identically; at $g=0$ ($F_{\mathrm{pull}}=F_{\mathrm{top}}=F_{\mathrm{bot}}$), if $\theta_0,\theta_H\in[\pi/2,\pi)$ and $|M|<2(|\cos\theta_0|A_0+|\cos\theta_H|A_H)$, then $F_{\mathrm{pull}}<0$ (strictly repulsive), while if $\theta_0,\theta_H\in(0,\pi/2]$ and $|\nu_z|\le 1/\sqrt{3}$ on $M$, then $F_{\mathrm{pull}}\ge\frac{\gamma}{H}(\cos\theta_0 A_0+\cos\theta_H A_H)\ge 0$ (nonnegative, and strictly attractive whenever $\cos\theta_0 A_0+\cos\theta_H A_H>0$).
+  \item \textbf{3D Non-Axisymmetric Rayleigh--Plateau Stability Ceilings ($g=0$, Single Global Volume Constraint):} For any bounded 3D equilibrium bridge with $H_M=p_0/\gamma=\mathrm{const}$ that is Dirichlet-stable under a single global volume constraint ($\delta^2\F[\phi]\ge 0$ for all $\phi\in H_0^1(M)$ with $\int_M\phi\,d\Ha^2=0$), letting $\lambda_2^{\mathrm{Dir}}(M)$ be the second Dirichlet eigenvalue of $-\Delta_M$:
+  \begin{equation}
+  \label{eq:thm5b}
+    \lambda_2^{\mathrm{Dir}}(M) \ge \inf_M |A_M|^2 \ge \frac{p_0^2}{2\gamma^2}, \qquad \text{and if } K_M\le 0\text{ on }M,\quad \lambda_2^{\mathrm{Dir}}(M)\ge\frac{p_0^2}{\gamma^2},
+  \end{equation}
+  attaining exact equality in the $K_M\le 0$ bound at the pinned Rayleigh--Plateau cylinder limit $H=2\pi R$ (while the general $p_0^2/(2\gamma^2)$ bound is strict there). If the plates are flat with $C^1$ adhesion $\cos\theta_Y\in C^1$ in a neighborhood of $\Gamma_0\cup\Gamma_H$ satisfying $\theta_0=\theta_H=\pi/2$ and $\partial_{\mathbf{n}_{W_i}}(-\cos\theta_Y)=0$ along $\Gamma_0\cup\Gamma_H$ (e.g., homogeneous neutral flat plates $\theta_Y\equiv\pi/2$ near $\Gamma_0\cup\Gamma_H$, or directly imposing the boundary-term-free Neumann quadratic form so the free-contact-line Robin boundary term vanishes identically) with free contact lines and single-global-volume-constraint Neumann stability, then with $c:=\frac{1}{|M|}\int_M\cos(\pi z/H)\,d\Ha^2$,
+  \begin{equation}
+  \label{eq:thm5b_neu}
+    \frac{\pi^2}{H^2}\int_M\sin^2\!\left(\frac{\pi z}{H}\right)(1-\nu_z^2)\,d\Ha^2 \ge \int_M|A_M|^2\left(\cos\!\left(\frac{\pi z}{H}\right)-c\right)^2 d\Ha^2,
+  \end{equation}
+  attaining exact equality at the Athanassenas--Vogel cylinder ceiling $H=\pi R=(\pi V)^{1/3}$ \cite{athanassenas1987,vogel1987}.
+  \item \textbf{3D Rough/Patterned Lateral Pinning Decomposition, Furmidge Bounds, and Escape Mechanisms:} For a bounded $C^2$ equilibrium drop $E$ on any piecewise-$C^2$ 3D substrate $\Sigma$ under tilted body force $\mathbf{g}=g_\parallel\ee - g_\perp\ez$ (with horizontal unit vector $\ee\perp\ez$, $p(\mathbf{x})=p_0+\Delta\rho\,\mathbf{g}\cdot\mathbf{x}$, and lateral weight $F_\parallel=\Delta\rho V g_\parallel$),
+  \begin{equation}
+  \label{eq:thm5c}
+  \begin{aligned}
+    F_\parallel &= -\gamma\oint_\Gamma (\nm\cdot\ee)\,ds - \int_W p(\mathbf{x})(\nuS\cdot\ee)\,d\Ha^2 \\
+    &= -\gamma\oint_\Gamma\big(\cos\theta(s)(\ns\cdot\ee)-\sin\theta(s)(\nuS\cdot\ee)\big)\,ds - \int_W p(\mathbf{x})(\nuS\cdot\ee)\,d\Ha^2,
+  \end{aligned}
+  \end{equation}
+  where the first equality holds for any bounded equilibrium drop with piecewise-$C^1$ contact line $\Gamma$ (smooth facets and 1D ridges alike; boundedness ensures integrability of the hydrostatic wall traction $p(\mathbf{x})(\nuS\cdot\ee)$ on $W$), and the second equality holds along smooth contact-line segments $\Gamma\subset\Sigma_{\mathrm{smooth}}$ with actual local contact angle $\theta(s)\in(0,\pi)$ (reducing to $\theta_Y$ on smooth free lines and satisfying $\theta(s)\in[\theta_R,\theta_A]$ on hysteretic/pinned lines). On a flat plate ($\nuS=\ez$) with positive hysteresis $\theta_R<\theta_A$, $\theta(s)\in[\theta_R,\theta_A]$, lateral width $w$, longitudinal span $L$, Furmidge retention factor $k:=F_\parallel/[\gamma w(\cos\theta_R-\cos\theta_A)]$, and chord multiplicity $N(y)\ge 0$ along $\ee$ over the lateral projection of $W$: $F_\parallel\le\gamma(\cos\theta_R-\cos\theta_A)\int_0^w N(y)\,dy$, giving $k\le 1$ on every $\ee$-convex footprint ($N(y)\equiv 1$ on $(0,w)$); this upper bound is sharp over admissible measurable contact-angle profiles $\theta(s)\in[\theta_R,\theta_A]$ (attained by the piecewise-constant monotonic step assignment $\theta=\theta_A$ on the advancing front and $\theta=\theta_R$ on the receding rear \cite{tadmor2019} Eqs.~(3.10)--(3.14), \cite{stern2025}, while $C^2$ equilibrium realization of the discontinuous step on a circular footprint is not proved here). By contrast, any admissible affine-in-$x$ cosine profile $\cos\theta(x)=a-bx$ with $0\le b\le(\cos\theta_R-\cos\theta_A)/L$ satisfies $k=b A_0/[w(\cos\theta_R-\cos\theta_A)]\le A_0/(wL)$; in particular, the endpoint-normalized affine profile $\cos\theta(x)=\cos\theta_R-(\cos\theta_R-\cos\theta_A)(x-x_{\min})/L$ traversing the full prescribed hysteresis interval $[\cos\theta_A,\cos\theta_R]$ satisfies the exact Green's-theorem identity $k_{\mathrm{aff}}=A_0/(wL)$ ($\pi/4$ for circles and axis-aligned ellipses, $1/2$ for axis-aligned diamonds and for triangles having an edge parallel or perpendicular to $\ee$ onto which the opposite vertex projects orthogonally). No universal fixed-volume capillary bound on $F_\parallel/(\gamma V^{1/3})$ holds on rough substrates (an exact 3D planar-meniscus equilibrium inside a tilted rectangular pocket with $\theta_Y=\pi/2$ walls supports arbitrary $F_\parallel/(\gamma V^{1/3})\to\infty$ via $-\int_W p(\nuS\cdot\ee)\,d\Ha^2$ even as $\gamma\to 0$); likewise, under purely lateral body force ($g_\perp=0$, e.g., a vertical plate) on a flat narrow hydrophilic stripe of width $a$ perpendicular to $\ee$ with $0<\theta_R<\theta_A<\pi/2$ and a Gibbs-admissible chemical contrast at the stripe edges (surrounding dry exterior more hydrophobic than $\theta_A$, assuming the prescribed hysteresis interval $[\theta_R,\theta_A]$ is binding at depinning), a unique exact 2D translation-invariant graph equilibrium rivulet exists at critical body force $\Delta\rho g_{\parallel,\mathrm{crit}}/\gamma=F_\parallel/(\gamma V)=B_*(\theta_R,\theta_A)/a^2=\Theta(a^{-2})\to\infty$ as $a\to 0$ (giving at fixed total volume $V$ and periodic length $L_y=V/(\tilde{A}_* a^2)$ the diverging retention $F_\parallel/(\gamma V^{1/3})=\Theta(V^{2/3}/a^2)\to\infty$).
+  \item \textbf{Non-Asymptotic Finite-Drop Wenzel and Cassie--Baxter Poisson-Potential Identity:} On a flat plate carrying a $Y$-periodic chemical pattern $\theta_Y(x,y)$ with cell mean $\cos\theta_{\mathrm{CB}}:=\frac{1}{|Y|}\int_Y\cos\theta_Y\,dA$, homogenized functional $\F_{\mathrm{CB}}(E):=\gamma(\Ha^2(\partial^*E\cap\{z>0\})-\cos\theta_{\mathrm{CB}}|W|)+\Delta\rho g\int_E z\,d\mathbf{x}$, and periodic Poisson vector field $\mathbf{w}=\nabla\phi\in L^\infty(Y;\R^2)$ solving $\divg\mathbf{w}=\cos\theta_Y-\cos\theta_{\mathrm{CB}}$, every finite-perimeter drop $E\subset\{z>0\}$ with finite gravitational first moment ($\int_E z\,d\mathbf{x}<\infty$, automatically satisfied by any bounded drop $E$) whose wetted footprint $W\subset\R^2$ is bounded with finite 2D perimeter ($\Ha^1(\partial^*W)<\infty$) and measure-theoretic outward unit normal $\mathbf{n}_{\partial^*W}$ obeys
+  \begin{equation}
+  \label{eq:thm5d}
+  \begin{aligned}
+    \F(E) - \F_{\mathrm{CB}}(E) &= \Fcap(E) - \Fcap^{\mathrm{CB}}(E) = -\gamma\oint_{\partial^*W}\mathbf{w}\cdot\mathbf{n}_{\partial^*W}\,ds \\
+    &\implies \big|\F(E)-\F_{\mathrm{CB}}(E)\big| \le \gamma\|\mathbf{w}\|_{L^\infty}\Ha^1(\partial^*W),
+  \end{aligned}
+  \end{equation}
+  with the identical boundary-integral identity $\Ha^2(\Sigma_D)-r_0|D|=\oint_{\partial^*D}\mathbf{w}_r\cdot\mathbf{n}_{\partial^*D}\,ds$ and bound $\big|\Ha^2(\Sigma_D)-r_0|D|\big|\le\|\mathbf{w}_r\|_{L^\infty}\Ha^1(\partial^*D)$ for $Y$-periodic Lipschitz rough graphs $z=h(x,y)$ ($h\in W^{1,\infty}(\T^2)$) with surface $\Sigma_D:=\{(x,y,h(x,y)):(x,y)\in D\}$ and roughness $r_0:=\frac{1}{|Y|}\int_Y\sqrt{1+|\nabla h|^2}\,dA$ over any bounded finite-perimeter projected domain $D\subset\R^2$ ($\Ha^1(\partial^*D)<\infty$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[!htbp]
+\centering
+\caption{Summary of the five exact three-dimensional Gauss--Capillary laws, their exact equality or sharp attainment regimes, and their hypotheses.}
+\label{tab:overview}
+\scriptsize
+\renewcommand{\arraystretch}{0.88}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{4.0cm} @{}}
+\toprule
+\textbf{Theorem} & \textbf{Core 3D Exact Law} & \textbf{Exact Equality / Sharp Attainment} & \textbf{Hypotheses and Limitations} \\
+\midrule
+Theorem~\ref{thm:omniphobic} & $\sup_\Sigma(\theta_Y^++\psi_+)>\pi$; $|(\nm\cdot\ez)\,ds|\le d\sigma_{xy}$; $\Delta p\le 2\gamma/R_{\mathrm{throat}}$ ($g=0$) & Conical pore $\theta_Y+\psi\downarrow\pi$ (horizontal $\nm\cdot\ez=-\sin(\theta_Y+\psi)$); local smooth Tier III lip $v/c=\cot\theta_Y$ ($\theta_Y<\pi/2$, $2\gamma/R_{\mathrm{contact}}$); unbounded DR separating plate $S_{\mathrm{DR}}$ ($0<\beta\le\min(\theta_Y,\pi/2)$, $2\gamma/R_{\mathrm{throat}}$), 2D slit (infimum $r\uparrow w/2$) & Positive facet-closure traces, $p_{\mathrm{top}}>0$ (or $p_{\mathrm{top}}=g=0$, nonempty contact per component, maximizing-contact admissibility at $z_{\max}$ for $\ge\pi$), attained $z_{\max}$ \& smooth free / 2-facet-ridge advancing interior-sphere at $\mathbf{x}_*\in\Gamma$; $g=0$ (1B--C), $A_{\mathrm{proj}}>0$ (1B); open-reservoir $C^2$ separating meniscus, locally finite perimeter, \& compact $SE(3)$ or $Y$-preserving periodic rigid transport (1C); renormalized $\Delta\G_A$ ($0<|A|<\infty$, open-boundary trace fixed; finite perimeter of $U$ for unrenormalized difference); closed-cavity gas adds $P_{\mathrm{gas}}-P_{\mathrm{atm}}$ \\
+Theorem~\ref{thm:barrier} & $\Delta\G(E)\ge\Delta\G(E^*)\ge\mathcal{J}_{1\mathrm{D}}[a]$; $\B_{h_C}(h)\ge\kappa_C[\int_{D_0}(\sqrt{1+|\nabla w|^2}-1)+|D^s w|(D_0)]$; $\Delta E^\ddagger>0$ ($g=0$) & Floor-free 3D minimizer $E_C$; uniform depinning shift $h_C+\Delta z$ & $g=0$; vertical cylinder; $\theta_b\ge\pi/2$ sharp for Eq.~\eqref{eq:thm2a} (2-wedge); $\theta_w\in(\pi/2,\pi]$, strict $0\le\Delta p<\Delta p_{\mathrm{crit}}$, regular $W^{1,\infty}$ pinned $h_C$ with $\delta_{\mathrm{pin}}\ge 0$ \& $\delta_0>0$ \\
+Theorem~\ref{thm:sessile} & $\Ugrav=\Fcap-\frac{3}{2}\gamma\int_M(1-\nu_z^2)\,d\Ha^2<\Fcap$; all-$\Bo$ energy sandwich & Spherical cap ($\Bo=0$); global minimizers at fixed $\theta_Y$ ($\Bo\to\infty$, ratio $\to 1$, $h_{\mathrm{eff}}/h_\infty\to 1$) & Homogeneous flat plate \& free contact line for (3B); (3A) holds pinned/patterned \\
+Theorem~\ref{thm:pendant} & $p_0V\ge\gamma\int_M|A_M|^2 z^2\,d\Ha^2>0$; $|\Ugrav|=\frac{1}{2}\Fcap-\frac{3}{4}p_0V$; strict Tate ceiling & Exact equality at $g=0$ hemispherical bifurcation $\theta=\pi/2$ & Dirichlet fixed-CL pressure stability for (4A); free homogeneous ceiling for (4B) ($g>0$ for quadratic ceilings); single global volume constraint for (4C) \\
+Theorem~\ref{thm:bridge} & $HF_{\mathrm{top}}=B_0+B_H+\frac{\gamma}{2}\int_M(1-3\nu_z^2)\,d\Ha^2+\Delta\rho gV\bar{z}$; $k\le 1$, $k_{\mathrm{aff}}=A_0/(wL)$ & Cylinders, $g=0$ Delaunay bridges, pinned $H=2\pi R$ ($K_M\le 0$), free $H=\pi R$, measurable step profile $k=1$, endpoint-normalized affine ellipse $\pi/4$ & Pinned or free plates (5A; $B_i=\gamma\cos\theta_i A_i$ on free homogeneous plates); $g=0$ \& single global volume constraint (5B; flat plates with $C^1$ adhesion near $\Gamma_0\cup\Gamma_H$, $\theta_Y=\pi/2$ and vanishing normal adhesion gradient for free Neumann); bounded drop (5C Eq.~\eqref{eq:thm5c}), flat plate, $\ee$-convexity, $\theta(s)\in[\theta_R,\theta_A]$ \& $\theta_R<\theta_A$ (full-range endpoint-normalized affine $\cos\theta(x)$ for $k_{\mathrm{aff}}$, translation-invariant periodic stripe with $g_\perp=0$ and varying $L_y$ for $B_*$); $Y$-periodic, finite $\int_E z$ \& bounded finite-perimeter footprint (5D) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proof of Theorem~\ref{thm:omniphobic}: 3D Overhang Necessity, Projection Elimination, and Pore-Throat Ceilings}
+\label{sec:proof1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:omniphobic}]
+\textbf{Step 1.1 (Overhang necessity, 1A).} By hypothesis (or compactness of $\overline{V_{\mathrm{air}}}\cap\{z\ge z_{\max}-1\}$ modulo lateral periodicity), $z$ attains its global maximum $z_{\max}$ at some $\mathbf{x}_*\in\overline{V_{\mathrm{air}}}$. Because $p(\mathbf{x})=p_0-\Delta\rho g z$ is non-increasing in $z$, every $\mathbf{x}\in M$ satisfies $\gamma H_M(\mathbf{x})=p(\mathbf{x})\ge p_{\mathrm{top}}>0$. Since $\partial V_{\mathrm{air}}=M\cup\Gamma\cup\operatorname{int}_\Sigma(D)$, exactly three cases arise:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Case 1 ($\mathbf{x}_*\in M$):} Near $\mathbf{x}_*$, $M$ separates $V_{\mathrm{air}}\subset\{z\le z_{\max}\}$ below from $E$ above and is tangent from below to $\Pi_*:=\{z=z_{\max}\}$. Representing $M$ locally as $z=u(x,y)\le z_{\max}$ with $u(x_*,y_*)=z_{\max}$, $\nabla u(x_*,y_*)=\mathbf{0}$, and $D^2 u(x_*,y_*)\preceq 0$, the downward unit normal into $V_{\mathrm{air}}$ is $\nuE=(\nabla u,-1)/\sqrt{1+|\nabla u|^2}$, giving $H_M(\mathbf{x}_*)=\divg_M\nuE(\mathbf{x}_*)=\Delta u(x_*,y_*)\le 0$, contradicting $\gamma H_M(\mathbf{x}_*)=p_{\mathrm{top}}>0$. (In the separate zero-pressure case $p_{\mathrm{top}}=0, g=0$, the strong elliptic maximum principle \cite{gilbarg2001} forces the connected component $M_0$ containing $\mathbf{x}_*$ to lie in $\Pi_*$; because every connected component of $M$ meets $\Sigma$, $\partial M_0\subset\Gamma\cap\Pi_*$ is nonempty, so every boundary point of $M_0$ attains $z_{\max}$ and Case~2 applies at an admissible maximizing contact point on $\partial M_0$ with $\phi_2=\psi_2$, without needing the Hopf lemma.)
+  \item \emph{Case 2 ($\mathbf{x}_*\in\Gamma=\partial M\subset\Sigma$):} By hypothesis, $\mathbf{x}_*$ lies either on a smooth facet of $\Sigma$ (with a free contact line satisfying Young's law) or on a $C^1$ one-dimensional ridge separating one locally wetted smooth facet $\Sigma_1$ ($\Sigma_1\cap B_r(\mathbf{x}_*)\subset W$) and one locally dry smooth facet $\Sigma_2$ ($\Sigma_2\cap B_r(\mathbf{x}_*)\subset D$) where advancing variations onto $\Sigma_2$ are admissible. Let $\nu_2$ be the outward unit normal of $S$ on $\Sigma_2$ at $\mathbf{x}_*$ (with overhang angle $\psi_2:=\arccos(\nu_2\cdot\ez)\le\psi_+(\mathbf{x}_*)$), $\theta_{Y,2}:=\lim_{\Sigma_2\ni\mathbf{y}\to\mathbf{x}_*}\theta_Y(\mathbf{y})\in(0,\theta_Y^+(\mathbf{x}_*)]$ the dry-side Young angle trace, and $\mathbf{n}_2\perp\tg(\mathbf{x}_*)$ the unit tangent to $\Sigma_2$ pointing into $D$. Because $\Gamma\subset\{z\le z_{\max}\}$ is $C^1$ at $\mathbf{x}_*$, $\tg(\mathbf{x}_*)\cdot\ez=0$, so $\ez\in\operatorname{span}\{\mathbf{n}_2,\nu_2\}$. Since $\Sigma_2\cap B_r(\mathbf{x}_*)\subset\overline{V_{\mathrm{air}}}\subset\{z\le z_{\max}\}$, we have $\mathbf{n}_2\cdot\ez\le 0$, which together with $\nu_2\cdot\ez=\cos\psi_2$ and $|\mathbf{n}_2\cdot\ez|^2+(\nu_2\cdot\ez)^2=1$ forces $\mathbf{n}_2\cdot\ez=-\sin\psi_2$ unconditionally. Orienting polar angles in $\operatorname{span}\{\mathbf{n}_2,\nu_2\}$ from $+\mathbf{n}_2$ ($0$) toward $+\nu_2$ ($\pi/2$), the upward vector $+\ez$ lies at angle $\psi_2+\pi/2$, so the open upper half-plane $\{(\mathbf{x}-\mathbf{x}_*)\cdot\ez>0\}$ is the angular sector $(\psi_2,\psi_2+\pi)$. Near $\mathbf{x}_*$, the trapped gas wedge $V_{\mathrm{air}}$ occupies the sector $(0,\phi_2)$ between $+\mathbf{n}_2$ and the inward meniscus tangent $-\nm=(\cos\phi_2)\mathbf{n}_2+(\sin\phi_2)\nu_2$. Because $V_{\mathrm{air}}\subset\{z\le z_{\max}\}$ avoids $(\psi_2,\psi_2+\pi)$ and the Hopf boundary-point comparison lemma \cite{gilbarg2001,finn1986} (under the interior-sphere condition on $M$ at $\mathbf{x}_*$) forbids tangency to $\Pi_*$ when $p_{\mathrm{top}}>0$, we obtain $0\le\phi_2<\psi_2\le\pi$ (and $0\le\phi_2\le\psi_2\le\pi$ when $p_{\mathrm{top}}=0$). Meanwhile, first-variation stationarity against advancing $\Gamma$ onto the dry facet $\Sigma_2$ along $+\mathbf{n}_2$ (Gibbs' one-sided advancing inequality \cite{finn1986,maggi2012}) requires $\gamma(\nm\cdot\mathbf{n}_2-\cos\theta_{Y,2})\ge 0$, i.e., $-\cos\phi_2=\nm\cdot\mathbf{n}_2\ge\cos\theta_{Y,2}=-\cos(\pi-\theta_{Y,2})$, whence $\phi_2\ge\pi-\theta_{Y,2}>0$ since $\cos$ is strictly decreasing on $[0,\pi]$. Combining both inequalities gives $\theta_{Y,2}+\psi_2>\pi$, hence $\theta_Y^+(\mathbf{x}_*)+\psi_+(\mathbf{x}_*)>\pi$ (and $\ge\pi$ if $p_{\mathrm{top}}=0$).
+  \item \emph{Case 3 ($\mathbf{x}_*\in\operatorname{int}_\Sigma(D)$):} Since $V_{\mathrm{air}}\subset\{z\le z_{\max}\}$ touches $\Sigma$ from below at $\mathbf{x}_*$, $-\ez$ belongs to the outward Clarke normal cone $N_S^{\mathrm{Clarke}}(\mathbf{x}_*)$ (following at general non-convex piecewise-$C^2$ Lipschitz points by applying Clarke's Fermat rule to the local boundary graph of $\Sigma$, since $\Omega\cap B_r(\mathbf{x}_*)\subset\{z\le z_{\max}\}$), so $\psi_+(\mathbf{x}_*)=\pi$; because $\theta_Y$ extends continuously to each facet closure with strictly positive values, $\theta_Y^+(\mathbf{x}_*)>0$, and hence $\theta_Y^+(\mathbf{x}_*)+\psi_+(\mathbf{x}_*)>\pi$.
+\end{itemize}
+Combining Cases 1--3 establishes Eq.~\eqref{eq:thm1a} and its corollaries for wetting liquids; sharpness as $\theta_Y+\psi\downarrow\pi$ is realized on a smooth circular conical pore with a horizontal contact line, where $\ns\cdot\ez=-\sin\psi$ and $\nuS\cdot\ez=\cos\psi$ give $\nm\cdot\ez=-\sin(\theta_Y+\psi)>0$ iff $\theta_Y+\psi>\pi$.
+
+\textbf{Step 1.2 (Vertical force balance, projection elimination, and three-tier bounds, 1B).}
+At $g=0$ with constant pressure $\Delta p$, applying the 3D divergence theorem to $\ez$ on $E\cap U$ (where periodic lateral faces cancel) gives $|\Gamma_{\mathrm{top}}|+\int_W(-\nuS\cdot\ez)\,d\Ha^2=-\int_M(\nuE\cdot\ez)\,d\Ha^2=A_{\mathrm{proj}}(M)$. Substituting $\Delta p=\gamma H_M$ and applying Eq.~\eqref{eq:surf_div} with $\mathbf{X}=\ez$ ($\divg_M\ez=0$) yields $\int_M(\Delta p)(\nuE\cdot\ez)\,d\Ha^2=-\gamma\oint_\Gamma(\nm\cdot\ez)\,ds$, proving Eq.~\eqref{eq:thm1b_force} (0D corner vertices have $\Ha^1$-measure zero).
+
+Along every piecewise-$C^1$ contact-line segment (whether on a smooth facet or a 1D pinned ridge), $\nm$ and $\tg$ are orthogonal unit vectors, so Bessel's inequality gives $(\nm\cdot\ez)^2+(\tg\cdot\ez)^2\le|\ez|^2=1$ and hence $|(\nm\cdot\ez)\,ds|\le\sqrt{1-(\tg\cdot\ez)^2}\,ds=d\sigma_{xy}$ directly, establishing the first inequality of Eq.~\eqref{eq:thm1b_proj} without any substrate normal assumption. Along smooth free-contact-line segments of $\Gamma\subset\Sigma_{\mathrm{smooth}}$, $\{\tg,\ns,\nuS\}$ is orthonormal and Young's law gives $\nm=\cos\theta_Y\,\ns-\sin\theta_Y\,\nuS$; writing $\ez=(\sin\psi\sin\phi)\tg-(\sin\psi\cos\phi)\ns+(\cos\psi)\nuS$, $c:=-\cos\psi$, and $u:=-\ns\cdot\ez=\sin\psi\cos\phi$ gives $(\sin\psi\sin\phi)^2+\cos^2\psi+\sin^2\psi\cos^2\phi\equiv 1$, $d\sigma_{xy}/ds=\sqrt{c^2+u^2}$, and $(\nm\cdot\ez)\,ds=(c\sin\theta_Y-u\cos\theta_Y)\,ds$. For wetting liquids $\theta_Y\in(0,\pi/2)$ ($\cos\theta_Y,\sin\theta_Y>0$):
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \emph{Local Tier II} ($\psi\in(\pi/2,\pi]$, so $c>0$, and $u\ge 0$): $d\sigma_{xy}/ds=\sqrt{c^2+u^2}\ge c>0$ strictly, and $f(u):=(\nm\cdot\ez)/(d\sigma_{xy}/ds)=(c\sin\theta_Y-u\cos\theta_Y)/\sqrt{c^2+u^2}\le c\sin\theta_Y/c=\sin\theta_Y$, strictly decreasing in $u\ge 0$ (thus tilting $\Gamma$ increases $f(u)$ toward $\sin\theta_Y$ while never exceeding the $\sin\theta_Y\,d\sigma_{xy}$ ceiling), attaining equality iff $u=0$ (either a horizontal underside $\psi=\pi$, or a steepest-slope non-vertical contact line $\phi=\pm\pi/2$ with $\ns\cdot\ez=0$ on an overhanging wall $\psi\in(\pi/2,\pi)$).
+  \item \emph{Local Tier III} ($v:=-u=\ns\cdot\ez\ge 0$, $c\ge 0$): by Cauchy--Schwarz in $\R^2$, $(\nm\cdot\ez)\,ds=(c\sin\theta_Y+v\cos\theta_Y)\,ds\le\sqrt{c^2+v^2}\,ds=d\sigma_{xy}$ unconditionally (holding trivially as $0=0$ along vertical contact-line segments where $c=v=0$). Wherever $c^2+v^2>0$, $(c\sin\theta_Y+v\cos\theta_Y)/\sqrt{c^2+v^2}\le 1$, with equality iff $c\cos\theta_Y=v\sin\theta_Y$ on the nonzero projected-length locus $c^2+v^2>0$; on a horizontal contact line along a vertical inner lip ($c=0,v=1$), the ratio equals $\cos\theta_Y\to 1$ as $\theta_Y\to 0^+$.
+\end{itemize}
+
+\textbf{Step 1.3 (Rigid-transport comparison, pore-throat invariant, and weighted equilibrium quotient, 1C).}
+Let $\{K_t=R_t(K)\}_{t\in[0,1]}$ rigidly transport $K\in\mathcal{T}(U;E,V_{\mathrm{air}})$ inside $U\setminus\Sigma$ from $K_0\subset\operatorname{int}(E)\cap U$ to $K_1\cap V_{\mathrm{air}}\neq\emptyset$. In case~(a), $K$ is compact in $\R^3$, so $t\mapsto K_t$ is continuous in the Hausdorff metric on compact subsets of $\R^3$; since $K_0$ is compact and disjoint from the closed set $\overline{V_{\mathrm{air}}}$, $\operatorname{dist}(K_0,\overline{V_{\mathrm{air}}})>0$, forcing $t_*:=\inf\{t\in[0,1]:K_t\cap\overline{V_{\mathrm{air}}}\neq\emptyset\}\in(0,1]$ to be strictly positive and attained by compactness of $K_{t_*}\subset U\setminus\Sigma$ at an interior first-contact point $\mathbf{x}_0\in\partial K_{t_*}\cap M$ strictly away from $\Sigma$. In case~(b), $(U,E,V_{\mathrm{air}})$ and every motion $R_t$ preserve the translation symmetry $Y$, so the same argument applies directly in the quotient $\R^3/Y$ where $K_t/Y$ is a continuous family of compact sets with $\overline{K_t/Y}\subset U/Y$ strictly away from $\Sigma/Y$: $\operatorname{dist}_{\R^3/Y}(K_0/Y,\overline{V_{\mathrm{air}}/Y})>0$ forces $t_*\in(0,1]$ and yields an attained interior first-contact point in $\partial(K_{t_*}/Y)\cap(M/Y)$ lifting to $\mathbf{x}_0\in\partial K_{t_*}\cap M\subset U\setminus\Sigma$. (By contrast, rotating a noncompact cylinder in $SE(3)$ without preserving its translation axis can make distant points enter $V_{\mathrm{air}}$ for every $t>0$ despite $K_0\cap\overline{V_{\mathrm{air}}}=\emptyset$, so case~(b) explicitly restricts to $Y$-preserving motions.) Rigid motion preserves $H_{\max}(K_{t_*})=H_{\max}(K)$ (whereas deformable comparison bodies would invalidate the bound). By the geometric mean-curvature comparison principle \cite{gilbarg2001,finn1986}, $\Delta p/\gamma=H_M(\mathbf{x}_0)\le H_{\partial K_{t_*}}(\mathbf{x}_0)\le H_{\max}(K)$; taking the infimum over $K\in\mathcal{T}(U;E,V_{\mathrm{air}})$ yields $\Delta p\le\gamma\inf_{\mathcal{T}}H_{\max}(K)\le 2\gamma/R_{\mathrm{touch}}(U;E,V_{\mathrm{air}})$. Whenever $\mathcal{R}_L\subset\operatorname{int}(E)\cap U$ and $\mathcal{R}_G\subset V_{\mathrm{air}}\cap U$, every rigid transport from $K_0\subset\mathcal{R}_L$ to $K_1\subset\mathcal{R}_G$ satisfies $K_0\subset\operatorname{int}(E)\cap U$ and $K_1\cap V_{\mathrm{air}}\neq\emptyset$, so $\mathcal{T}_{\mathrm{throat}}(U;\mathcal{R}_L,\mathcal{R}_G)\subseteq\mathcal{T}(U;E,V_{\mathrm{air}})$ and $R_{\mathrm{throat}}\le R_{\mathrm{touch}}$, proving Eq.~\eqref{eq:thm1c}. For $\Delta p_{\mathrm{eq}}$, because an admissible air pocket $A\subset U$ with $0<|A|<\infty$ satisfies $\Ha^2(\partial^*A\cap(\partial U\cap\Omega))=0$, replacing liquid in $A$ by gas creates zero interface on artificial open boundaries $\partial U\cap\Omega$, giving renormalized grand-potential excess $\Delta\G_A=\gamma\Ha^2(\partial^*A\cap U)+\gamma\int_{\partial^*A\cap\Sigma}\cos\theta_Y\,d\Ha^2+\Delta p|A|=|A|(\Delta p-Q(A))$ (which equals $\G_{\Delta p}(U\setminus A)-\G_{\Delta p}(U)$ whenever $U$ has finite volume, finite solid boundary area, and finite perimeter including its artificial open boundary $\partial U\cap\Omega$); hence $\Delta\G_A\le 0\iff\Delta p\le Q(A)$, yielding the competitor-comparison characterization for $\Delta p_{\mathrm{eq}}=\sup_A Q(A)$. Sharpness of $2\gamma/R_{\mathrm{throat}}$ holds for every $\theta_Y\in(0,\pi)$ on the unbounded separating doubly re-entrant bevelled-ridge plate $S_{\mathrm{DR}}=\{(r,z):r\ge R_{\mathrm{throat}},\,-t+\min((r-R_{\mathrm{throat}})\cot\beta,\,t/2)\le z\le 0\}$ ($t>0$, $0<\beta\le\min(\theta_Y,\pi/2)$, taking $\beta=\pi/2$ for $\theta_Y>\pi/2$ and $\beta<\min(\theta_Y,\pi/2)$ for $\theta_Y\le\pi/2$ to achieve strict pinning margins everywhere) in fluid domain $U=\R^3\setminus S_{\mathrm{DR}}$ with reservoirs $\mathcal{R}_L=\{z>0\}$ and $\mathcal{R}_G=\{z<-t-R_{\mathrm{throat}}\}$: because $S_{\mathrm{DR}}\supseteq\{r\ge R_{\mathrm{throat}},-t/2\le z\le 0\}$ is an unbroken infinite slab with the single circular aperture $\{r<R_{\mathrm{throat}}\}$, any continuous rigid transport of a ball $B_a(\mathbf{c}(s))$ from $\mathcal{R}_L$ to $\mathcal{R}_G$ inside $U$ carries $\mathbf{c}(s)$ across $\{z=-t/4\}$ by the intermediate value theorem, where its equatorial disk of radius $a$ must lie strictly inside $\{r<R_{\mathrm{throat}}\}$, forcing $a<R_{\mathrm{throat}}$; conversely, because $S_{\mathrm{DR}}\subset\{r\ge R_{\mathrm{throat}}\}$, every ball $B_a(0,0,z_c)$ of radius $a<R_{\mathrm{throat}}$ translates along the $z$-axis with strict solid clearance $\ge R_{\mathrm{throat}}-a>0$, so $R_{\mathrm{throat}}(U;\mathcal{R}_L,\mathcal{R}_G)=R_{\mathrm{throat}}$ identically. Meanwhile, the lower hemispherical meniscus $M=\{r^2+(z+t)^2=R_{\mathrm{throat}}^2,z\le -t\}$ pinned at the sharp lower ridge $\{r=R_{\mathrm{throat}},z=-t\}$ separates $E=\{z>0\}\cup\{r<R_{\mathrm{throat}},-t\le z\le 0\}\cup\{r^2+(z+t)^2<R_{\mathrm{throat}}^2,z<-t\}$ from $V_{\mathrm{air}}=U\setminus\overline{E}$, has $\nm=+\ez$, wetted vertical throat tangent $+\ez$ (receding energy slope $\gamma(1+\cos\theta_Y)>0$), and dry bevel tangent $\mathbf{n}_2=(\sin\beta,\cos\beta)$ (advancing energy slope $\gamma(\cos\beta-\cos\theta_Y)\ge 0$, strictly positive when $0<\beta<\theta_Y$), attaining exact $\Delta p=2\gamma/R_{\mathrm{throat}}$. (By contrast, for an acute smooth optimal lip $\psi_{\mathrm{lip}}=\pi/2+\theta_Y$ with $\theta_Y<\pi/2$, at an equatorial contact point $\mathbf{q}$ of the hemisphere $B_{R_{\mathrm{contact}}}(O)$ we have $\nuS=\cos\theta_Y\,\mathbf{e}_r-\sin\theta_Y\,\ez$, so $\mathbf{q}-\varepsilon\mathbf{e}_r\in\operatorname{int}(S)\cap B_{R_{\mathrm{contact}}}(O)$ for small $\varepsilon>0$, meaning the hemisphere-concentric ball $B_{R_{\mathrm{contact}}}(O)$ itself does not clear the smooth lip; that smooth lip realizes equality in the local Tier~III projected traction bound $\Delta p=2\gamma/R_{\mathrm{contact}}$ without identifying $R_{\mathrm{contact}}$ with $R_{\mathrm{throat}}$.) Finally, the general comparison infimum is sharp on a 2D slit of width $w$ via slit-axis-preserving translations (case~(b)) of strictly interior circular cylinders of radii $r\uparrow w/2$ ($H_{\max}=1/r\downarrow 2/w$, attained by the semicircular meniscus).
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:barrier}: BV Vertical Rearrangement, Bregman Calibration, and 1D Coarea Reduction}
+\label{sec:proof2}
+
+\begin{proof}[Proof of Theorem~\ref{thm:barrier}]
+\textbf{Step 2.1 (Self-contained 3D-to-2D finite-cylinder BV vertical rearrangement, 2A).}
+For finite-perimeter $E\subset U=D_0\times(-H,0)$, let $h(x,y)=\int_{-H}^0\mathbf{1}_E(x,y,z)\,dz\in[0,H]$ and $E^*=\{-h<z<0\}$.
+(i) By Fubini's theorem, $|E^*|=\int_{D_0}h\,dx\,dy=|E|$.
+(ii) On the vertical cylinder sidewall $\Sigma_{\mathrm{wall}}=\partial D_0\times(-H,0)$, Fubini boundary-trace preservation \cite{ambrosio2000,maggi2012} yields $\Ha^2(\partial^*E^*\cap\Sigma_{\mathrm{wall}})=\int_{\partial D_0}h\,d\Ha^1=\Ha^2(\partial^*E\cap\Sigma_{\mathrm{wall}})$ (valid for all $\theta_w\in(0,\pi]$).
+(iii) For $\Ha^2$-a.e.\ $(x,y)\in\{h=H\}$, $\mathbf{1}_E(x,y,\cdot)=1$ a.e., so $\partial^*E^*\cap\Sigma_{\mathrm{bot}}=\{h=H\}\times\{-H\}\subseteq\partial^*E\cap\Sigma_{\mathrm{bot}}$ (up to $\Ha^2$-null sets); since $\beta_b=-\cos\theta_b\ge 0$, $\beta_b\Ha^2(\partial^*E^*\cap\Sigma_{\mathrm{bot}})\le\beta_b\Ha^2(\partial^*E\cap\Sigma_{\mathrm{bot}})$.
+(iv) To treat the interior perimeter and top-inlet trace directly in the finite cylinder $D_0\times(-H,0)$ (cf.\ \cite{alberti2011} Section~5.9, \cite{chlebik2005,maggi2012}), extend $E$ to $\widetilde{E}:=E\cup(D_0\times[0,\infty))\subset D_0\times(-H,\infty)$. Since $\widetilde{E}$ has trace $1$ from $z=0^+$ everywhere on $D_0\times\{0\}$ and trace $\mathbf{1}_{\partial^*E\cap\Gamma_{\mathrm{top}}}$ from $z=0^-$, its jump set on $\{z=0\}$ is $\Gamma_{\mathrm{top}}\setminus(\partial^*E\cap\Gamma_{\mathrm{top}})$ (up to $\Ha^2$-null sets), giving exact perimeter
+\begin{equation*}
+  P\big(\widetilde{E}; D_0\times(-H,\infty)\big) = \Ha^2(\partial^*E\cap U) + |D_0| - \Ha^2(\partial^*E\cap\Gamma_{\mathrm{top}}).
+\end{equation*}
+Testing $\divg_{x,y}(\varphi(x,y)\eta_k(z))$ against $\mathbf{1}_{\widetilde{E}}$ for $\varphi\in C_c^1(D_0;\R^2)$ and smooth cutoffs $\eta_k\uparrow\mathbf{1}_{(-H,\infty)}$ ($\eta_k\equiv 1$ on $(-H+1/k,1)$, noting $\int_{D_0}\divg_{x,y}\varphi=0$ on $\{z>0\}$) gives $h\in BV(D_0;[0,H])$ and $\pi_\#(D_{x,y}\mathbf{1}_{\widetilde{E}})=Dh$ in $\mathcal{M}(D_0;\R^2)$. By Vol'pert's 1D slicing theorem \cite{ambrosio2000} (Theorem~3.108) and \cite{maggi2012} (Theorem~18.11), for $\mathcal{L}^2$-a.e.\ $(x,y)\in D_0$ the vertical slice $\widetilde{E}_{(x,y)}:=\{z\in(-H,\infty):(x,y,z)\in\widetilde{E}\}$ has finite perimeter in $(-H,\infty)$ and $\pi_\#(|D_z\mathbf{1}_{\widetilde{E}}|)=m\,\mathcal{L}^2$, where $m(x,y):=\Ha^0(\partial^*\widetilde{E}_{(x,y)}\cap(-H,\infty))$. For a.e.\ $(x,y)\in\{0\le h<H\}$, $\widetilde{E}_{(x,y)}$ contains $(0,\infty)$ while $\mathcal{L}^1(\widetilde{E}_{(x,y)}\cap(-H,0))=h(x,y)<H$, so $\widetilde{E}_{(x,y)}$ is neither empty nor full in $(-H,\infty)$; hence $m(x,y)\ge 1$, with $m(x,y)=1$ \emph{if and only if} $E_{(x,y)}=(-h(x,y),0)$ up to a 1D Lebesgue-null set. For every Borel $B\subset D_0$, the triangle inequality on $(\nu_{x,y},|\nu_z|)$ gives $|D\mathbf{1}_{\widetilde{E}}|(B\times(-H,\infty))\ge\sqrt{|Dh(B)|^2+(\int_B m\,dx\,dy)^2}$; taking the supremum over finite Borel partitions of $D_0$ yields
+\begin{equation}
+\label{eq:proj_perim}
+  P\big(\widetilde{E}; D_0\times(-H,\infty)\big) \ge \int_{D_0}\sqrt{|\nabla h|^2+m(x,y)^2}\,dx\,dy + |D^s h|(D_0).
+\end{equation}
+Using $m\ge 1$ a.e.\ on $\{0\le h<H\}$ and $\nabla h=0$ a.e.\ on $\{h=0\}\cup\{h=H\}$ gives
+\begin{equation*}
+  \int_{D_0}\sqrt{|\nabla h|^2+m^2}\,dx\,dy \ge |D_0| - a_B + \int_{\{0<h<H\}}\big(\sqrt{1+|\nabla h|^2}-1\big)\,dx\,dy.
+\end{equation*} For the rearranged epigraph $\widetilde{E}^*:=\{(x,y,z)\in D_0\times(-H,\infty):z>-h(x,y)\}$, the full-height region $\{h=H\}\times(-H,\infty)$ lies strictly inside $\widetilde{E}^*$ with zero vertical slice boundary inside $(-H,\infty)$ ($m^*(x,y)=0$ on $\{h=H\}$ and $m^*(x,y)=1$ on $\{0\le h<H\}$), so the classical BV subgraph perimeter formula \cite{ambrosio2000,maggi2012} yields the exact equality $P(\widetilde{E}^*;D_0\times(-H,\infty))=\int_{\{0\le h<H\}}\sqrt{1+|\nabla h|^2}\,dx\,dy+|D^s h|(D_0)=|D_0|-a_B+\int_{\{0<h<H\}}(\sqrt{1+|\nabla h|^2}-1)\,dx\,dy+|D^s h|(D_0)$. Cancelling $|D_0|$ and combining with (i)--(iii) proves both the inequality and the exact equality in Eq.~\eqref{eq:thm2a}.
+
+\textbf{Step 2.2 (Two-wedge counterexample proving $\theta_b\ge\pi/2$ is sharp).}
+Let $\theta_b\in[0,\pi/2)$ ($\cos\theta_b>0$). On $D_0=(0,L)\times(0,1)$ with depth $H>2tL$ ($t>0$), set
+\begin{equation*}
+  E_t := \{(x,y,z):0<x<L,\,-tx<z<0\} \;\cup\; \{(x,y,z):0<x<L,\,-H<z<-H+tx\}.
+\end{equation*}
+Then $E_t$ wets both top and bottom ($a_{\mathrm{top}}=a_{\mathrm{bot}}=L$) with free-surface area $2\sqrt{1+t^2}\,L$, whereas $E_t^*=\{-2tx<z<0\}$ has $a_{\mathrm{top}}=L$, $a_{\mathrm{bot}}=0$, free-surface area $\sqrt{1+4t^2}\,L$, and identical volume and sidewall wetting. Hence
+\begin{equation*}
+  \frac{\Delta\G(E_t)-\Delta\G(E_t^*)}{\gamma L} = 2\sqrt{1+t^2}-\sqrt{1+4t^2}-\cos\theta_b = \frac{3}{2\sqrt{1+t^2}+\sqrt{1+4t^2}} - \cos\theta_b.
+\end{equation*}
+At $t=1,\theta_b=0$, this equals $2\sqrt{2}-\sqrt{5}-1\approx -0.4076<0$; for any $\cos\theta_b>0$, choosing $t>3/(4\cos\theta_b)$ gives $\Delta\G(E_t)<\Delta\G(E_t^*)$.
+
+\textbf{Step 2.3 (Exact Bregman calibration and floor-free uniqueness, 2B).}
+Set $\mathcal{J}(h):=\gamma\int_{D_0}(\sqrt{1+|\nabla h|^2}-1)\,dx\,dy+\gamma|D^s h|(D_0)+\gamma\beta_w\int_{\partial D_0}h\,d\Ha^1-\Delta p\int_{D_0}h\,dx\,dy$, so $\Delta\G(E^*)=\mathcal{J}(h)-\gamma(1-\beta_b)|\{h=H\}|$ (since $\nabla h=0$ a.e.\ on $\{h=0\}\cup\{h=H\}$). By hypothesis, $0\le\Delta p<\Delta p_{\mathrm{crit}}$ and $h_C\in C^2(D_0)\cap C(\overline{D_0})$ satisfies $\divg\mathbf{q}_C=-\Delta p/\gamma$ in $D_0$, $h_C=0$ on $\partial D_0$, $|\mathbf{q}_C|<1$, and $\delta_{\mathrm{pin}}:=\beta_w+[\mathbf{q}_C\cdot\mathbf{n}]\ge 0$ on $\partial D_0$, with $\int_{\partial D_0}\delta_{\mathrm{pin}}\,d\Ha^1=(\Delta p_{\mathrm{crit}}^{\mathrm{mean}}-\Delta p)|D_0|/\gamma>0$ (since $\Delta p_{\mathrm{crit}}\le\Delta p_{\mathrm{crit}}^{\mathrm{mean}}$). First note that $h_C\in W^{1,1}(D_0)\subset BV(D_0)$ automatically without assuming $h_C\in W^{1,\infty}(D_0)$: for every regular level $\varepsilon>0$, the sublevel cutoff $(h_C-\varepsilon)_+$ is compactly supported in $D_0$, so integrating $+\mathbf{q}_C\cdot\nabla h_C=\divg((h_C-\varepsilon)_+\mathbf{q}_C)+\frac{\Delta p}{\gamma}(h_C-\varepsilon)_+$ over $\{h_C>\varepsilon\}\Subset D_0$ gives $\int_{\{h_C>\varepsilon\}}|\nabla h_C|\,dx\,dy\le\int_{\{h_C>\varepsilon\}}\sqrt{1+|\nabla h_C|^2}\,dx\,dy=\int_{\{h_C>\varepsilon\}}\big(\mathbf{q}_C\cdot\nabla h_C+(1+|\nabla h_C|^2)^{-1/2}\big)\,dx\,dy\le\frac{\Delta p}{\gamma}\int_{D_0}h_C\,dx\,dy+|D_0|<\infty$, and monotone convergence as $\varepsilon\downarrow 0$ yields $h_C\in W^{1,1}(D_0)$ with finite surface area. Applying the BV Gauss--Green theorem via Anzellotti's pairing \cite{anzellotti1983,ambrosio2000} to $(h-h_C)\mathbf{q}_C$ (since $\mathbf{q}_C\in L^\infty(D_0;\R^2)$ with $\divg\mathbf{q}_C=-\Delta p/\gamma\in L^\infty(D_0)$ admits a well-defined weak normal trace $[\mathbf{q}_C\cdot\mathbf{n}]\in L^\infty(\partial D_0;\Ha^1)$, while interior continuity of $\mathbf{q}_C$ makes the singular pairing pointwise classical) yields
+\begin{equation*}
+  -\frac{\Delta p}{\gamma}\int_{D_0}(h-h_C)\,dx\,dy = \int_{\partial D_0}h\,[\mathbf{q}_C\cdot\mathbf{n}]\,d\Ha^1 - \int_{D_0}\mathbf{q}_C\cdot\nabla(h-h_C)\,dx\,dy - \int_{D_0}(\mathbf{q}_C\cdot\nu_{D^s h})\,d|D^s h|.
+\end{equation*}
+Substituting into $\mathcal{J}(h)-\mathcal{J}(h_C)$ cancels $-\Delta p\int_{D_0}(h-h_C)$ identically, yielding $\mathcal{J}(h)-\mathcal{J}(h_C)=\gamma\B_{h_C}(h)+\gamma\int_{\partial D_0}\delta_{\mathrm{pin}}\,h\,d\Ha^1$ and hence Eq.~\eqref{eq:thm2b}. Strict convexity of $p\mapsto\sqrt{1+|p|^2}$ and $|\mathbf{q}_C|<1$ force $\B_{h_C}(h)=0\iff\nabla h=\nabla h_C$ a.e.\ and $D^s h=0$ (so $h-h_C\equiv c$ on connected $D_0$); combined with $\int_{\partial D_0}\delta_{\mathrm{pin}}h\,d\Ha^1=c\int_{\partial D_0}\delta_{\mathrm{pin}}\,d\Ha^1=0$ and $\int_{\partial D_0}\delta_{\mathrm{pin}}\,d\Ha^1>0$, this forces $c=0$ and $h=h_C$ a.e. For 3D uniqueness of any floor-free intrusion $E\subset U$ ($a_B=0$) achieving $\Delta\G(E)=\Delta\G(E_C)$, equality must also hold in Eq.~\eqref{eq:proj_perim}: $\int_{D_0}\sqrt{|\nabla h_C|^2+m(x,y)^2}\,dx\,dy=\int_{D_0}\sqrt{|\nabla h_C|^2+1}\,dx\,dy$. Because $m(x,y)\ge 1$ a.e.\ on $D_0=\{h_C<H\}$ and $s\mapsto\sqrt{|\nabla h_C|^2+s^2}$ is strictly increasing on $[1,\infty)$, this forces $m(x,y)=1$ for $\mathcal{L}^2$-a.e.\ $(x,y)\in D_0$, whence Step~2.1(iv) gives $E_{(x,y)}=(-h_C(x,y),0)$ a.e.\ for a.e.\ $(x,y)\in D_0$, and Fubini's theorem yields $E=E_C$ up to a 3D Lebesgue-null set (cf.\ Steiner equality rigidity \cite{chlebik2005,maggi2012}).
+
+Now assume $h_C\in W^{1,\infty}(D_0)$ with $M_C=\|\nabla h_C\|_{L^\infty}$. For any $p,q_0\in\R^2$ with $|q_0|\le M_C$ and $d:=p-q_0$, rationalizing $\sqrt{1+|q_0|^2}\,B_{q_0}(p)=\sqrt{(1+|p|^2)(1+|q_0|^2)}-(1+p\cdot q_0)$ and using $1+p\cdot q_0\le\sqrt{(1+|p|^2)(1+|q_0|^2)}$ gives
+\begin{equation*}
+  B_{q_0}(p) = \frac{|d|^2+|p\times q_0|^2}{\sqrt{1+|q_0|^2}\big(\sqrt{(1+|p|^2)(1+|q_0|^2)}+(1+p\cdot q_0)\big)} \ge \frac{|d|^2}{2(1+|q_0|^2)\sqrt{1+|p|^2}}.
+\end{equation*}
+By the triangle inequality $\sqrt{1+|q_0+d|^2}\le\sqrt{1+|q_0|^2}+|d|\le\sqrt{1+|q_0|^2}(1+\sqrt{1+|d|^2})$, hence $2(1+|q_0|^2)\sqrt{1+|p|^2}\le\kappa_C^{-1}(1+\sqrt{1+|d|^2})$ with $\kappa_C=(2(1+M_C^2)^{3/2})^{-1}$, giving $B_{q_0}(p)\ge\kappa_C\frac{|d|^2}{\sqrt{1+|d|^2}+1}=\kappa_C(\sqrt{1+|d|^2}-1)$. For the singular part, $1-\mathbf{q}_C\cdot\nu\ge 1-|q_0|/\sqrt{1+|q_0|^2}=\big[\sqrt{1+|q_0|^2}(\sqrt{1+|q_0|^2}+|q_0|)\big]^{-1}\ge\frac{1}{2(1+|q_0|^2)}\ge\kappa_C$. Since truncating $u=h-h_C$ to $w=u_+$ can only decrease $|\nabla u|$ and $|D^s u|$, integrating over $D_0$ proves Eq.~\eqref{eq:thm2b_breg}.
+
+\textbf{Step 2.4 (1D coarea Beltrami reduction, 2C).}
+Let $E_s:=\{h>s\}$ and $a(s)=|E_s|$ for $s\in(0,H)$, with distributional derivative $da=a'(s)\,ds+d\mu_a^s$ ($a'\le 0,\mu_a^s\le 0$). By the Fleming--Rishel coarea formula \cite{maggi2012,evans2015}, letting $S_h\subset D_0$ be a $\mathcal{L}^2$-null Borel carrier of the singular measure $|D^s h|$ and defining the absolutely continuous level-set boundary $\Gamma_s^{\mathrm{ac}}:=(\partial^*E_s\cap D_0\setminus S_h)\cap\{|\nabla h|>0\}$, $L_{\mathrm{ac}}(s):=\Ha^1(\Gamma_s^{\mathrm{ac}})$, and $A_{\mathrm{ac}}(s):=\int_{\Gamma_s^{\mathrm{ac}}}|\nabla h|^{-1}\,d\Ha^1\le -a'(s)$, strict convexity of $\phi(u):=\sqrt{1+u^2}-u$ and Jensen's inequality on $\Gamma_s^{\mathrm{ac}}$ followed by monotone decrease of $A\mapsto\sqrt{A^2+L^2}-A$ give
+\begin{equation*}
+  \int_{\{0<h<H\}}\big(\sqrt{1+|\nabla h|^2}-1\big)\,dx\,dy \ge \int_0^H\!\Big(\sqrt{a'(s)^2+L_{\mathrm{ac}}(s)^2}+a'(s)\Big)\,ds.
+\end{equation*}
+Writing $|D^s h|(D_0)=\int_0^H L_s(s)\,ds$ and $\beta_w\int_{\partial D_0}h\,d\Ha^1=\int_0^H\beta_w L_{\mathrm{wall}}(s)\,ds$ with $L_s,\beta_w L_{\mathrm{wall}}\ge 0$, the elementary inequality $\sqrt{A^2+x^2}+y\ge\sqrt{A^2+(x+y)^2}$ ($A,x,y\ge 0$) folds both terms inside the square root:
+\begin{equation*}
+  \sqrt{a'^2+L_{\mathrm{ac}}^2}+a'+L_s+\beta_w L_{\mathrm{wall}} \ge \sqrt{a'^2+\big(L_{\mathrm{ac}}+L_s+\beta_w L_{\mathrm{wall}}\big)^2}+a' \ge \sqrt{a'^2+\Phi_{D_0,\beta_w}(a)^2}+a'.
+\end{equation*}
+Integrating over $(0,H)$ and subtracting $\Delta p\int_0^H a\,ds+\gamma(1-\beta_b)a(H^-)$ yields Eq.~\eqref{eq:thm2c_1d}. Along any $L^1(U)$-continuous path $\{E_t\}$ from $E_C$ to $U$, $t\mapsto|E_t|$ sweeps $[v_C,V_U]$, proving Eq.~\eqref{eq:thm2c_minimax}. Along any regular extremal arc of the fixed-volume inner variational problem $\min_{\int_0^H a\,ds=v}\mathcal{J}_{1\mathrm{D}}[a]$ where $(a')^2+\Phi_{D_0,\beta_w}(a)^2>0$, introducing the volume Lagrange multiplier $\lambda\in\R$ yields the autonomous Beltrami first integral $\gamma\Phi_{D_0,\beta_w}(a)^2/\sqrt{a'^2+\Phi_{D_0,\beta_w}(a)^2}-(\Delta p-\lambda)\,a=C$ (note that the minimax inequality Eq.~\eqref{eq:thm2c_minimax} itself does not rely on this first integral).
+
+\emph{Exact classification of $\Phi_{B_R,\beta_w}(a)$ on a disk ($D_0=B_R$, $\beta_w=-\cos\theta_w\in[0,1]$):} For $\beta_w=1$ ($\theta_w=\pi$), $P_1(F)=\Ha^1(\partial^*F)$ is the Euclidean perimeter, so $\Phi_{B_R,1}(a)=2\pi\sqrt{a/\pi}$. For $\beta_w\in[0,1)$ ($\theta_w\in[\pi/2,\pi)$), by 2D BV compactness and capillary perimeter-minimizer regularity \cite{maggi2012} (Ch.~19) and \cite{dephilippis2015} (Theorem~1.1), any minimizer $F\subset B_R$ of $P_{\beta_w}(F)$ at area $a\in(0,\pi R^2)$ has free boundary $\partial F\cap B_R$ consisting of finitely many pairwise-disjoint smooth circles in $B_R$ and smooth circular arcs terminating transversely on $\partial B_R$, all sharing a single constant signed curvature $\kappa\in\R$ (positive when curving toward $F$), with every boundary-terminating arc meeting $\partial B_R$ at angle $\theta_w$ measured inside $F$. No interior circle $C\subset B_R$ can occur: taking an outermost interior circle $C=\partial D_C\subset B_R$ and translating the rigid disk $D_C$ (together with $F\cap D_C$) inside $B_R$ until $\partial D_C$ first touches either $\partial B_R$ or another component of $\partial F\cap B_R$ preserves $|F|$ and $P_{\beta_w}(F)$ identically while creating either an interior singular self-contact of $\partial F\cap B_R$ or a tangential wall contact (angle $0$ or $\pi$), contradicting minimizer regularity or Young's law $\theta_w\in[\pi/2,\pi)$. Hence $\partial F\cap B_R$ consists exclusively of $m\ge 1$ pairwise-disjoint boundary-terminating arcs of common curvature $\kappa$. Every arc meeting $\partial B_R$ at angle $\theta_w$ measured inside $F$ is unique up to rotation, parameterized by its liquid-side boundary half-angle $\alpha\in(0,\pi)$ via $\kappa(\alpha)=\sin(\theta_w-\alpha)/(R\sin\alpha)=(\sin\theta_w\cot\alpha-\cos\theta_w)/R$ (strictly decreasing from $+\infty$ to $-\infty$), with strictly increasing liquid-lens area $a_{\mathrm{lens}}(\alpha)=R^2[\alpha-\sin\alpha\cos\alpha+\frac{\sin^2\alpha}{\sin^2\beta}(\beta-\sin\beta\cos\beta)]$ ($\beta:=\theta_w-\alpha$, chord limit $a_{\mathrm{lens}}(\theta_w)=R^2(\theta_w-\sin\theta_w\cos\theta_w)$) and weighted perimeter $L_{\mathrm{lens}}(\alpha)=R[2|\beta|\sin\alpha/\sin|\beta|+2\beta_w\alpha]$ (chord limit $2R(\sin\theta_w+\beta_w\theta_w)$). Because $\kappa(\alpha)$ is strictly monotone, all $m$ arcs share the same $\alpha\in(0,\pi)$. Splitting by topology (independent of $\operatorname{sgn}(\kappa)$): any connected component of $F$ bounded by $k\ge 2$ arcs cuts off $k$ pairwise-disjoint gas-side boundary arcs of length $2(\pi-\alpha)R$ on $\partial B_R$, forcing $2k(\pi-\alpha)<2\pi\implies\alpha>\pi/2$; symmetrically, any connected component of $G:=B_R\setminus F$ bounded by $k\ge 2$ arcs cuts off $k$ pairwise-disjoint liquid-side boundary arcs of length $2\alpha R$, forcing $2k\alpha<2\pi\implies\alpha<\pi/2$. Thus mixed multi-arc liquid and gas components are mutually exclusive. Because the dual graph of $m$ disjoint arcs partitioning $B_R$ is a tree on $m+1$ regions, if $m\ge 2$ then at least one region touches $\ge 2$ arcs: hence $\alpha=\pi/2$ immediately forces $m=1$; $\alpha<\pi/2$ forces $F$ to be $m$ congruent disjoint liquid lenses of total weighted perimeter $m L_{\mathrm{lens}}(a/m)$; and $\alpha>\pi/2$ forces $G=B_R\setminus F$ to be $m$ congruent disjoint gas lenses of area $g/m$ ($g:=\pi R^2-a$) and complementary weighted perimeter $P_{\beta_w}(F)=2\pi R\beta_w+m L_{\mathrm{gas}}(g/m)$ (with complementary angle $\tilde{\theta}_w:=\pi-\theta_w\in(0,\pi/2]$ and gas-side half-angle $\tilde{\alpha}:=\pi-\alpha\in(0,\pi/2)$). Since $dL_{\mathrm{lens}}/da=\kappa(\alpha(a))$ is strictly decreasing on $(0,\pi R^2)$ with $L_{\mathrm{lens}}(0)=0$, $L_{\mathrm{lens}}$ is strictly concave and strictly subadditive ($m L_{\mathrm{lens}}(a/m)>L_{\mathrm{lens}}(a)$ for $m\ge 2$); identically, $dL_{\mathrm{gas}}/dg=\tilde{\kappa}(\tilde{\alpha}(g))=\sin(\tilde{\theta}_w-\tilde{\alpha})/(R\sin\tilde{\alpha})$ is strictly decreasing on $(0,\pi R^2)$ with $L_{\mathrm{gas}}(0)=0$, so $L_{\mathrm{gas}}$ is strictly concave and strictly subadditive ($m L_{\mathrm{gas}}(g/m)>L_{\mathrm{gas}}(g)$ for $m\ge 2$, regardless of $\operatorname{sgn}(\kappa)$), yielding $2\pi R\beta_w+m L_{\mathrm{gas}}(g/m)>2\pi R\beta_w+L_{\mathrm{gas}}(g)=L_{\mathrm{lens}}(a)$. Hence $m=1$ unconditionally, so $\Phi_{B_R,\beta_w}(a)=L_{\mathrm{lens}}(\alpha(a))<2\pi\sqrt{a/\pi}$ identically for $\beta_w\in[0,1)$, and as $a\downarrow 0$ ($\alpha\downarrow 0$) the leading asymptotics $a_{\mathrm{lens}}\sim R^2\alpha^2(\theta_w-\sin\theta_w\cos\theta_w)/\sin^2\theta_w$ and $L_{\mathrm{lens}}\sim 2R\alpha(\theta_w-\sin\theta_w\cos\theta_w)/\sin\theta_w$ give the exact analytical small-area limit $\lim_{a\downarrow 0}\Phi_{B_R,\beta_w}(a)\Phi'_{B_R,\beta_w}(a)=2\theta_w-\sin(2\theta_w)$.
+
+\textbf{Step 2.5 (Square-root substitution $t(s)=\sqrt{a_w(s)}$ and conditional $\Delta E^\ddagger>0$).}
+Along any $L^1(U)$-continuous path $\{E_t\}$ from $E_C$ to $U$, the fiber map $t\mapsto\|h_t-h_C\|_{L^1(D_0)}$ is continuous (since $\|h_t-h_s\|_{L^1(D_0)}\le|E_t\triangle E_s|$) from $0$ to $V_U-v_C>0$, so every path intersects the $L^1$-sphere $\mathcal{S}_{\rho_*}:=\{h\in BV(D_0;[0,H]):\|h-h_C\|_{L^1(D_0)}=\rho_*\}$ for $\rho_*$ as defined in Theorem~\ref{thm:barrier}(2C). Fix any $h\in\mathcal{S}_{\rho_*}$, let $w=(h-h_C)_+$, and set $a_w(s):=|\{w>s\}|$ for $s\in(0,\delta_0)$. On $\{h=H\}$, $w=H-h_C\ge\delta_0$, so $a_w(s)\ge a_B=|\{h=H\}|$. By Markov's inequality on $w\le|h-h_C|$, $a_w(\delta_0/2)\le 2\rho_*/\delta_0\le\min(|D_0|/2,\,c_{\mathrm{rel}}^2\delta_0^2/16)$ and $a_B\le\rho_*/\delta_0$. Applying the coarea--Jensen step of Step 2.4 to $w$ (dropping $\beta_w$) on $(\delta_0/2,\delta_0)$, using the unweighted 2D relative isoperimetric inequality $L_w(s)\ge c_{\mathrm{rel}}\sqrt{a_w(s)}$ \cite{maggi2012} (valid since $a_w(s)\le|D_0|/2$), substituting $t(s):=\sqrt{a_w(s)}$ ($a_w'=2tt'\le 0$ a.e.), and pulling out $t(s)\ge\sqrt{a_B}$ (since $\sqrt{4t'^2+c_{\mathrm{rel}}^2}+2t'>0$) yields
+\begin{equation*}
+  \int_{D_0}\!\big(\sqrt{1+|\nabla w|^2}-1\big)\,dx\,dy+|D^s w|(D_0) \ge \sqrt{a_B}\int_{\delta_0/2}^{\delta_0}\!\Big(\sqrt{4t'^2+c_{\mathrm{rel}}^2}+2t'\Big)\,ds.
+\end{equation*}
+With $T:=\int_{\delta_0/2}^{\delta_0}(-t')\,ds\le\sqrt{a_w(\delta_0/2)}\le\sqrt{2\rho_*/\delta_0}\le c_{\mathrm{rel}}\delta_0/4$, we have $2T\le c_{\mathrm{rel}}\delta_0/2$. Minkowski's inequality and monotone decrease of $X\mapsto\sqrt{X^2+Y^2}-X$ then yield the $|D_0|$-independent lower bound
+\begin{equation*}
+  \int_{\delta_0/2}^{\delta_0}\!\Big(\sqrt{4t'^2+c_{\mathrm{rel}}^2}+2t'\Big)\,ds \ge \sqrt{4T^2+\frac{c_{\mathrm{rel}}^2\delta_0^2}{4}} - 2T \ge \frac{\sqrt{2}-1}{2}\,c_{\mathrm{rel}}\delta_0.
+\end{equation*}
+Combining with Eq.~\eqref{eq:thm2b_breg} yields $\B_{h_C}(h)\ge\frac{\sqrt{2}-1}{2}\kappa_C c_{\mathrm{rel}}\delta_0\sqrt{a_B}\ge 2(1-\beta_b)a_B$ (when $\beta_b=1$, the right-hand side is identically zero and the inequality holds without division by $1-\beta_b$; when $\beta_b<1$, it follows from $a_B\le\rho_*/\delta_0\le\big(\frac{(\sqrt{2}-1)\kappa_C c_{\mathrm{rel}}\delta_0}{4(1-\beta_b)}\big)^2$), so by Eq.~\eqref{eq:thm2b} every $h\in\mathcal{S}_{\rho_*}$ satisfies
+\begin{equation*}
+  \Delta\G(E^*)-\Delta\G(E_C) \ge \frac{1}{2}\gamma\B_{h_C}(h) + \gamma\int_{\partial D_0}\delta_{\mathrm{pin}}\,h\,d\Ha^1 \ge \frac{1}{2}\big(\mathcal{J}(h)-\mathcal{J}(h_C)\big),
+\end{equation*}
+establishing Eq.~\eqref{eq:thm2c_fing}. For any minimizing sequence $\{h_n\}\subset\mathcal{S}_{\rho_*}$, BV compactness gives $h_n\to h_\infty\in\mathcal{S}_{\rho_*}$ in $L^1(D_0)$ ($h_\infty\neq h_C$); since $0\le\beta_w\le 1$ on the Lipschitz domain $D_0$, $\mathcal{J}$ is $L^1$-lower semicontinuous \cite{maggi2012} (for $h\ge 0$ and $\beta_w\in[0,1]$, $\mathcal{J}_{\beta_w}=(1-\beta_w)\mathcal{J}_0+\beta_w\mathcal{J}_1$ is a convex combination of interior subgraph perimeter and zero-extended $\R^2$-subgraph perimeter, so acute corners of $D_0$ impose no angle restriction), giving $\liminf(\Delta\G(E_n^*)-\Delta\G(E_C))\ge\frac{1}{2}(\mathcal{J}(h_\infty)-\mathcal{J}(h_C))>0$ by floor-free uniqueness of $h_C$. Thus $\Delta E^\ddagger>0$ under the stated hypotheses. Uniform shifts $h=h_C+\Delta z$ ($0<\Delta z<\delta_0$) have $\B_{h_C}(h)=0$ and exact depinning energy $(\Delta p_{\mathrm{crit}}^{\mathrm{mean}}-\Delta p)|D_0|\Delta z$. Conversely, on the unit disk $D_0=B_1(0)$ at $\Delta p=0$, $H=\delta_0>0$, $\beta_b\in[0,1)$, $\beta_w\in[0,1]$, an explicit three-stage $L^1(U)$-continuous path from $E_C=\emptyset$ to $U$ has peak excess energy $o(\gamma\delta_0^2)$ as $\delta_0\to 0^+$: (i)~\emph{pinhole nucleation} $h_t(r)=t\delta_0\min(1,\log(1/r)/\log(1/\delta_0))$ ($t\in[0,1]$, zero sidewall cost, $\Delta\G\le\pi\gamma\delta_0^2/\log(1/\delta_0)$ via $\sqrt{1+u^2}-1\le u^2/2$); (ii)~\emph{floor-touching expansion} $h^{(r_p)}(r)=\delta_0\min(1,\log(1/r)/\log(1/r_p))$ ($r_p\in[\delta_0,e^{-1}]$, activating floor rebate $-\gamma(1-\beta_b)\pi r_p^2$), where setting $r_1:=\delta_0/\sqrt{1-\beta_b}$ gives $\Delta\G\le\pi\gamma\delta_0^2/(\log(1/\delta_0)+\frac{1}{2}\log(1-\beta_b))$ on $[\delta_0,r_1]$ and $\Delta\G\le 0$ on $[r_1,e^{-1}]$; and (iii)~\emph{perimeter depinning to $U$} $h_s(r)=(1-s)h^{(e^{-1})}(r)+s\delta_0$ ($s\in[0,1]$), where the floor rebate $\le-\gamma(1-\beta_b)\pi e^{-2}$ dominates the $O(\gamma\delta_0)$ area and sidewall costs so $\Delta\G\le 0$ for all sufficiently small $\delta_0$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:sessile}: 3D Sessile Equipartition and All-Bond-Number Bounds}
+\label{sec:proof3}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sessile}]
+\textbf{Step 3.1 (Vertical scaling, 3A).}
+The vertical diffeomorphism $\Phi_\lambda(x,y,z):=(x,y,\lambda z)$ ($\lambda>0$) fixes $\{z=0\}$ pointwise, preserving $W$ and $\Gamma$ identically; it is therefore admissible for every pinned or chemically patterned equilibrium drop (extending the fixed-contact-surface vertical-deformation pressure identity of \cite{alberti2011}, Eqs.~(3.6)--(3.9), to smooth stationary configurations). Under $\Phi_\lambda$, $|E_\lambda|=\lambda V$, $\Ugrav(E_\lambda)=\lambda^2\Ugrav(E)$, $\int_{W_\lambda}\cos\theta_Y\,d\Ha^2=\mathrm{const}$, and $|M_\lambda|=\int_M\sqrt{\lambda^2(1-\nu_z^2)+\nu_z^2}\,d\Ha^2$, whose $\lambda$-derivative at $\lambda=1$ is $\int_M(1-\nu_z^2)\,d\Ha^2$ (equivalently $\divg_M(0,0,z)=1-\nu_z^2$ in Eq.~\eqref{eq:surf_div}). Stationarity $\frac{d}{d\lambda}\big|_{\lambda=1}\G_{p_0}(E_\lambda)=0$ yields Eq.~\eqref{eq:thm3a}.
+
+\textbf{Step 3.2 (Horizontal scaling and equipartition, 3B).}
+On a homogeneous flat plate ($\theta_Y=\mathrm{const}$) with free contact line, the horizontal dilation $\Psi_\lambda(x,y,z):=(\lambda x,\lambda y,z)$ maps $\{z=0\}$ onto itself and gives $|E_\lambda|=\lambda^2 V$, $|W_\lambda|=\lambda^2 A_0$, $\Ugrav(E_\lambda)=\lambda^2\Ugrav(E)$, and
+\begin{equation*}
+  |M_\lambda| = \int_M\sqrt{\lambda^2(1-\nu_z^2)+\lambda^4\nu_z^2}\,d\Ha^2, \qquad \frac{d}{d\lambda}\bigg|_{\lambda=1}|M_\lambda| = \int_M(1+\nu_z^2)\,d\Ha^2.
+\end{equation*} Stationarity yields the horizontal virial
+\begin{equation*}
+  \gamma\int_M(1+\nu_z^2)\,d\Ha^2 - 2\gamma\cos\theta_Y\,A_0 + 2\Ugrav(E) - 2p_0 V = 0.
+\end{equation*}
+Subtracting Eq.~\eqref{eq:thm3a} eliminates $2\Ugrav$ identically, giving $p_0 V=2\gamma\int_M\nu_z^2\,d\Ha^2-2\gamma\cos\theta_Y A_0$. (At $g=0$, combining this directional vertical--horizontal projection with the isotropic capillary Minkowski identity $3p_0 V=2\Fcap$ \cite{wang2019minkowski,jia2023,mei2026} recovers the geometric identity $\int_M(3\nu_z^2-1)\,d\Ha^2=2\cos\theta_Y A_0$.) Taking twice Eq.~\eqref{eq:thm3a} minus the horizontal virial eliminates $2p_0 V$ and gives $2\Ugrav=2\gamma(|M|-\cos\theta_Y A_0)-3\gamma\int_M(1-\nu_z^2)\,d\Ha^2$, proving Eq.~\eqref{eq:thm3b}. Since $V>0$, $M$ cannot be purely horizontal ($\nu_z^2\not\equiv 1$), so $\Ugrav<\Fcap$ strictly.
+
+\textbf{Step 3.3 (Limiting sharpness, all-$\Bo$ global energy sandwich, and rigorous $\Bo\to\infty$ equipartition).}
+At $\Bo=0$, a spherical cap of radius $R$ has $|M|=2\pi R^2(1-\cos\theta_Y)$, $A_0=\pi R^2\sin^2\theta_Y$, and $\frac{3}{2}\gamma\int_M(1-\nu_z^2)\,d\Ha^2=3\pi R^2\gamma\int_{\cos\theta_Y}^1(1-u^2)\,du=\pi R^2\gamma(2-3\cos\theta_Y+\cos^3\theta_Y)=\Fcap$ identically. For the global lower bound Eq.~\eqref{eq:thm3b_sandwich}: (i) dropping $\Ugrav\ge 0$ and applying the 3D Winterbottom isoperimetric theorem \cite{winterbottom1967,maggi2012} yields $\F(E)\ge\gamma c_{\mathrm{cap}}(\theta_Y)V^{2/3}$; (ii) letting $h(x,y):=\int_0^\infty\mathbf{1}_E(x,y,z)\,dz$ and defining the $\mathcal{L}^3$-null-invariant projected support $S_{\mathrm{proj}}:=\{(x,y)\in\R^2:h(x,y)>0\}$ of area $A_{\mathrm{proj}}>0$, downward fiber rearrangement plus Cauchy--Schwarz gives $\Ugrav(E)\ge\frac{\Delta\rho g}{2}\int_{S_{\mathrm{proj}}}h^2\ge\frac{\Delta\rho g V^2}{2A_{\mathrm{proj}}}$, while vertical slicing gives $|M|\ge\int_M|\nu_z|\,d\Ha^2\ge A_0+2(A_{\mathrm{proj}}-A_0)$ and hence $\Fcap(E)\ge\gamma(1-\cos\theta_Y)A_{\mathrm{proj}}$ (as $2\ge 1-\cos\theta_Y$). Adding and applying AM--GM over $A_{\mathrm{proj}}>0$ gives $\F(E)\ge\F_{\mathrm{pud}}:=\sqrt{2\gamma\Delta\rho g(1-\cos\theta_Y)}\,V$ ($=2\gamma\sin(\theta_Y/2)V/\ell_c$ for $g>0$). Comparing with spherical-cap and cylindrical trial shapes yields Eq.~\eqref{eq:thm3b_sandwich}. Finally, for $g>0$, a circular cylinder $E_{\mathrm{cyl}}$ of thickness $h_\infty=2\ell_c\sin(\theta_Y/2)$ and radius $R=\sqrt{V/(\pi h_\infty)}=\Theta(\ell_c\Bo^{3/4})$ has sidewall excess $2\pi\gamma R h_\infty=O(\Bo^{-3/4})\F_{\mathrm{pud}}$, so any global minimizer $E_{\min}(V)$ satisfies $\F(E_{\min})\le\F(E_{\mathrm{cyl}})=(1+O(\Bo^{-3/4}))\F_{\mathrm{pud}}$. Multiplying $\Fcap(E_{\min})\ge\gamma(1-\cos\theta_Y)A_{\mathrm{proj}}$ and $\Ugrav(E_{\min})\ge\frac{\Delta\rho g V^2}{2A_{\mathrm{proj}}}$ gives $2\sqrt{\Fcap\Ugrav}\ge\F_{\mathrm{pud}}$, whence $(\sqrt{\Fcap}-\sqrt{\Ugrav})^2=\F(E_{\min})-2\sqrt{\Fcap\Ugrav}\le O(\Bo^{-3/4})\F_{\mathrm{pud}}$ and therefore $\Ugrav(E_{\min})/\Fcap(E_{\min})=1-O(\Bo^{-3/8})\to 1$ as $\Bo\to\infty$; likewise, setting $x:=h_{\mathrm{eff}}/h_\infty=V/(h_\infty A_{\mathrm{proj}})$ gives $\frac{1}{2}(x+x^{-1})\le\F(E_{\min})/\F_{\mathrm{pud}}\le 1+O(\Bo^{-3/4})$, forcing $h_{\mathrm{eff}}/h_\infty=1+O(\Bo^{-3/8})\to 1$. (Note that for regular $C^2$ equilibrium global minimizers, combining the slicing estimate $B:=\gamma(1-\cos\theta_Y)A_{\mathrm{proj}}$ with Eq.~\eqref{eq:thm3b} gives $0\le\Fcap-\Ugrav=\frac{3}{2}\gamma\int_M(1-\nu_z^2)\,d\Ha^2\le 3\gamma\int_M(1-|\nu_z|)\,d\Ha^2\le 3(\Fcap-B)\le 3(\F-\F_{\mathrm{pud}})=O(\Bo^{-3/4})\F_{\mathrm{pud}}$, which sharpens both asymptotic rates to $O(\Bo^{-3/4})$.)
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:pendant}: Pendant-Drop Stability--Virial Duality and Strict Tate Improvement}
+\label{sec:proof4}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pendant}]
+\textbf{Step 4.1 (Exact 3D Tate--suction balance and vertical virial).}
+Integrating $\nabla p=-\Delta\rho g\ez$ over $E\subset\{z<0\}$ (ceiling normal $\nuE=+\ez$ on $W$ where $p=p_0$, and $p=\gamma H_M$ on $M$) and using Eq.~\eqref{eq:surf_div} with $\mathbf{X}=\ez$ (on a ceiling $\nuS=-\ez\implies\nm\cdot\ez=+\sin\theta(s)$) gives
+\begin{equation}
+\label{eq:tate_suction}
+  \Delta\rho g V = \gamma\oint_\Gamma \sin\theta(s)\,ds - p_0 A_0.
+\end{equation}
+By the vertical scaling $\Phi_\lambda(x,y,z)=(x,y,\lambda z)$ of Step 3.1 with $\Ugrav(E)=-|\Ugrav(E)|=-\Delta\rho g V\bar{h}$, stationarity yields (valid pinned or free, arbitrary $\theta_Y(x,y)$):
+\begin{equation}
+\label{eq:pendant_vert}
+  p_0 V = \gamma\int_M(1-\nu_z^2)\,d\Ha^2 - 2|\Ugrav(E)|.
+\end{equation}
+
+\textbf{Step 4.2 (Contact-line-vanishing Jacobi test $\phi=z$, 4A).}
+For any $\phi\in H_0^1(M)$ (vanishing identically on $\Gamma\subset\{z=0\}$, eliminating all contact-line Robin terms \cite{sternberg1998,ros1997}), pressure-controlled stability reads
+\begin{equation*}
+  \delta^2\G_{p_0}[\phi] = \gamma\int_M\big(|\nabla_M\phi|^2-|A_M|^2\phi^2\big)\,d\Ha^2 + \Delta\rho g\int_M\nu_z\phi^2\,d\Ha^2 \ge 0.
+\end{equation*}
+Choose $\phi(\mathbf{x}):=z\in H_0^1(M)$. Then $|\nabla_M z|^2=1-\nu_z^2$. Applying the 3D divergence theorem on $E\subset\{z<0\}$ to $\mathbf{V}=(0,0,z^2)$ (which vanishes on $W\subset\{z=0\}$) gives
+\begin{equation*}
+  \int_M (-\nu_z)z^2\,d\Ha^2 = -\int_E \partial_z(z^2)\,d\mathbf{x} = +2\int_E|z|\,d\mathbf{x} = 2V\bar{h}.
+\end{equation*}
+Substituting into $\delta^2\G_{p_0}[z]\ge 0$ and applying Cauchy--Schwarz to $\int_M(-\nu_z)\,d\Ha^2=A_0$ ($\int_M\nu_z^2\,d\Ha^2\ge A_0^2/|M|$) proves Eq.~\eqref{eq:thm4a_stab}. Now substitute Eq.~\eqref{eq:pendant_vert}, $\gamma\int_M(1-\nu_z^2)\,d\Ha^2=p_0 V+2\Delta\rho g V\bar{h}$, into $\gamma$ times Eq.~\eqref{eq:thm4a_stab}: the gravity terms $2\Delta\rho g V\bar{h}$ cancel identically, leaving Eq.~\eqref{eq:thm4a_p0} (strictly positive since $V>0$ forbids flat $M$). Substituting Eq.~\eqref{eq:thm4a_p0} into Eq.~\eqref{eq:tate_suction} proves Eq.~\eqref{eq:thm4a_tate}. At $g=0$ on a lower hemisphere of radius $R$ ($\theta=\pi/2$, $p_0=2\gamma/R$, $V=\frac{2}{3}\pi R^3$, $|A_M|^2=2/R^2$, $z=-R\cos\alpha$), $p_0 V=\frac{4}{3}\pi R^2\gamma=\gamma\int_M|A_M|^2 z^2\,d\Ha^2$ attains exact equality.
+
+\textbf{Step 4.3 (2-to-1 duality and hydrophobic quadratic ceilings, 4B).}
+On a homogeneous ceiling ($\theta_Y=\mathrm{const}$) with free contact line, horizontal scaling gives $\gamma\int_M(1+\nu_z^2)\,d\Ha^2-2\gamma\cos\theta_Y A_0-2|\Ugrav|-2p_0 V=0$. Subtracting Eq.~\eqref{eq:pendant_vert} gives $p_0 V=2\gamma\int_M\nu_z^2\,d\Ha^2-2\gamma\cos\theta_Y A_0$, while $2\times\text{Eq.~\eqref{eq:pendant_vert}}-\text{Horizontal}$ yields $|\Ugrav|=\frac{3}{2}\gamma\int_M(1-\nu_z^2)\,d\Ha^2-\Fcap=\frac{3}{2}(p_0 V+2|\Ugrav|)-\Fcap$, rearranging to $|\Ugrav|=\frac{1}{2}\Fcap-\frac{3}{4}p_0 V$ (Eq.~\eqref{eq:thm4b_dual}). Hence $|\Ugrav|<\frac{1}{2}\Fcap\iff p_0>0$. When $\theta_Y\in[\pi/2,\pi)$, Cauchy--Schwarz gives $p_0 V\ge 2\gamma A_0(-\cos\theta_Y+A_0/|M|)>0$; inserting into Eq.~\eqref{eq:tate_suction} and multiplying by $V>0$ yields the quadratic inequality $\Delta\rho g V^2-(\gamma\sin\theta_Y P_0)V+2\gamma A_0^2(-\cos\theta_Y+A_0/|M|)\le 0$, whose larger root and nonnegative discriminant yield both inequalities in Eqs.~\eqref{eq:thm4b_quad}--\eqref{eq:thm4b_hyd}.
+
+\textbf{Step 4.4 (Volume-controlled ceilings, 4C).}
+Both $\phi_{\mathrm{pinch}}=z(z-c)$ and $\phi_x=(x-\bar{x})z$, $\phi_y=(y-\bar{y})z$ lie in $H_0^1(M)$ and satisfy $\int_M\phi\,d\Ha^2=0$, so they are admissible in $\delta^2\F[\phi]\ge 0$ regardless of pinning or patterning. Applying the 3D divergence theorem on $E$ to $(0,0,z^2(z-c)^2)$ and $(0,0,r_\perp^2 z^2)$ yields Eqs.~\eqref{eq:thm4c_pinch} and \eqref{eq:thm4c_tilt}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:bridge}: Capillary Bridges, Lateral Pinning, and Finite-Drop Homogenization}
+\label{sec:proof5}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bridge}]
+\textbf{Step 5.1 (Capillary-bridge pull-off virial, 5A).}
+Applying the surface divergence theorem Eq.~\eqref{eq:surf_div} to $\mathbf{X}=(0,0,z)$ ($\divg_M\mathbf{X}=1-\nu_z^2$) on $M$ and using the 3D divergence theorem on $E$ for $p z\ez$ ($\divg(p z\ez)=p_0-2\Delta\rho g z$, vanishing on $W_0\subset\{z=0\}$ and contributing $H p(H)A_H$ on $W_H\subset\{z=H\}$) together with $F_{\mathrm{top}}=\gamma\oint_{\Gamma_H}\sin\theta_H(s)\,ds-p(H)A_H$ yields the substrate-independent vertical bridge virial
+\begin{equation*}
+  H F_{\mathrm{top}} = \gamma\int_M(1-\nu_z^2)\,d\Ha^2 + 2\Delta\rho g V\bar{z} - p_0 V.
+\end{equation*}
+Similarly, applying Eq.~\eqref{eq:surf_div} to $\mathbf{X}=\mathbf{x}_\perp=(x,y,0)$ ($\divg_M\mathbf{x}_\perp=1+\nu_z^2$), using $\divg(p\mathbf{x}_\perp)=2p$ on $E$ (with $\mathbf{x}_\perp\cdot\nuE=0$ on $W_0\cup W_H$) and $\mathbf{x}_\perp\cdot\nm=\cos\theta_i(s)(\mathbf{x}_\perp\cdot\mathbf{n}_{W_i})$ along $\Gamma_i$ ($i\in\{0,H\}$), yields the general horizontal bridge virial (valid pinned or free):
+\begin{equation*}
+  2p_0 V - 2\Delta\rho g V\bar{z} = \gamma\int_M(1+\nu_z^2)\,d\Ha^2 - 2(B_0+B_H), \qquad B_i:=\frac{\gamma}{2}\oint_{\Gamma_i}\cos\theta_i(s)(\mathbf{x}_\perp\cdot\mathbf{n}_{W_i})\,ds.
+\end{equation*}
+Eliminating $p_0 V$ immediately proves Eq.~\eqref{eq:thm5a}; using $F_{\mathrm{top}}-F_{\mathrm{bot}}=\Delta\rho g V$ gives $H\bar{F}$. Under a horizontal origin shift $\mathbf{x}_\perp\mapsto\mathbf{x}_\perp+\mathbf{c}$, $B_0+B_H$ shifts by $\frac{\gamma}{2}\mathbf{c}\cdot(\oint_{\Gamma_0}\cos\theta_0\,\mathbf{n}_{W_0}\,ds+\oint_{\Gamma_H}\cos\theta_H\,\mathbf{n}_{W_H}\,ds)=0$ by horizontal force balance Eq.~\eqref{eq:thm5c} (with $g_\parallel=0$ on flat plates), so $B_0+B_H$ is origin-independent although each $B_i$ individually is not. When $\theta_0,\theta_H$ are constant (free contact lines on homogeneous plates), the 2D divergence theorem $\frac{1}{2}\oint_{\Gamma_i}(\mathbf{x}_\perp\cdot\mathbf{n}_{W_i})\,ds=A_i$ yields $B_0+B_H=\gamma(\cos\theta_0 A_0+\cos\theta_H A_H)$. At $g=0$, $1-3\nu_z^2\le 1$ gives the hydrophobic repulsion criterion $|M|<2(|\cos\theta_0|A_0+|\cos\theta_H|A_H)$ (giving an exact 3D non-axisymmetric counterpart to the axisymmetric repulsive-nodoid regime analyzed in \cite{nagy2022}), while $|\nu_z|\le 1/\sqrt{3}\implies 1-3\nu_z^2\ge 0$ gives the hydrophilic attraction floor. On a circular cylinder ($\theta_0=\theta_H=\pi/2$, $|\nu_z|\equiv 0$), Eq.~\eqref{eq:thm5a} reduces identically to $F_{\mathrm{pull}}=\pi R\gamma$ (strictly above the zero hydrophilic attraction floor since $\cos(\pi/2)=0$). For thin bridges between uniformly hydrophilic plates (fixed $\cos\theta_0+\cos\theta_H>0$, $A_0,A_H=\Theta(R^2)$, and bounded lateral area $|M|=O(RH)$ as $H/R\to 0$), the lateral integral is $O(\gamma R)$ compared to the $O(\gamma R^2/H)$ wall term, so $F_{\mathrm{pull}}/\big[\frac{\gamma}{H}(\cos\theta_0 A_0+\cos\theta_H A_H)\big]\to 1$; by contrast, if $\cos\theta_i\to 0$ simultaneously with $H/R\to 0$ (as on the exact zero-gravity catenoid $r(z)=R\cosh((z-H/2)/R)$, where $\cos\theta_0=\cos\theta_H=\tanh(H/(2R))$), the lateral and wall contributions remain comparable and $F_{\mathrm{pull}}\to 2\pi\gamma R$, twice the wall floor $\pi\gamma R$.
+
+\textbf{Step 5.2 (3D Rayleigh--Plateau stability ceilings, 5B).}
+At $g=0$, $H_M=p_0/\gamma=\mathrm{const}$, so $|A_M|^2=\frac{1}{2}H_M^2+\frac{1}{2}(\kappa_1-\kappa_2)^2\ge p_0^2/(2\gamma^2)$, and if $K_M\le 0$, $|A_M|^2=H_M^2-2K_M\ge p_0^2/\gamma^2$. Choosing a nonzero linear combination $\phi=c_1 u_1+c_2 u_2\in H_0^1(M)$ of the first two orthonormal Dirichlet eigenfunctions of $-\Delta_M$ with $\int_M\phi\,d\Ha^2=0$, single-global-volume-constraint Dirichlet stability gives $\inf_M|A_M|^2\int_M\phi^2\le\int_M|\nabla_M\phi|^2\le\lambda_2^{\mathrm{Dir}}(M)\int_M\phi^2$, proving Eq.~\eqref{eq:thm5b}; on a pinned cylinder, $\lambda_2^{\mathrm{Dir}}=\min(4\pi^2/H^2,\pi^2/H^2+1/R^2)\ge 1/R^2\iff H\le 2\pi R$ (exact equality at $H=2\pi R$). When the plates are flat with $C^1$ adhesion $\cos\theta_Y\in C^1$ in a neighborhood of $\Gamma_0\cup\Gamma_H$ satisfying $\theta_0=\theta_H=\pi/2$ and $\partial_{\mathbf{n}_{W_i}}(-\cos\theta_Y)=0$ along $\Gamma_0\cup\Gamma_H$ (e.g., homogeneous neutral flat plates $\theta_Y\equiv\pi/2$ near $\Gamma_0\cup\Gamma_H$, or directly imposing the boundary-term-free Neumann quadratic form), uniform Taylor expansion on the plates ensures that both the geometric and chemical free-contact-line Robin boundary terms vanish identically \cite{vogel1987,ros1997}, so $\phi=\cos(\pi z/H)-c\in H^1(M)$ is admissible under single-global-volume-constraint Neumann stability and gives Eq.~\eqref{eq:thm5b_neu}, recovering $H\le\pi R\iff H\le(\pi V)^{1/3}$ for cylinders (with exact equality at the limiting cylinder $H=\pi R=(\pi V)^{1/3}$).
+
+\textbf{Step 5.3 (Lateral pinning decomposition, Furmidge bounds, and escapes, 5C).}
+Integrating $\nabla p=\Delta\rho\mathbf{g}$ (with $\mathbf{g}=g_\parallel\ee-g_\perp\ez$) over the bounded drop $E$ (so $p(\mathbf{x})$ is bounded and $p(\mathbf{x})(\nuS\cdot\ee)$ is integrable on the finite-area wetted patch $W$), contracting with $\ee\perp\ez$, and applying Eq.~\eqref{eq:surf_div} with $\mathbf{X}=\ee$ gives the conormal balance $F_\parallel=-\gamma\oint_\Gamma(\nm\cdot\ee)\,ds-\int_W p(\mathbf{x})(\nuS\cdot\ee)\,d\Ha^2$; substituting the geometric conormal decomposition $\nm=\cos\theta(s)\ns-\sin\theta(s)\nuS$ along smooth contact-line segments $\Gamma\subset\Sigma_{\mathrm{smooth}}$ yields Eq.~\eqref{eq:thm5c}. On a flat plate ($\nuS=\ez\perp\ee$), $F_\parallel=-\gamma\oint_\Gamma\cos\theta(s)(\mathbf{n}_\Gamma\cdot\ee)\,ds$ \cite{tadmor2019} (Eqs.~(3.9)--(3.14)); slicing at each $y\in[0,w]$ into $N(y)$ chords $[x_j^-(y),x_j^+(y)]$ yields $F_\parallel=\gamma\int_0^w\sum_{j=1}^{N(y)}[\cos\theta(x_j^-)-\cos\theta(x_j^+)]\,dy\le\gamma(\cos\theta_R-\cos\theta_A)\int_0^w N(y)\,dy$, giving $k\le 1$ when $N(y)\equiv 1$, sharp over admissible measurable contact-angle profiles $\theta(s)\in[\theta_R,\theta_A]$ via the monotonic step profile ($\theta=\theta_A$ on front, $\theta_R$ on rear \cite{tadmor2019,stern2025}, and approached arbitrarily closely by smooth transitions across $O(\varepsilon)$ neighborhoods of the lateral extrema). For any admissible affine-in-$x$ profile $\cos\theta(x)=a-bx$ with $0\le b\le(\cos\theta_R-\cos\theta_A)/L$ and $\theta_R<\theta_A$, Green's theorem gives $F_\parallel=-\gamma\iint_W\partial_x(\cos\theta(x))\,dA=\gamma b A_0$, so $k=b A_0/[w(\cos\theta_R-\cos\theta_A)]\le A_0/(wL)$; in particular, the endpoint-normalized profile traversing the full prescribed interval ($b=(\cos\theta_R-\cos\theta_A)/L$) yields $k_{\mathrm{aff}}=A_0/(wL)$, giving $k_{\mathrm{aff}}=1/2$ for axis-aligned diamonds and for triangles having an edge parallel or perpendicular to $\ee$ onto which the opposite vertex projects orthogonally (so the edge forms a full side of the axis-aligned bounding box; oblique triangles such as $(0,0),(1,0),(2,1)$ have $k_{\mathrm{aff}}=1/4$). For the rough-substrate escape, a rectangular pocket whose walls are aligned with $\mathbf{g}=g_\parallel\ee-g_\perp\ez$ and carry $\theta_Y=\pi/2$ admits an exact 3D planar equilibrium meniscus orthogonal to $\mathbf{g}$ ($H_M\equiv 0$, $p(\mathbf{x})=\Delta\rho\mathbf{g}\cdot(\mathbf{x}-\mathbf{x}_M)$), supporting arbitrary $F_\parallel=\Delta\rho V g_\parallel=-\int_W p(\nuS\cdot\ee)\,d\Ha^2$ even as $\gamma\to 0$.
+
+For the flat narrow-stripe escape with $0<\theta_R<\theta_A<\pi/2$ on $x\in[-a/2,a/2]$ (assuming a Gibbs-admissible chemical contrast at $x=\pm a/2$ with the dry exterior more hydrophobic than $\theta_A$ and the prescribed interval $[\theta_R,\theta_A]$ binding at depinning) under zero normal gravity ($g_\perp=0$; when $g_\perp\neq 0$, the integrated lateral force balance $\gamma(\cos\theta_R-\cos\theta_A)=\Delta\rho g_\parallel A_{\mathrm{cross}}$ remains unchanged, whereas the profile and dimensionless coefficient depend additionally on $C=\Delta\rho g_\perp a^2/\gamma$), the convex-drop curvature convention $H_M=-(z'/\sqrt{1+z'^2})'$ gives the exact 2D translation-invariant Young--Laplace equation
+\begin{equation*}
+  -\gamma\left(\frac{z'(x)}{\sqrt{1+z'(x)^2}}\right)' = p_0 + \Delta\rho g_\parallel x, \qquad z(\pm a/2)=0,\quad z'(-a/2)=\tan\theta_R,\quad z'(a/2)=-\tan\theta_A.
+\end{equation*}
+Multiplying by $z'(x)$ and integrating over $[-a/2,a/2]$ gives $\gamma(\cos\theta_A-\cos\theta_R)=-\Delta\rho g_\parallel\int_{-a/2}^{a/2}z\,dx$, i.e., $\gamma(\cos\theta_R-\cos\theta_A)=+\Delta\rho g_\parallel A_{\mathrm{cross}}>0$. Rescaling $\xi:=x/a\in[-1/2,1/2]$, $\zeta:=z/a$, $\tilde{p}_0:=p_0 a/\gamma$, $B:=\Delta\rho g_\parallel a^2/\gamma>0$, and $u:=\zeta'/\sqrt{1+\zeta'^2}$ uniquely fixes $\tilde{p}_0=\sin\theta_R+\sin\theta_A>0$ and gives the concave parabola $u_B(\xi)=\sin\theta_R(\frac{1}{2}-\xi)-\sin\theta_A(\frac{1}{2}+\xi)+\frac{B}{2}(\frac{1}{4}-\xi^2)$. As $B$ increases from $0$ to the unique threshold $B_{\max}>2(\sin\theta_R+\sin\theta_A)$ where $\max_{[-1/2,1/2]}u_B=1$ (at a strictly interior point $\xi_*\in(-1/2,1/2)$ with $u_{B_{\max}}''(\xi_*)=-B_{\max}<0$), $u_B>-1$ everywhere and the height-closure integral $I(B):=\int_{-1/2}^{1/2}u_B(\xi)/\sqrt{1-u_B(\xi)^2}\,d\xi$ is continuous and strictly increasing from $I(0)=(\cos\theta_A-\cos\theta_R)/(\sin\theta_R+\sin\theta_A)<0$ to $+\infty$ as $B\uparrow B_{\max}^-$ (since $1-u_{B_{\max}}(\xi)^2\le B_{\max}(\xi-\xi_*)^2$ creates a non-integrable $1/|\xi-\xi_*|$ singularity). Hence there exists a unique $B_*(\theta_R,\theta_A)\in(0,B_{\max})$ with $I(B_*)=0$, yielding a unique positive equilibrium profile $\zeta(\xi)>0$ on $(-1/2,1/2)$ with dimensionless area $\tilde{A}_*=(\cos\theta_R-\cos\theta_A)/B_*>0$. Consequently, on a stripe of width $a$ and periodic length $L_y$, the critical body force satisfies $\Delta\rho g_{\parallel,\mathrm{crit}}/\gamma=F_\parallel/(\gamma V)=B_*(\theta_R,\theta_A)/a^2=\Theta(a^{-2})\to\infty$ as $a\to 0$; at fixed total volume $V=L_y\tilde{A}_*a^2$, this gives $F_\parallel/(\gamma V^{1/3})=(\cos\theta_R-\cos\theta_A)V^{2/3}/(\tilde{A}_* a^2)=\Theta(V^{2/3}/a^2)\to\infty$.
+
+\textbf{Step 5.4 (Non-asymptotic Poisson-potential homogenization sandwich, 5D).}
+For a $Y$-periodic bounded measurable chemical pattern, Calder\'on--Zygmund elliptic regularity on $\T^2$ \cite{gilbarg2001} yields $\phi\in W^{2,p}(\T^2)$ for every $p<\infty$, whence Morrey's embedding ($p>2$) gives a continuous bounded periodic vector field $\mathbf{w}=\nabla\phi\in C^{0,\alpha}(\T^2;\R^2)\subset L^\infty(Y;\R^2)$ with $\divg\mathbf{w}=\cos\theta_Y-\cos\theta_{\mathrm{CB}}$ ($\|\mathbf{w}\|_\infty=O(\ell\,\Delta\cos\theta_Y)$). Since $\int_E z\,d\mathbf{x}<\infty$, both $\F(E)$ and $\F_{\mathrm{CB}}(E)$ are finite and their identical gravitational and free-surface terms cancel directly, leaving $\F(E)-\F_{\mathrm{CB}}(E)=\Fcap(E)-\Fcap^{\mathrm{CB}}(E)=-\gamma\int_W\divg\mathbf{w}\,dA$; since $W\subset\R^2$ is bounded with finite 2D perimeter ($\Ha^1(\partial^*W)<\infty$), applying the 2D Gauss--Green theorem for sets of finite perimeter \cite{maggi2012} to standard mollifications $\mathbf{w}_\varepsilon:=\rho_\varepsilon*\mathbf{w}\in C^\infty(\T^2;\R^2)$ and passing to the limit $\varepsilon\downarrow 0$ (since $\mathbf{w}_\varepsilon\to\mathbf{w}$ uniformly on $\partial^*W$ by continuity and $\divg\mathbf{w}_\varepsilon\to\divg\mathbf{w}$ in $L^1(W)$) gives Eq.~\eqref{eq:thm5d} immediately, with the identical step for $\sqrt{1+|\nabla h|^2}-r_0=\divg\mathbf{w}_r$ on Lipschitz rough graphs $h\in W^{1,\infty}(\T^2)$ over any bounded finite-perimeter $D\subset\R^2$. Writing $P(W):=\Ha^1(\partial^*W)$, whenever $|W|>0$, Eq.~\eqref{eq:thm5d} yields the relative wetting-energy deviation $|\F(E)-\F_{\mathrm{CB}}(E)|/(\gamma|W|)\le\|\mathbf{w}\|_{L^\infty}P(W)/|W|=O(\ell\,\Delta\cos\theta_Y\,P(W)/|W|)$, which decays as $O(\ell/R)$ for shape-regular footprints obeying $P(W)/|W|=O(1/R)$ (whereas arbitrary finite-perimeter footprints composed of $O(\ell)$-scale disconnected patches can have $P(W)/|W|=\Theta(\ell^{-1})$ and $O(1)$ relative energy discrepancy). Across a contact-line shift of one pattern period $\ell$, the boundary-integral energy varies by at most $O(\gamma\ell\,\Delta\cos\theta_Y\,P(W))$, corresponding to a characteristic lateral force scale $O(\gamma\,\Delta\cos\theta_Y\,P(W))$ (i.e., $O(\gamma R)$ for shape-regular drops, independent of $\ell$). Thus Eq.~\eqref{eq:thm5d} quantitatively separates bulk-averaged global energy from boundary-localized energy modulations at finite drop size \cite{gao2007} (while a full theory of contact-angle hysteresis additionally requires characterizing local energy minimizers and contact-line derivatives \cite{alberti2005,caffarelli2007,alberti2011}).
+\end{proof}
+
+\section{Numerical Benchmarks and Experimental Validation}
+\label{sec:validation}
+
+\subsection{Reproducible Sharp-Interface ODE and 3D Variational Benchmarks}
+\label{subsec:numerics}
+
+To test Theorems~\ref{thm:omniphobic}--\ref{thm:bridge} numerically, we carry out a deterministic sharp-interface numerical benchmark suite (adaptive Runge--Kutta RK45 integration at \texttt{rtol}=$10^{-12}$, \texttt{atol}=$10^{-13}$ for the main sessile/pendant/bridge sweeps, and \texttt{rtol}=$10^{-13}$, \texttt{atol}=$10^{-14}$, \texttt{max\_step}=$0.01$ for the 8-component exact $\psi=0$ variational sensitivity endpoint and 4 wide-tip boundary solves; standing Bond number $\Bo=\Delta\rho g V^{2/3}/\gamma$; L-BFGS-B tolerances \texttt{ftol}=$10^{-14}$, \texttt{gtol}=$10^{-9}$ for 3D drop/bridge mesh candidates, \texttt{ftol}=$10^{-11}$, \texttt{gtol}=$10^{-6}$ for 2D barrier slices, \texttt{ftol}=$10^{-12}$, \texttt{gtol}=$10^{-7}$ for 2D Cassie initialization and sharp free-node polish, and active-support SLSQP \texttt{ftol}=$10^{-12}$ with \texttt{ftol}=$10^{-14}$ warm-restart polish, \texttt{maxiter}=$400$, radical regularization $\varepsilon^2=10^{-24}$, and LP-duality KKT acceptance $<10^{-5}$ for 1D Beltrami estimates) comprising four modules:
+
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Selected sharp-interface omniphobic equilibrium branches and Theorem~\ref{thm:omniphobic}C transport sharpness (Theorem~\ref{thm:omniphobic}):} Axisymmetric meniscus ODE constructions verifying signed force balance together with Young's equality Eq.~\eqref{eq:young_frame} on smooth walls or explicit bilateral Gibbs pinning inequalities (both receding and advancing facet slopes $\ge 0$) on sharp ridges across 39 solved equilibria (zero artificial pressure offset: 6 Tier~I vertical-pillar and 3 Tier~I $60^\circ$-frustum equilibria including exact flat zero-pressure equilibria at $\theta_Y+\psi_w=\pi$; 12 Tier~II overhangs separating the 7 smooth $\sin\theta_Y$ equilibria for $\theta_Y\le 90^\circ$ from the 5 outer-corner bilateral Gibbs-pinned ridge equilibria for $\theta_Y>90^\circ$; 6 wetting-regime smooth Tier~III vertical-lip overhanging past-equator spherical caps at $\cos\theta_Y$ for $\theta_Y<90^\circ$---leaving $\theta_Y\ge 90^\circ$ explicitly marked not applicable on that hanging outer lip, since a hemisphere at its bottom edge has a wetted horizontal underside with receding slope $\gamma\cos\theta_Y<0$ for $\theta_Y>90^\circ$; and 12 Tier~III optimal/inner-ridge equilibria combining 6 local optimal smooth lips at $\psi_{\mathrm{lip}}=\pi/2+\theta_Y$ for $\theta_Y<90^\circ$ attaining local Tier~III projected traction equality $2\gamma/R_{\mathrm{contact}}$ without identifying $R_{\mathrm{contact}}$ with $R_{\mathrm{throat}}$ and 6 inner pore-throat horizontal-underside bilateral Gibbs-pinned hemispheres for $\theta_Y\ge 90^\circ$ on solid $r\ge R_{\mathrm{throat}},z\ge -t$, zero advancing margin at $90^\circ$) cleanly separated from 15 Theorem~\ref{thm:omniphobic}A-obstructed cases (plus 6 outer-lip wetting-branch N/A entries), plus 12 separate ODE, actual-solid-distance, and exterior-slab-blockage verifications of the unbounded separating doubly re-entrant bevelled-ridge plate $S_{\mathrm{DR}}$ ($0<\beta<\theta_Y$, giving strictly positive receding and advancing Gibbs margins across $\theta_Y\in[5^\circ,150^\circ]$) achieving Theorem~\ref{thm:omniphobic}C rigid-transport sharpness $\Delta p=2\gamma/R_{\mathrm{throat}}$, paired with 4000-point 3D contact-line quadrature (12 genuinely non-planar undulating curves with amplitudes $0.15$--$0.30$ plus 4 planar baselines, 2D slit semicircle, and Tier~II tilt verification). These constructions verify prescribed boundary-condition realizations rather than maximizing breakthrough pressure over all possible contact-line placements on a complete multi-facet solid.
+  \item \emph{KKT-checked discrete active-support 1D Beltrami estimate and piecewise-linear triangulated 2D four-branch trial-slice barrier comparison (Theorem~\ref{thm:barrier}):} A discrete $M=40$-slab active-support SLSQP numerical estimate $\Delta E^\ddagger_{\mathrm{1D,num}}$ of Eq.~\eqref{eq:thm2c_minimax} (using an initial $n_{\mathrm{vol}}=28$ volume grid plus Wenzel endpoint and 7-point peak refinement; optimizing over the restricted active-support floor-free $K$-slab problem $x_K>0$ to avoid the $O(a^{-1/2})$ zero-area trailing-slab kink alongside 3 strictly positive floor-touching multi-starts, requiring SLSQP \texttt{status}=$0$, primal feasibility $<10^{-8}$, and exact LP-duality constrained KKT stationarity $<10^{-5}$ on every accepted slice of that restricted discrete problem---achieving $672/672$ converged optimization slices ($622$ distinct parameter--volume--discretization combinations across the 16 circular pores [539], the reference pore [28], and the 3 refinement grids $M\in\{20,40,60\}$ [105], corresponding to $554$ distinct physical parameter--volume tuples), with all 672 slices consistency-checked against solver status, physical domain bounds, objective-peak consistency, feasibility, and KKT thresholds, yielding max equality error $\le 3.4{\times}10^{-12}$, max inequality violation $\le 5.8{\times}10^{-12}$, and max KKT residual $\le 6.8{\times}10^{-6}$; representing the exact disk profile $\Phi_{B_R,\beta_w}(a)$ proved in Step~2.4 by a $2001$-point $C^1$ PCHIP interpolant $\widetilde{\Phi}(a)=F(\sqrt{a/\pi})$ whose endpoint derivative gives $\lim_{a\downarrow 0}\widetilde{\Phi}(a)\widetilde{\Phi}'(a)=F'(0)^2/(2\pi)$---agreeing with the analytical limit $2\theta_w-\sin(2\theta_w)=4.7803017$ at $\theta_w=115^\circ$ to $4.2{\times}10^{-7}$---and radical regularization $\varepsilon^2=10^{-24}$, verified numerically at finite-difference step $h=10^{-6}$ against interior central, second-order one-sided sloped $a(H)=0$, and flat zero-area-tail active-coordinate finite differences to $\le 10^{-9}$ across all three vectors, noting that finite discretization and active-support stationarity give a numerical estimate rather than a certified global continuum bound) paired with a continuous piecewise-linear triangulated 2D height-graph four-branch trial-slice comparison (Eq.~\eqref{eq:thm2a}): on the area-matched polygonal base $D_{\mathrm{poly}}$ of area $\pi$ (with $O(N_\phi^{-2})$ polygonal boundary discretization of $\partial D_0$), each annular quad is averaged symmetrically across both diagonal triangulations together with the exact central triangle fan, so for every admissible nodal height vector the discrete surface area and volume equal the exact continuum mean of two continuous piecewise-linear graphs---eliminating both checkerboard null modes (verified directly on $h_{ij}=\frac{1}{2}+(-1)^{i+j}/n$ at $n\in\{16,32,64\}$ against the theoretical continuum lower bound) and radial midpoint volume bias. Competing centered sagging and off-center wall-hugging depinning seeds (smoothed first and snapped at $h\ge H-1.5\varepsilon_{\mathrm{floor}}$, $\varepsilon_{\mathrm{floor}}=0.015H$) alongside direct floor-contacting centered mesa and off-center wedge seeds (snapped directly at $h\ge H-10^{-8}$) per volume slice---using exact wet-triangle criterion $\min(h_a,h_b,h_c)\ge H-10^{-12}$, re-optimizing free nodes at $\varepsilon_{\mathrm{floor}}=0$, selecting the lowest-energy branch within candidate tolerance $5{\times}10^{-4}V_U$ (with lowest-energy fallback; achieved slice-volume residual $\le 9.73{\times}10^{-6}<10^{-5}$ across all 20 pores), and classifying contact via $a_B>10^{-9}$ and $\max h_{\mathrm{wall}}>10^{-3}H$---yields a discrete-mesh numerical comparison (not a continuous-path certificate) across 16 circular pores (normalized by $\Delta p_{\mathrm{CF}}:=\Delta p_{\mathrm{crit}}^{\mathrm{mean}}$), a $(16{\times}24)\to(24{\times}36)\to(32{\times}48)$ mesh check, 4 non-circular pores, and a $\theta_b=30^\circ$ negative control.
+  \item \emph{Axisymmetric Young--Laplace and 2D rivulet ODEs (Theorems~\ref{thm:sessile}--\ref{thm:bridge}):} 70/70 attempted sessile drops retained with zero post-hoc filtering, spanning $\Bo\in[2.22{\times}10^{-3},1497.7]$ via Simpson quadrature and modified-Bessel flat-puddle initialization (comparing total energy against Theorem~\ref{thm:sessile}B's lower bound $\F_{\mathrm{LB}}:=\max(\gamma c_{\mathrm{cap}}(\theta_Y)V^{2/3}, 2\gamma\sin(\theta_Y/2)V/\ell_c)$); 24 single-connected pendant drops; 8 small-$g$ hemisphere-bifurcation angles at apex curvature $k_0=50$ alongside the exact $g=0$ analytical ratio $(2+\cos\theta)/(2(1-\cos\theta))$; a 29-radius axisymmetric hanging-drop envelope across tip radii $r_{\mathrm{tip}}/\ell_c\in[0.20,3.75]$ (drop-weight fraction $f_{\mathrm{Tate}}:=\Delta\rho g V/(2\pi r_{\mathrm{tip}}\gamma)$, Theorem~\ref{thm:pendant}C pinch quadratic form $Q_{\mathrm{pinch}}$) at \texttt{max\_step}=$0.015$ separating the 25 sampled interior stationary-volume radii ($r_{\mathrm{tip}}/\ell_c\le 3.20$, verified $dV/dk_0=0$ to $|dV/dk_0|/V\le 3.4{\times}10^{-4}$) from the 4 sampled wide-tip exact $\theta=0$ boundary radii ($3.40$--$3.75$, numerically resolved at $\psi(s_*)=0$ via the 8-component variational sensitivity ODE at \texttt{rtol}=$10^{-13}$, \texttt{atol}=$10^{-14}$, \texttt{max\_step}=$0.01$ with zero angle cutoff), supplemented by continuous branch-transition localization numerically resolving $\psi(s_*)=0$, $\partial V/\partial k_0|_{r=r_{\mathrm{tip}}}=V_{k_0}-(V_s/r_s)r_{k_0}=0$ to residual $\le 10^{-12}$ (without global optimality certification over all equilibrium families) together with direct shooting at all 50 individual Harkins--Brown tip radii; 8 $g=0$ Delaunay + 4 $g>0$ gravity + 2-component bridges; and 8 graph-regime $25^\circ/75^\circ$ plus 4 overhanging-arc $30^\circ/110^\circ$ 2D narrow-stripe rivulets at $g_\perp=0$.
+  \item \emph{3D non-axisymmetric sharp-interface mesh numerical candidates (Theorems~\ref{thm:sessile}A, \ref{thm:pendant}A, \ref{thm:bridge}A):} Double-precision augmented-Lagrangian L-BFGS-B numerical candidates with exact analytical gradients ($40{\times}64$ pinned sessile meshes, $28{\times}48$--$32{\times}56$ free-CL/pendant meshes, $56{\times}64$ bridge meshes), checked not only by necessary scaling-virial residuals (which alone do not certify continuum equilibrium) but also by independent boundary force balance $(p_0 A_0 \mp \Delta\rho g V)/\gamma \approx \oint_\Gamma\sin\theta\,ds \le P_0$ and both perimeter-averaged effective contact angles $\theta_{\mathrm{eff}}:=\arccos(\frac{1}{P_0}\oint_\Gamma\cos\theta\,ds)$ and pointwise discrete rim extrema $[\theta_{\min},\theta_{\max}]$: 6 sub-hemispherical non-circular pinned sessile numerical candidates ($\theta_{\mathrm{eff}}\in[59.9^\circ,66.9^\circ]$ outward-rounded, pointwise discrete rim angles $\theta\in[30.1^\circ,81.1^\circ]<90^\circ$ everywhere, obeying $(p_0 A_0 - \Delta\rho g V)/(\gamma P_0)\le 0.895<1$ and independent force-balance error $\le 1.6\%$, testing Theorem~\ref{thm:sessile}A's vertical virial without substituting non-intrinsic angles into $\Fcap$) plus 4 free-contact-line axisymmetric numerical candidates ($\theta_Y\in[65^\circ,130^\circ]$, $\Bo\in[0.79,9.53]$, effective-angle error $|\theta_{\mathrm{eff}}-\theta_Y|\le 0.9^\circ$, pointwise discrete rim deviation $\le 3.7^\circ$ from alternating-diagonal triangulation anisotropy, independent force-balance error $\le 1.0\%$, equipartition residual $\le 6{\times}10^{-5}$, vertical-virial residual $\le 2.0{\times}10^{-3}$, testing Theorem~\ref{thm:sessile}B); 6 non-circular pinned pendant fixed-volume numerical candidates (4 passing and 2 overhanging candidates failing Theorem~\ref{thm:pendant}A's necessary $\phi=z$ test, conditional on discrete equilibrium accuracy and without claiming an uncomputed constrained volume-stability spectrum or certified equilibrium stability); and 6 non-circular pinned capillary bridge numerical candidates at $g=0$ and $g=0.8$ testing Theorem~\ref{thm:bridge}A.
+\end{enumerate}
+
+Key quantitative summaries (outward-rounded achieved values across all numerical benchmark suites) are reported in Table~\ref{tab:numerics} and Figures~\ref{fig:omniphobic}--\ref{fig:bridges}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Quantitative summary of the CPU-reproducible sharp-interface numerical benchmarks (main ODEs \texttt{rtol}=$10^{-12}$, \texttt{atol}=$10^{-13}$; sensitivity $\psi=0$ ODE \texttt{rtol}=$10^{-13}$, \texttt{atol}=$10^{-14}$, \texttt{max\_step}=$0.01$; standing $\Bo=\Delta\rho g V^{2/3}/\gamma$; outward-rounded achieved bounds). Necessary stability tests ($\delta^2\G_{p_0}[z]\ge 0$, $Q_{\mathrm{pinch}}\ge 0$) and computed equilibrium candidates are kept distinct from certified continuum stability.}
+\label{tab:numerics}
+\scriptsize
+\renewcommand{\arraystretch}{0.82}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{6.5cm} @{}}
+\toprule
+\textbf{Benchmark Suite} & \textbf{Cases / Regime} & \textbf{Tested Law / Metric} & \textbf{Observed Result} \\
+\midrule
+Selected Sharp-Interface Branches, DR Plate \& 3D Tilt (Thm.~\ref{thm:omniphobic}) & 39 solved + 15 Thm.~\ref{thm:omniphobic}A obstructed + 6 outer-lip N/A + 12 unbounded $S_{\mathrm{DR}}$ solves + 16 3D curves (12 non-planar) + 2D slit & Young Eq.~\eqref{eq:young_frame} / bilateral Gibbs BCs \& force balance ($R_{\mathrm{contact}}$ vs.\ $R_{\mathrm{throat}}$); $|(\nm\cdot\ez)\,ds|\le d\sigma_{xy}$ & 15/15 obstructed (vertical $\theta_Y<90^\circ$, $60^\circ$ frustum $<120^\circ$); 39/39 branch + 12/12 $S_{\mathrm{DR}}$ ($2\gamma/R_{\mathrm{throat}}$, solid clearance \& slab blockage) BCs $\le 10^{-15}$ (bilateral Gibbs verified on all ridge cases), $r$ err.\ $\le 2{\times}10^{-12}$, force err.\ $\le 1.8{\times}10^{-7}$; trig err.\ $\le 3{\times}10^{-16}$; tilt $f(u): 0.1736\to f(89.9^\circ)=0.9387<\sin 70^\circ=0.9397$ \\
+Discrete Eq.~\eqref{eq:thm2c_minimax} 1D Estimate \& Triangulated 2D 4-Branch Comparison (Thm.~\ref{thm:barrier}) & 16 circular pores ($H/R\in[0.35,1.15]$, $\theta\in\{115^\circ,125^\circ\}$) + 4 non-circular + gradient, checkerboard \& ref.\ tests & $\Delta E^\ddagger_{\mathrm{2D}}\ge\Delta E^\ddagger_{\mathrm{1D,num}}$; restricted active-support 1D KKT ($672$ slices [$622$ distinct; $554$ physical tuples]) \& FD ($h=10^{-6}$, $\varepsilon^2=10^{-24}$, PCHIP $\widetilde{\Phi}$); checkerboard; pw-linear area/vol.\ \& mesh conv. & $0/16$ below 1D estimate ($14$ pos.: $1.275\times$--$997.9\times$ [exact max $997.81\times$ at $\Delta E^\ddagger_{\mathrm{1D,num}}=2.18{\times}10^{-4}$]; $2$ clipped-zero [raw $-0.0135,-0.0430$]: $\Delta E^\ddagger_{\mathrm{2D}}>0.125$); $672/672$ 1D slices \texttt{status}=$0$ ($\mathrm{eq}\le 3.4{\times}10^{-12}$, $\mathrm{KKT}\le 6.8{\times}10^{-6}$); discrete-mesh counts $1$ floor-only, $8$ mixed, $7$ wall-only; exact cusp UB $0.84658$; achieved slice-vol.\ $\le 9.73{\times}10^{-6}<10^{-5}$ (sel.\ tol.\ $5{\times}10^{-4}$); $E_C\ge E_{C,\mathrm{exact}}$ ($\le 4.2{\times}10^{-4}$), $|E_{W,\mathrm{2D}}-E_{W,\mathrm{poly}}|\le 10^{-14}$ (disk err.\ $\le 7{\times}10^{-3}$); 2D jump $0.788\%$; 3/3 checkerboard; 1D finite-difference error $\le 10^{-9}$ \\
+Axisym.\ Sessile ODE (Thm.~\ref{thm:sessile}) & 70/70 retained (zero filtering); $\theta_Y\in[30^\circ,150^\circ]$, $\Bo\in[2.22{\times}10^{-3},1497.7]$ & Equipartition residual; $\Ugrav/\Fcap<1$; all-$\Bo$ bound $\F/\F_{\mathrm{LB}}\ge 1$ & Max rel.\ $|\mathrm{res}_{\mathrm{eq}}|\le 1.6{\times}10^{-10}$ (abs.\ $\le 2.3{\times}10^{-6}$); $\Ugrav/\Fcap\in[2.3{\times}10^{-4},0.9788]$ (monotone per fixed $\theta_Y$); $\F/\F_{\mathrm{LB}}\in[1.0002,1.415]$, largest-$\Bo$ sample $1.0072$ at $\Bo=1497.6$ \\
+Axisym.\ Pendant ODE \& Envelope (Thm.~\ref{thm:pendant}) & 24 drops (14 $\theta<90^\circ$, 10 $\theta\ge 90^\circ$) + 29 sampled radii (25 stat.\ $\le 3.20$, 4 $\theta=0$ bnd.\ $3.40$--$3.75$) + sensitivity solve & Necessary $\phi=z$ \& $Q_{\mathrm{pinch}}\ge 0$ tests; $dV/dk_0=0$ bracketed; sensitivity $\psi=0, dV/dk_0|_{r}=0$ ($10^{-13}/10^{-14}$) & 14/14 sub-hemisph.\ pass $\phi=z$: ratio $\ge 1.421$, $|\Ugrav|/\Fcap\le 0.096$; 10/10 $\theta\ge 90^\circ$ fail $\phi=z$; all 29 env.\ $Q_{\mathrm{pinch}}>0$ \& $\delta^2\G_{p_0}[z]<0$; 25/25 sampled stat.\ $|dV/dk_0|/V\le 3.4{\times}10^{-4}$; $r=0.4\ell_c$: $V_{\max}=1.9042$, $f_{\mathrm{Tate}}=0.7576$; cont.\ branch (num.\ resolved): $p_0=0$ at $1.13257$, peak $f=1.04767$ at $2.4258\ell_c$, $0.05^\circ$ classifier $3.2168\ell_c$, sensitivity $\theta=0$ end $3.21922\ell_c$ (res.\ $\le 10^{-12}$) \\
+Hemisphere Bifurcation Sweep (Thm.~\ref{thm:pendant}A) & 8 angles $\theta\in[60^\circ,100^\circ]$, small $g>0$ ($k_0=50$) + exact $g=0$ curve & Ratio $p_0V/(\gamma\int|A_M|^2 z^2)\to 1$ as $\theta\to 90^\circ$, $g\to 0^+$ & $2.500$ ($60^\circ$), $1.143$ ($85^\circ$), $1.0023$ ($89.9^\circ$), $0.9997$ ($90.0^\circ$, finite-$g$ shift), $0.9740$ ($91.0^\circ$) \\
+Capillary Bridges \& 2D Rivulets (Thm.~\ref{thm:bridge}) & 8 $g=0$ Delaunay + 4 $g>0$ + 2-comp.\ bridges; 8 acute graph ($25^\circ/75^\circ$) + 4 overhanging arclength ($30^\circ/110^\circ$) rivulets ($g_\perp=0$) & Bridge virial \& weight split; acute graph $-\gamma(z'/\sqrt{1+z'^2})'=p_0+\Delta\rho g_\parallel x$ (arclength ODE for $110^\circ$) & Bridge err.\ $\le 1.6{\times}10^{-7}$ (weight split $\le 1.1{\times}10^{-8}$); 8 acute graph rivulets $a^2 F_\parallel/(\gamma V_{\mathrm{2D}})=4.018357$ (spread $1.3{\times}10^{-13}$, $100.00\times$ rise); 4 overhang arclength arcs $4.797944$ \\
+3D Non-Axisym.\ Sharp Mesh Candidates (Thms.~\ref{thm:sessile}A, \ref{thm:pendant}A, \ref{thm:bridge}A) & 18 non-circular pinned numerical candidates (6 sub-hemisph.\ sessile, 6 pendant, 6 bridges) + 4 free-CL candidates & Necessary virials + independent boundary force balance ($p_0 A_0 \mp \Delta\rho g V \le \gamma P_0$) \& $\theta_{\mathrm{eff}}$ + pointwise rim extrema & 6/6 pinned sessile candidates: $\theta_{\mathrm{eff}}\in[59.9^\circ,66.9^\circ]$, pointwise $[30.1^\circ,81.1^\circ]$, $(p_0 A_0-\Delta\rho g V)/(\gamma P_0)\le 0.895$, indep.\ force-bal.\ $\le 1.6\%$, vert.\ $\le 3.6{\times}10^{-6}$; 4/4 free-CL ($\Bo\in[0.79,9.53]$): $|\theta_{\mathrm{eff}}-\theta_Y|\le 0.9^\circ$, pointwise $\le 3.7^\circ$, force-bal.\ $\le 1.0\%$, eq.\ $\le 6{\times}10^{-5}$, vert.\ $\le 2.0{\times}10^{-3}$; 6/6 pendant candidates (4 pass necessary $\phi=z$ [$1.22$--$1.403$], 2 overhanging fail [$0.587$--$0.594$], conditional on equilibrium accuracy): force-bal.\ $\le 1.4\%$, vert.\ $\le 0.33\%$; 6/6 bridge candidates: rel.\ $F_{\mathrm{top}}$ err.\ $\le 0.4\%$, rel.\ $F_{\mathrm{bot}}$ err.\ $\le 0.6\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/fig1_omniphobic_tiers.pdf}
+\caption{\textbf{Selected sharp-interface omniphobic equilibrium branches and experimental comparison (Theorem~\ref{thm:omniphobic}).} (a)~Axisymmetric meniscus ODE equilibrium branches verified against both signed force balance ($\le 1.8{\times}10^{-7}$) and Young's equality Eq.~\eqref{eq:young_frame} or bilateral Gibbs pinning ($\le 10^{-15}$) across Tier~I vertical pillars ($\psi_+=90^\circ$, analytically obstructed for $p_{\mathrm{top}}>0$ when $\theta_Y<90^\circ$, flat zero-pressure equilibrium at $90^\circ$) and $60^\circ$ frustums ($\psi_+=60^\circ$, analytically obstructed for $p_{\mathrm{top}}>0$ when $\theta_Y<120^\circ$, flat at $120^\circ$), Tier~II singly re-entrant overhangs separating the smooth branch ($\sin\theta_Y$ for $\theta_Y\le 90^\circ$) from its outer-corner bilateral Gibbs-pinned ridge continuation ($\theta_Y>90^\circ$, meeting continuously at $90^\circ$), and Tier~III doubly re-entrant cavities separating the wetting-regime smooth vertical-lip overhanging cap ($\cos\theta_Y$ for $\theta_Y<90^\circ$ only; hydrophobic cavities pin instead on the inner pore-throat edge) from the combined curve of local optimal smooth lips ($\theta_Y<90^\circ$, $2\gamma/R_{\mathrm{contact}}$, attaining local Tier~III projected traction equality at $v/c=\cot\theta_Y$ without identifying $R_{\mathrm{contact}}$ with $R_{\mathrm{throat}}$) and inner pore-throat horizontal-underside bilateral Gibbs-pinned hemispheres ($\theta_Y\ge 90^\circ$, $2\gamma/R_{\mathrm{throat}}$; complemented across all $\theta_Y\in(0,\pi)$ by the 12 separate $S_{\mathrm{DR}}$ bevelled-ridge solves with $0<\beta<\theta_Y$, verified solid clearance, and exterior slab blockage). Inset: 3D contact-line tilt curve on a smooth Tier~II overhang ($\theta_Y=70^\circ, \psi=120^\circ$) confirming that tilting raises $f(u)$ monotonically from $0.1736$ ($\phi=0^\circ$) to the sampled endpoint $f(89.9^\circ)=0.9387$ below the limiting ceiling $\sin 70^\circ=0.9397$. (b)~Primary-source experimental comparison: Domingues et al.\ \cite{domingues2018} hydrophilic SiO$_2$ closed-bottom cavities show $0\,\mathrm{kPa}$ gauge breakthrough with $50\,\mathrm{min}$ trapped air under water on circular \texttt{Circ|100} Tier~I (instantaneous imbibition for hexadecane) and instantaneous corner imbibition (\texttt{NA}, Table~1 `\texttt{--}') on all four cornered Tier~I shapes, with empirical Tier~III $\ge$ Tier~II ($96$--$120\,\mathrm{kPa}$ total including closed-trap gas compression), while Wang et al.\ \cite{wang2019natcomm} open-plastron PVDF membranes sit at $17.7\%$--$27.4\%$ of the nominal mean-pore capillary scale $2\gamma/R_{\mathrm{mean}}$ under the adopted $\gamma=72.8\,\mathrm{mN/m}$ normalization ($17.8\%$--$27.5\%$ at Wang's $72.5\,\mathrm{mN/m}$).}
+\label{fig:omniphobic}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/fig2_nucleation_barriers.pdf}
+\caption{\textbf{Triangulated 2D sharp-interface four-branch trial-slice profiles and comparison against the restricted active-support discrete Eq.~\eqref{eq:thm2c_minimax} 1D KKT estimate (Theorem~\ref{thm:barrier}).} (a)~Four representative volume-constrained continuous piecewise-linear triangulated 2D height-graph four-branch trial-slice profiles (Eq.~\eqref{eq:thm2a}; symmetric diagonal triangulation with exact piecewise-linear area and volume, zero checkerboard null modes, achieved slice-volume residual $\le 9.73{\times}10^{-6}<10^{-5}$ across all 20 pores, $E_C\ge E_{C,\mathrm{exact}}$ to $\le 4.2{\times}10^{-4}$, $|E_{W,\mathrm{2D}}-E_{W,\mathrm{poly}}|\le 10^{-14}$) reporting peak-slice floor-contact fraction $a_B/|D_0|$ and maximum sidewall height $h_w/H$ directly in the legend; across all 16 circular pores using the snapping and contact-classification thresholds specified in Section~\ref{subsec:numerics} ($a_B>10^{-9}$, $\max h_w>10^{-3}H$) on the $20{\times}32$ mesh, 1 shallow peak ($H/R=0.35, 125^\circ, 0.25\Delta p_{\mathrm{CF}}$) is purely floor-contacting ($a_B/|D_0|=2.25\%, h_w/H=0$), 8 exhibit mixed floor and sidewall contact ($a_B/|D_0|\in[2.25\%,30.70\%]$, $h_w/H\in[0.45\%,100\%]$), and 7 are wall-only ($a_B=0$, $h_w/H\in[21.9\%,43.9\%]$, exact maximum $43.84\%$). (b)~Comparison of all 16 circular-pore triangulated 2D four-branch peak estimates (plus $(16{\times}24)\to(24{\times}36)\to(32{\times}48)$ refinement sequence $0.6629\to 0.6658\to 0.6606$, non-monotone jump $0.788\%<0.8\%$ with the middle mesh peaking on a wall-only branch rather than mixed) against the restricted active-support discrete $M=40$-slab SLSQP numerical estimate $\Delta E^\ddagger_{\mathrm{1D,num}}$ of Eq.~\eqref{eq:thm2c_minimax} (initial $n_{\mathrm{vol}}=28$ grid plus Wenzel endpoint and 7-point peak refinement; all $672/672$ computed slices \texttt{status}=$0$, LP-duality KKT $\le 6.8{\times}10^{-6}$): $0/16$ cases fall below the 1D estimate, with $\Delta E^\ddagger_{\mathrm{2D}}/\Delta E^\ddagger_{\mathrm{1D,num}}\in[1.275,997.9]$ on the 14 positive-estimate pores (smallest ratio $1.275\times$ at $H/R=0.55, 125^\circ, \Delta p=0$; largest $997.81\times$ at the near-zero shallow pressurized pore $H/R=0.35, 115^\circ, 0.20\Delta p_{\mathrm{CF}}$ where $\Delta E^\ddagger_{\mathrm{1D,num}}=2.18{\times}10^{-4}$) and $\Delta E^\ddagger_{\mathrm{2D}}>0.125$ on 2 pores whose raw 1D estimates ($-0.0135$ and $-0.0430$) are clipped to zero.}
+\label{fig:barriers}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/fig3_sessile_equipartition.pdf}
+\caption{\textbf{All-Bond-number 3D sessile equipartition law and universal energy sandwich (Theorem~\ref{thm:sessile}).} (a)~Gravitational-to-capillary energy ratio $\Ugrav/\Fcap$ across nearly six decades of the standing Bond number $\Bo=\Delta\rho g V^{2/3}/\gamma\in[2.22{\times}10^{-3},1497.7]$ for all 70/70 attempted axisymmetric free-contact-line ODE drops ($\theta_Y\in[30^\circ,150^\circ]$, zero filtering, relative equipartition residual $\le 1.6{\times}10^{-10}$, absolute $\le 2.3{\times}10^{-6}$) and four 3D free-contact-line variational mesh cross-checks ($\theta_Y\in[65^\circ,130^\circ]$, $\Bo\in[0.79,9.53]$, $|\theta_{\mathrm{eff}}-\theta_Y|\le 0.9^\circ$, pointwise rim deviation $\le 3.7^\circ$, independent force-balance error $\le 1.0\%$, relative equipartition residual $\le 6{\times}10^{-5}$, relative vertical-virial residual $\le 2.0{\times}10^{-3}$; six separate sub-hemispherical pinned non-circular 3D drops test Theorem~\ref{thm:sessile}A's vertical virial to $\le 3.6{\times}10^{-6}$ with independent force balance $\le 1.6\%$ rather than Theorem~\ref{thm:sessile}B's free-homogeneous $\Fcap$), obeying $\Ugrav/\Fcap<1$ strictly everywhere and rising monotonically within each fixed-$\theta_Y$ series to $0.9788$ at $\Bo=1497.6$. (b)~Ratio of total free energy $\F_{\mathrm{tot}}$ to Theorem~\ref{thm:sessile}B's all-$\Bo$ analytical lower bound $\max(\gamma c_{\mathrm{cap}}V^{2/3},2\gamma\sin(\theta_Y/2)V/\ell_c)$, hitting $1.0002$ at low $\Bo$ and reaching $1.0072$ at the largest sampled Bond number $\Bo=1497.6$ (analytical $\Bo\to\infty$ limit $=1$).}
+\label{fig:sessile}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/fig4_pendant_duality_tate.pdf}
+\caption{\textbf{Necessary Dirichlet $\phi=z$ inequality and static hanging-drop envelope versus Harkins--Brown data (Theorem~\ref{thm:pendant}).} (a)~Ratio $p_0 V/(\gamma\int_M|A_M|^2 z^2\,d\Ha^2)$ versus contact angle (and effective rim angle $\theta_{\mathrm{eff}}$ for 3D pinned meshes): exact analytical $g=0$ spherical-cap curve $(2+\cos\theta)/(2(1-\cos\theta))$ crossing exact equality ($1$) at $\theta=\pi/2$, small-$g$ ODE points ($k_0=50$, giving $0.9997$ at $90^\circ$), four non-circular 3D pinned fixed-volume candidates passing the necessary Dirichlet $\phi=z$ test ($\delta^2\G_{p_0}[z]>0$, which does not by itself certify full stability) strictly above $1$ ($1.22$--$1.403$, independent force balance $\le 1.4\%$), and two overhanging fixed-volume numerical candidates failing $\delta^2\G_{p_0}[z]<0$ (indicating Dirichlet pressure instability conditional on discrete equilibrium accuracy; constrained volume-stability spectrum not computed) strictly below $1$ ($0.587$--$0.594$). (b)~29-radius sampled axisymmetric hanging-drop envelope across $r_{\mathrm{tip}}/\ell_c\in[0.20,3.75]$ (up toward the linearized $J_1$ zero $3.8317\ell_c$; all 29 sampled equilibria pass Theorem~\ref{thm:pendant}C's pinch test $Q_{\mathrm{pinch}}>0$ and fail the $\phi=z$ pressure test), separating the 25 sampled \emph{interior stationary-volume} radii ($r_{\mathrm{tip}}/\ell_c\le 3.20$, verified $dV/dk_0=0$ to $|dV/dk_0|/V\le 3.4{\times}10^{-4}$; continuous branch transitions localized at $p_0=0$ near $1.13257\ell_c$, local peak $f_{\mathrm{Tate}}=1.04767>1$ near $2.4258\ell_c$ vs.\ sampled $1.04758$ at $2.45\ell_c$, $0.05^\circ$ classifier threshold $3.2168\ell_c$, and exact variational sensitivity $\theta=0$ stationary endpoint $3.21922\ell_c$ with zero angle cutoff, without global optimality certification over all equilibrium families) from the 4 sampled wide-tip \emph{exact $\theta=0$ horizontal-tangent boundary} radii ($3.40$--$3.75$, dash-dot gray, cf.\ Wente's horizontal-tangent stability boundary \cite{wente1980stab}). By direct shooting at all 50 experimental tip radii, all 49/49 primary-source falling-drop fractions $f_{\mathrm{exp}}$ of Harkins \& Brown \cite{harkins1919} with $r_{\mathrm{tip}}/\ell_c\le 3.20$ lie strictly below the interior stationary-volume envelope (margin $\ge 0.0384$), while the wide $24^\circ\mathrm{C}$ monel footnote point (Table~II row~20, open square at $r_{\mathrm{tip}}/\ell_c=3.683$) lies strictly below the exact $\theta=0$ boundary branch (margin $\ge 0.0362$).}
+\label{fig:pendant}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/fig5_bridges_and_pinning.pdf}
+\caption{\textbf{3D capillary-bridge virial identity, Furmidge pinning ceiling, and 2D rivulet $a^{-2}$ scaling (Theorem~\ref{thm:bridge}).} (a)~Direct plate pull-off force versus Theorem~\ref{thm:bridge}A's pressure-eliminated virial across eight $g=0$ axisymmetric Delaunay bridges and four $g>0$ gravity bridges (error $\le 1.6{\times}10^{-7}$) plus six 3D non-circular pinned bridges ($F_{\mathrm{top}}$ error $\le 0.4\%$, $F_{\mathrm{bot}}$ error $\le 0.6\%$), spanning hydrophilic attraction ($F>0$) and hydrophobic repulsion ($F<0$). (b)~Reconstructed individual Furmidge factors $k=F_{\mathrm{lat}}/[\gamma w\overline{\Delta\cos\theta}]$ ($\rho=998\,\mathrm{kg/m^3}$, $\gamma=72.0\,\mathrm{mN/m}$, reconstructed group means $0.996$, $0.975$, $1.011$, individual max $\le 1.046$; compared against published Eq.~(3.18) estimates $0.98\pm 0.08$, $0.97\pm 0.04$, $1.00\pm 0.05$) across all 26 sessile, pendant, and inverted water drops on PMMA of de la Madrid et al.\ \cite{tadmor2019}, approaching Theorem~\ref{thm:bridge}C's $k\le 1$ ceiling and exceeding the affine-cosine values $\pi/4$ and $1/2$. Inset: exact 2D equilibrium rivulet ODE at $g_\perp=0$ ($-\gamma(z'/\sqrt{1+z'^2})'=p_0+\Delta\rho g_\parallel x$, $\theta_R=25^\circ, \theta_A=75^\circ$) confirming $a^{-2}$ divergence $a^2 F_\parallel/(\gamma V_{\mathrm{2D}})=4.018357$ (relative spread $1.3{\times}10^{-13}$, $100.00\times$ rise as $a: 1.0\to 0.1$).}
+\label{fig:bridges}
+\end{figure}
+
+Three quantitative features of these sharp-interface benchmarks merit emphasis. First, on the axisymmetric pendant-drop sweep, all 14 sub-hemispherical drops ($\theta<90^\circ$) satisfy $p_0 V > \gamma\int_M|A_M|^2 z^2\,d\Ha^2$ (outward-rounded ratio $\ge 1.421$) and $|\Ugrav|/\Fcap\le 0.096<0.5$, whereas all 10 super-hemispherical drops ($\theta\ge 90^\circ$) fail the $\phi=z$ test ($\delta^2\G_{p_0}[z]<0$, certifying Dirichlet pressure instability). Along the 29-radius sampled axisymmetric hanging-drop envelope (25 sampled interior stationary-volume radii in $[0.20,3.20]$ with $|dV/dk_0|/V\le 3.4{\times}10^{-4}$ plus 4 sampled wide-tip exact $\theta=0$ boundary radii in $[3.40,3.75]$), every equilibrium passes Theorem~\ref{thm:pendant}C's pinch test ($Q_{\mathrm{pinch}}>0$) yet fails the $\phi=z$ pressure test (even where $\theta<90^\circ$ and $p_0>0$, e.g., at $r_{\mathrm{tip}}=0.4\ell_c$ where $V_{\max}=1.9042$, $f_{\mathrm{Tate}}=0.7576$, $p_0=+1.1833$, $\theta=83.89^\circ$). This illustrates that Dirichlet pressure stability or hydrophobicity ($\theta_Y\ge\pi/2$ on a homogeneous ceiling with a free contact line) is \emph{sufficient}---not necessary---for $p_0>0$; along the tracked continuous stationary branch, $p_0$ changes sign near $r_{\mathrm{tip}}/\ell_c\approx 1.13257$, $f_{\mathrm{Tate}}$ reaches a local maximum of $1.04767>1$ near $r_{\mathrm{tip}}/\ell_c\approx 2.4258$ (sampled $1.04758$ at $2.45\ell_c$), and the interior stationary branch passes the $0.05^\circ$ classifier threshold at $3.2168\ell_c$ and reaches its exact cutoff-free variational sensitivity $\theta=0$ stationary endpoint at $3.21922\ell_c$ ($k_0^*=0.78517$, $f_{\mathrm{Tate}}=0.93757$, residual $|dV/dk_0|\le 10^{-12}$, with $r_{\mathrm{tip}}/\ell_c=3.21$ verified interior stationary at $\theta=0.194^\circ$, $f_{\mathrm{Tate}}=0.94024$), confirming that some structural hypothesis is needed to exclude suction.
+
+Second, across all 70/70 retained sessile drops up to $\Bo=1497.6$ ($\theta_Y=150^\circ$), the numerical apex thickness $H_{\mathrm{apex}}=1.9388\,\ell_c$ (distinct from Theorem~\ref{thm:sessile}B's effective thickness $h_{\mathrm{eff}}=V/A_{\mathrm{proj}}$, which is slightly smaller for overhanging drops) approaches within $0.36\%$ of $h_\infty=2\sin(75^\circ)\,\ell_c=1.9319\,\ell_c$, while $\Ugrav/\Fcap$ rises monotonically within each fixed-$\theta_Y$ series to $0.97873$ ($\le 0.9788$) and $\F_{\mathrm{tot}}/\F_{\mathrm{LB}}$ reaches $1.0072$ at the largest sampled Bond number (analytical $\Bo\to\infty$ limit $=1$).
+
+Third, for Theorem~\ref{thm:barrier}, on the disk reference case ($R=1, H=0.9, \theta_w=\theta_b=135^\circ, \Delta p=0.7\Delta p_{\mathrm{crit}}^{\mathrm{mean}}$), the closed-form spherical-cap Cassie and Wenzel energies are $\Delta\G(E_C)=-0.2011052$ and $\Delta\G(E_W)=+0.279427$, and the discrete minimax maximum occurs at the Wenzel endpoint $v=V_U$, yielding the endpoint floor $\Delta\G(E_W)-\Delta\G(E_C)=0.480532$ (which therefore carries no additional interior-barrier information on this case beyond the Wenzel--Cassie endpoint difference). Along the shifted-cap trial family $h_t(r)=\min(H,h_C(r)+t)$ ($t\in[0,H]$), first floor contact occurs at $t_0=H-d_{\max}=0.635153$ with exact cost $(\Delta p_{\mathrm{crit}}^{\mathrm{mean}}-\Delta p)|D_0|t_0=0.846573$ (outward-rounded $0.84658$), and the exact post-contact increment in $y=t-t_0\in[0,d_{\max}]$ is strictly convex with lower endpoint $0.480532$, establishing $0.846573$ as the exact closed-form analytical trial upper bound on this pathway. Slab-refinement convergence is measured on the interior-barrier pore ($H/R=0.55, \theta_w=\theta_b=115^\circ, \Delta p=0$), where the KKT-checked discrete 1D estimate converges monotonically across $M=20,40,60$ ($0.22504\to 0.22473\to 0.22466$, drifting by $0.03\%$ from $M=40$ to $M=60$), while on the two circular pores where the raw discrete 1D estimate is slightly negative ($-0.01350$ at $H/R=0.35, 115^\circ, 0.40\Delta p_{\mathrm{CF}}$ and $-0.04297$ at $H/R=0.55, 125^\circ, 0.60\Delta p_{\mathrm{CF}}$---reflecting the fact that the continuum 1D weighted-isoperimetric relaxation can intrinsically undercut $\Delta\G(E_C)$ on shallow pressurized pores with $\beta_w<1$) we report both the raw values and their clipped nonnegative lower bound $0$.
+
+\subsection{Primary-Source Experimental Comparison (Four Validation Studies Plus Friction Context)}
+\label{subsec:experiments}
+
+We perform consistency and scale comparisons testing Theorems~\ref{thm:omniphobic}, \ref{thm:pendant}, and \ref{thm:bridge}C against 94 primary-source experimental records across four peer-reviewed studies---with Theorem~\ref{thm:sessile} contextualized via gravity-driven sessile-versus-pendant footprint widening, Theorem~\ref{thm:barrier} tested numerically in Table~\ref{tab:numerics}, and six static-versus-kinetic drop friction pairs from McHale et al.\ \cite{mchale2022} reported separately for qualitative context only (100 published measurement records in total across five peer-reviewed studies, taken directly from the original published journal tables and text; Table~\ref{tab:experiments}). Every comparison distinguishes direct theoretical applicability from indirect consistency, empirical ordering, and scale comparisons, and accounts for the experimental conditions and qualifications reported in the original studies.
+
+\begin{table}[!htbp]
+\centering
+\caption{Comparison of Theorems~\ref{thm:omniphobic}, \ref{thm:pendant}, and \ref{thm:bridge}C (with Theorem~\ref{thm:sessile} footprint context) against 94 primary-source experimental measurements across four peer-reviewed studies, plus 6 contextual friction pairs \cite{mchale2022} (100 published records total).}
+\label{tab:experiments}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.9cm} r >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{4.5cm} @{}}
+\toprule
+\textbf{Primary Source} & \textbf{Rows} & \textbf{Thm.\ / Scope} & \textbf{Experimental System \& Caveats} & \textbf{Quantitative Comparison} \\
+\midrule
+Harkins \& Brown (1919) \cite{harkins1919} & 50 & Thm.~\ref{thm:pendant} (indirect detached-drop ceiling) & Water (glass/brass/monel tips, Tables I--II) \& benzene (glass, Table III): 49 rows with $r/\ell_c\le 3.20$ at $20^\circ\mathrm{C}$, 1 wide monel row (Table~II row~20, $24^\circ\mathrm{C}$, using the printed $24^\circ\mathrm{C}$ $r/a$ ratio giving $r/\ell_c=3.683$, with the qualifications in the three original footnotes); dynamic detachment does not certify pressure stability or Eq.~\eqref{eq:thm4a_tate} & $50/50$ detached fractions $f_{\mathrm{exp}}\in[0.5352,0.7208]<1$; $49/49$ rows ($r/\ell_c\le 3.20$) strictly below same-radius interior stationary-$V$ envelope (margin $\ge 0.0384$); wide monel Table~II row~20 strictly below numerically resolved $\theta=0$ boundary (margin $\ge 0.0362$) \\
+de la Madrid et al.\ (2019) \cite{tadmor2019} & 26 & Thm.~\ref{thm:bridge}C (group-mean pinning; Thm.~\ref{thm:sessile} width context) & Centrifugal onset of water drops ($15$--$100\,\mu\mathrm{L}$) on PMMA: sessile (11), pendant (11), inverted (4); published Eq.~(3.18) means kept distinct from reconstructed values & $11/11$ shared volumes have $w_{\mathrm{sess}}>w_{\mathrm{pend}}$ and $F_{\mathrm{sess}}>F_{\mathrm{pend}}$; published group $k=0.98\pm 0.08$, $0.97\pm 0.04$, $1.00\pm 0.05$ (reconstructed means $0.996,0.975,1.011$, max ind.\ $\le 1.046$) near $k=1$ ($>\pi/4$) \\
+Domingues et al.\ (2018) \cite{domingues2018} & 15 & Thm.~\ref{thm:omniphobic}A--B (qualitative Tier~I / ordering Tiers~II--III) & Hydrophilic SiO$_2$ ($\theta_Y\approx 40^\circ$), 5 shapes $\times$ 3 tiers, shallow \emph{closed-bottom} cavities ($h/D=1/4$); circular \texttt{Circ|100} SC traps air $50\,\mathrm{min}$ under water ($P=0\,\mathrm{kPa}$, hexadecane imbibes immediately); 4 cornered SCs imbibe immediately (`\texttt{--}' / \texttt{NA}) & $0\,\mathrm{kPa}$ water breakthrough on circular SC \& instantaneous corner imbibition on $4/4$ cornered SCs (instantaneous hexadecane imbibition on $5/5$); empirical Tier~III $\ge$ Tier~II ($96$--$120\,\mathrm{kPa}$ total incl.\ gas compression) \\
+Wang et al.\ (2019) \cite{wang2019natcomm} & 3 & Thm.~\ref{thm:omniphobic}C (scale comparison) & Monolithic \emph{open-plastron} omniphobic PVDF membranes (mean pore $D=0.452$--$0.462\,\mu\mathrm{m}$; adopted uniform $20^\circ\mathrm{C}$ water normalization $\gamma=72.8\,\mathrm{mN/m}$ vs.\ Wang's $72.5\,\mathrm{mN/m}$; mean diameter rather than maximal transportable neck) & $3/3$ water LEP ($114,146,175\,\mathrm{kPa}$) lie at $17.7\%$, $23.2\%$, $27.4\%$ of the nominal mean-pore scale $2\gamma/(D/2)\in[630,645]\,\mathrm{kPa}$ ($17.8\%$--$27.5\%$ at $72.5\,\mathrm{mN/m}$) \\
+\midrule
+McHale et al.\ (2022) \cite{mchale2022} & 6 & Context only (not a theorem test) & Static vs.\ kinetic drop friction $\mu_s,\mu_k$ on smooth \& textured solids (Table~1, 6 systems); Thm.~\ref{thm:bridge}C contains no kinetic-friction law & $6/6$ satisfy $\mu_s\ge\mu_k$ across water/hexadecane on smooth PFDTS-Si, nanofilaments, SU-8 pillars, TiO$_2$, and PDMS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two physical distinctions highlighted in Table~\ref{tab:experiments} clarify the experimental scope of the theorems. First, in Domingues et al.\ \cite{domingues2018} (as well as sealed-cavity oleophobicity experiments without overhangs \cite{rombaut2018}), the cavities are shallow and closed at the bottom ($h/D=1/4$, so they do not satisfy Theorem~\ref{thm:omniphobic}C's open-reservoir rigid-ball transport hypotheses), and the measured breakthrough gauge pressure ($96$--$120\,\mathrm{kPa}$) combines ideal-gas compression ($P_{\mathrm{gas}}-P_{\mathrm{atm}}\sim 10^2\,\mathrm{kPa}$) with a much smaller capillary Laplace contribution (nominal-radius estimate $2\gamma/(D/2)\approx 1.46\,\mathrm{kPa}$). Moreover, Domingues et al.\ Table~1 explicitly distinguishes the circular simple cavity (\texttt{Circ|100} SC, which traps air under water for $50\,\mathrm{min}$ at $0\,\mathrm{kPa}$ gauge breakthrough pressure before failing by capillary condensation, while imbibing hexadecane instantaneously) from the four cornered simple cavities (\texttt{Sq|3}, \texttt{Sq|50}, \texttt{Hex|3}, \texttt{Hex|50}, printed as `\texttt{--}' (\texttt{NA}), which imbibe both water and hexadecane instantaneously along their corners). Thus Domingues et al.\ provides qualitative three-tier separation context (zero positive water breakthrough on all five Tier~I shapes and empirical Tier~III $\ge$ Tier~II across all five geometries) rather than an open-pore proof of Theorem~\ref{thm:omniphobic}A--C, whereas Wang et al.'s \cite{wang2019natcomm} open-plastron membranes avoid gas-compression confounding and provide a scale comparison against $2\gamma/R_{\mathrm{throat}}$ using mean pore diameter (noting that the largest transportable pore throat governs the exact ceiling). Second, de la Madrid et al.'s \cite{tadmor2019} water drops on PMMA report published Eq.~(3.18) group-mean Furmidge factors $k=0.98\pm 0.08$ (sessile), $0.97\pm 0.04$ (pendant), and $1.00\pm 0.05$ (inverted), while reconstructing $k$ directly from their Tables~1--2 and Eq.~(3.17) group-mean angle differences at $\rho=998\,\mathrm{kg/m^3}$, $\gamma=72.0\,\mathrm{mN/m}$ gives reconstructed group means $0.996$, $0.975$, and $1.011$ (individual values reaching $\le 1.046$, within experimental uncertainty), illustrating empirical attainment near $k=1$ (above the affine-cosine value $k_{\mathrm{aff}}=\pi/4\approx 0.785$) alongside gravity-driven footprint widening ($w_{\mathrm{sess}}>w_{\mathrm{pend}}$ across $15$--$100\,\mu\mathrm{L}$). Similarly, Harkins \& Brown's \cite{harkins1919} 50 detached-drop fractions test the dynamic falling-drop fraction below the static envelope without certifying pressure stability, and McHale et al.'s \cite{mchale2022} six $\mu_s\ge\mu_k$ pairs are included solely as empirical context outside the equilibrium scope of Theorem~\ref{thm:bridge}C.
+
+\FloatBarrier
+\section{Limitations and Open Questions}
+\label{sec:discussion}
+
+We summarize six structural limitations on the applicability of Theorems~\ref{thm:omniphobic}--\ref{thm:bridge}, established in Sections~\ref{sec:proof1}--\ref{sec:proof5}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Hydrophilic cavity floors ($\theta_b<\pi/2$):} Theorem~\ref{thm:barrier}'s BV vertical rearrangement $\Delta\G(E)\ge\Delta\G(E^*)$ fails for every $\theta_b<\pi/2$, as proved by the two-wedge counterexample of Step~2.2.
+  \item \emph{Cylindrical versus overhanging pores:} Theorem~\ref{thm:barrier} applies to vertical cylindrical pores and vertical pillar arrays $U=D_0\times(-H,0)$; arbitrary overhanging and doubly re-entrant 3D cavities are governed by Theorem~\ref{thm:omniphobic}.
+  \item \emph{Volume-controlled hydrophilic pendant drops ($p_0<0$):} Theorem~\ref{thm:pendant}B proves exact equivalence $|\Ugrav|<\frac{1}{2}\Fcap\iff p_0>0$ on homogeneous ceilings with free contact lines, with Dirichlet (fixed-contact-line) pressure stability (for any ceiling or pin) or hydrophobicity $\theta_Y\ge\pi/2$ on a homogeneous free ceiling each \emph{sufficient} (not necessary) for $p_0>0$; wide volume-controlled hydrophilic hanging films (or externally pinned drops whose actual contact angle is not set by $\theta_Y$) can develop ceiling suction ($p_0<0$), exceeding both $\frac{1}{2}\Fcap$ and Tate's $2\pi r\gamma$.
+  \item \emph{Contact-angle profiles in Furmidge retention:} On $\ee$-convex footprints with $\theta_R<\theta_A$, monotonic $\theta(\varphi)$ does \emph{not} imply $k\le\pi/4$ (a monotonic step profile attains $k=1$ over admissible measurable profiles, whereas $k_{\mathrm{aff}}=A_0/(wL)$ applies specifically to the endpoint-normalized affine-in-$x$ cosine profile $\cos\theta(x)=\cos\theta_R-(\cos\theta_R-\cos\theta_A)(x-x_{\min})/L$ traversing the full prescribed hysteresis interval, with general affine slope $b$ giving $k=b A_0/[w(\cos\theta_R-\cos\theta_A)]\le A_0/(wL)$).
+  \item \emph{Fixed-volume pinning escapes:} Rough substrates admit exact 3D planar-meniscus equilibria supporting arbitrary $F_\parallel/(\gamma V^{1/3})\to\infty$ via hydrostatic wall pressure $-\int_W p(\nuS\cdot\ee)\,d\Ha^2$ even as $\gamma\to 0$, and under zero normal gravity ($g_\perp=0$) translation-invariant 2D equilibrium rivulets on narrow hydrophilic stripes of width $a$ satisfy $\Delta\rho g_{\parallel,\mathrm{crit}}/\gamma=F_\parallel/(\gamma V)=B_*(\theta_R,\theta_A)/a^2=\Theta(a^{-2})\to\infty$ (giving $F_\parallel/(\gamma V^{1/3})=\Theta(V^{2/3}/a^2)\to\infty$ at fixed volume $V$ and periodic length $L_y=V/(\tilde{A}_* a^2)$).
+  \item \emph{Quasi-static equilibria:} All five theorems apply to quasi-static Gauss--Capillary equilibria; inertial impact, dynamic viscous dissipation, and line tension are outside the present scope.
+\end{enumerate}
+
+These results point directly to four concrete open problems:
+\begin{enumerate}[label=\textbf{Open Question \thesection.\arabic*.},leftmargin=*,itemsep=2pt]
+  \item \emph{3D nucleation barriers on overhanging pores and polyhedral vertices:} Extend Theorem~\ref{thm:barrier}'s path-independent BV rearrangement and Bregman calibration beyond vertical cylinders $D_0\times(-H,0)$ to doubly re-entrant cavities where vertical fibers intersect the solid multiple times, and determine via corner-asymptotic or GMT first-variation tools whether Theorem~\ref{thm:omniphobic}A extends unconditionally to sharp polyhedral multi-facet vertices and inward polygon corners of $\Gamma$.
+  \item \emph{Sharp non-axisymmetric volume-controlled pendant detachment:} Determine whether a sharp purely geometric constant replaces Tate's $2\pi r\gamma$ for volume-controlled (as opposed to pressure-controlled) stable 3D pendant drops on arbitrary non-circular nozzles when $p_0<0$ is permitted.
+  \item \emph{Dynamic contact-line dissipation bounds:} Couple the exact equilibrium virials of Theorems~\ref{thm:sessile}--\ref{thm:bridge} with Cox--Voinov viscous dissipation to derive rigorous non-axisymmetric sliding-velocity and drop-impact rebound bounds.
+  \item \emph{Sharp 3D capillary-bridge stability for $K_M>0$:} Classify the sharp non-axisymmetric stability ceiling beyond $K_M\le 0$ in Theorem~\ref{thm:bridge}B and establish exact gravity-included non-axisymmetric bridge pinch-off criteria.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\FloatBarrier
+\begin{thebibliography}{68}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Lafuma and Qu\'er\'e(2003)]{lafuma2003}
+Aur\'elie Lafuma and David Qu\'er\'e.
+\newblock {Superhydrophobic states}.
+\newblock \emph{Nature Materials}, 2:\penalty0 457--460, 2003.
+\newblock \doi{10.1038/nmat924}.
+
+\bibitem[Tuteja et~al.(2007)Tuteja, Choi, Ma, Mabry, Mazzella, Rutledge,
+  McKinley, and Cohen]{tuteja2007}
+Anish Tuteja, Wonjae Choi, Minglin Ma, Joseph~M. Mabry, Sarah~A. Mazzella,
+  Gregory~C. Rutledge, Gareth~H. McKinley, and Robert~E. Cohen.
+\newblock {Designing Superoleophobic Surfaces}.
+\newblock \emph{Science}, 318:\penalty0 1618--1622, 2007.
+\newblock \doi{10.1126/science.1148326}.
+
+\bibitem[Tuteja et~al.(2008)Tuteja, Choi, Mabry, McKinley, and
+  Cohen]{tuteja2008}
+Anish Tuteja, Wonjae Choi, Joseph~M. Mabry, Gareth~H. McKinley, and Robert~E.
+  Cohen.
+\newblock {Robust omniphobic surfaces}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 105:\penalty0
+  18200--18205, 2008.
+\newblock \doi{10.1073/pnas.0804872105}.
+
+\bibitem[Liu and Kim(2014)]{liukim2014}
+Tingyi~``Leo'' Liu and Chang-Jin~``CJ'' Kim.
+\newblock {Turning a surface superrepellent even to completely wetting
+  liquids}.
+\newblock \emph{Science}, 346:\penalty0 1096--1100, 2014.
+\newblock \doi{10.1126/science.1254787}.
+
+\bibitem[Domingues et~al.(2018)Domingues, Arunachalam, Nauruzbayeva, and
+  Mishra]{domingues2018}
+Eddy~M. Domingues, Sankara Arunachalam, Jamilya Nauruzbayeva, and Himanshu
+  Mishra.
+\newblock {Biomimetic coating-free surfaces for long-term entrapment of air
+  under wetting liquids}.
+\newblock \emph{Nature Communications}, 9:\penalty0 3606, 2018.
+\newblock \doi{10.1038/s41467-018-05895-x}.
+
+\bibitem[Panter et~al.(2019)Panter, Gizaw, and Kusumaatmaja]{panter2019}
+J.~R. Panter, Y.~Gizaw, and H.~Kusumaatmaja.
+\newblock Multifaceted design optimization for superomniphobic surfaces.
+\newblock \emph{Science Advances}, 5\penalty0 (6):\penalty0 eaav7328, 2019.
+\newblock \doi{10.1126/sciadv.aav7328}.
+
+\bibitem[Wang et~al.(2019)Wang, Du, Vahabi, Zhao, Yin, Kota, and
+  Tong]{wang2019natcomm}
+Wei Wang, Xuewei Du, Hamed Vahabi, Song Zhao, Yiming Yin, Arun~K. Kota, and
+  Tiezheng Tong.
+\newblock {Trade-off in membrane distillation with monolithic omniphobic
+  membranes}.
+\newblock \emph{Nature Communications}, 10:\penalty0 3220, 2019.
+\newblock \doi{10.1038/s41467-019-11209-6}.
+
+\bibitem[Geyer et~al.(2020)Geyer, D'Acunzi, Sharifi-Aghili, Saal, Gao,
+  Kaltbeitzel, Sloot, Berger, Butt, and Vollmer]{geyer2020}
+Florian Geyer, Maria D'Acunzi, Azadeh Sharifi-Aghili, Alexander Saal, Nan
+  Gao, Anke Kaltbeitzel, Tim-Frederik Sloot, R\"udiger Berger, Hans-J\"urgen
+  Butt, and Doris Vollmer.
+\newblock {When and how self-cleaning of superhydrophobic surfaces works}.
+\newblock \emph{Science Advances}, 6:\penalty0 eaaw9727, 2020.
+\newblock \doi{10.1126/sciadv.aaw9727}.
+
+\bibitem[Patankar(2004)]{patankar2004}
+Neelesh~A. Patankar.
+\newblock {Transition between Superhydrophobic States on Rough Surfaces}.
+\newblock \emph{Langmuir}, 20:\penalty0 7097--7102, 2004.
+\newblock \doi{10.1021/la049329e}.
+
+\bibitem[Zheng et~al.(2005)Zheng, Yu, and Zhao]{zheng2005}
+Q.-S. Zheng, Y.~Yu, and Z.-H. Zhao.
+\newblock {Effects of Hydraulic Pressure on the Stability and Transition of
+  Wetting Modes of Superhydrophobic Surfaces}.
+\newblock \emph{Langmuir}, 21:\penalty0 12207--12212, 2005.
+\newblock \doi{10.1021/la052054y}.
+
+\bibitem[Giacomello et~al.(2012{\natexlab{a}})Giacomello, Chinappi, Meloni, and
+  Casciola]{giacomello2012prl}
+Alberto Giacomello, Mauro Chinappi, Simone Meloni, and Carlo~Massimo Casciola.
+\newblock {Metastable Wetting on Superhydrophobic Surfaces: Continuum and
+  Atomistic Views of the Cassie-Baxter--Wenzel Transition}.
+\newblock \emph{Physical Review Letters}, 109:\penalty0 226102,
+  2012{\natexlab{a}}.
+\newblock \doi{10.1103/physrevlett.109.226102}.
+
+\bibitem[Papadopoulos et~al.(2013)Papadopoulos, Mammen, Deng, Vollmer, and
+  Butt]{papadopoulos2013}
+Periklis Papadopoulos, Lena Mammen, Xu~Deng, Doris Vollmer, and Hans-J\"urgen
+  Butt.
+\newblock {How superhydrophobicity breaks down}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 110:\penalty0
+  3254--3258, 2013.
+\newblock \doi{10.1073/pnas.1218673110}.
+
+\bibitem[Lv et~al.(2014)Lv, Xue, Shi, Lin, and Duan]{lv2014}
+Pengyu Lv, Yahui Xue, Yipeng Shi, Hao Lin, and Huiling Duan.
+\newblock {Metastable States and Wetting Transition of Submerged
+  Superhydrophobic Structures}.
+\newblock \emph{Physical Review Letters}, 112:\penalty0 196101, 2014.
+\newblock \doi{10.1103/physrevlett.112.196101}.
+
+\bibitem[Tinti et~al.(2017)Tinti, Giacomello, Grosu, and Casciola]{tinti2017}
+Antonio Tinti, Alberto Giacomello, Yaroslav Grosu, and Carlo~Massimo Casciola.
+\newblock {Intrusion and extrusion of water in hydrophobic nanopores}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 114:\penalty0
+  E10266--E10273, 2017.
+\newblock \doi{10.1073/pnas.1714796114}.
+
+\bibitem[Tate(1864)]{tate1864}
+T.~Tate.
+\newblock {XXX. On the magnitude of a drop of liquid formed under different
+  circumstances}.
+\newblock \emph{The London, Edinburgh, and Dublin Philosophical Magazine and
+  Journal of Science}, 27:\penalty0 176--180, 1864.
+\newblock \doi{10.1080/14786446408643645}.
+
+\bibitem[Harkins and Brown(1919)]{harkins1919}
+William~D. Harkins and F.~E. Brown.
+\newblock {The Determination of Surface Tension (Free Surface Energy), and the
+  Weight of Falling Drops: The Surface Tension of Water and Benzene by the
+  Capillary Height Method}.
+\newblock \emph{Journal of the American Chemical Society}, 41:\penalty0
+  499--524, 1919.
+\newblock \doi{10.1021/ja01461a003}.
+
+\bibitem[Pitts(1974)]{pitts1974}
+E.~Pitts.
+\newblock {The stability of pendent liquid drops. Part 2. Axial symmetry}.
+\newblock \emph{Journal of Fluid Mechanics}, 63:\penalty0 487--508, 1974.
+\newblock \doi{10.1017/s0022112074001741}.
+
+\bibitem[Wente(1980{\natexlab{a}})]{wente1980}
+Henry Wente.
+\newblock {The symmetry of sessile and pendent drops}.
+\newblock \emph{Pacific Journal of Mathematics}, 88:\penalty0 387--397,
+  1980{\natexlab{a}}.
+\newblock \doi{10.2140/pjm.1980.88.387}.
+
+\bibitem[Wente(1980{\natexlab{b}})]{wente1980stab}
+Henry~C. Wente.
+\newblock {The stability of the axially symmetric pendent drop}.
+\newblock \emph{Pacific Journal of Mathematics}, 88\penalty0 (2):\penalty0
+  421--470, 1980{\natexlab{b}}.
+\newblock \doi{10.2140/pjm.1980.88.421}.
+
+\bibitem[Bostwick and Steen(2015)]{bostwick2015}
+J.B. Bostwick and P.H. Steen.
+\newblock {Stability of Constrained Capillary Surfaces}.
+\newblock \emph{Annual Review of Fluid Mechanics}, 47:\penalty0 539--568, 2015.
+\newblock \doi{10.1146/annurev-fluid-010814-013626}.
+
+\bibitem[Lin et~al.(2017)Lin, Johns, and Narayanan]{lin2017}
+X.~Lin, L.~E. Johns, and R.~Narayanan.
+\newblock {Static stability of pendent drops pinned to arbitrary closed
+  curves}.
+\newblock \emph{Physical Review Fluids}, 2\penalty0 (11):\penalty0 113605,
+  2017.
+\newblock \doi{10.1103/PhysRevFluids.2.113605}.
+
+\bibitem[Lecacheux et~al.(2022)Lecacheux, Sadoudi, Duri, Planchot, and
+  Ruiz]{lecacheux2022}
+Laure Lecacheux, Abdelkrim Sadoudi, Agn\`{e}s Duri, V\'{e}ronique Planchot, and
+  Thierry Ruiz.
+\newblock {The role of Laplace pressure in the maximal weight of pendant
+  drops}.
+\newblock \emph{Journal of Colloid and Interface Science}, 606:\penalty0
+  920--928, 2022.
+\newblock \doi{10.1016/j.jcis.2021.08.047}.
+
+\bibitem[Willett et~al.(2000)Willett, Adams, Johnson, and Seville]{willett2000}
+Christopher~D. Willett, Michael~J. Adams, Simon~A. Johnson, and Jonathan P.~K.
+  Seville.
+\newblock {Capillary Bridges between Two Spherical Bodies}.
+\newblock \emph{Langmuir}, 16:\penalty0 9396--9405, 2000.
+\newblock \doi{10.1021/la000657y}.
+
+\bibitem[Vogel(1987)]{vogel1987}
+Thomas~I. Vogel.
+\newblock {Stability of a Liquid Drop Trapped Between Two Parallel Planes}.
+\newblock \emph{SIAM Journal on Applied Mathematics}, 47:\penalty0 516--525,
+  1987.
+\newblock \doi{10.1137/0147034}.
+
+\bibitem[Butt and Kappl(2009)]{butt2009}
+Hans-J\"urgen Butt and Michael Kappl.
+\newblock {Normal capillary forces}.
+\newblock \emph{Advances in Colloid and Interface Science}, 146:\penalty0
+  48--60, 2009.
+\newblock \doi{10.1016/j.cis.2008.10.002}.
+
+\bibitem[Shi et~al.(2018)Shi, Zhang, Liu, Hanaor, and Gan]{shi2018}
+Zhang Shi, Yi~Zhang, Mingchao Liu, Dorian~A.H. Hanaor, and Yixiang Gan.
+\newblock {Dynamic contact angle hysteresis in liquid bridges}.
+\newblock \emph{Colloids and Surfaces A: Physicochemical and Engineering
+  Aspects}, 555:\penalty0 365--371, 2018.
+\newblock \doi{10.1016/j.colsurfa.2018.07.004}.
+
+\bibitem[Kawasaki(1960)]{kawasaki1960}
+Koji Kawasaki.
+\newblock {Study of wettability of polymers by sliding of water drop}.
+\newblock \emph{Journal of Colloid Science}, 15:\penalty0 402--407, 1960.
+\newblock \doi{10.1016/0095-8522(60)90044-1}.
+
+\bibitem[Furmidge(1962)]{furmidge1962}
+C.~G.~L. Furmidge.
+\newblock {Studies at phase interfaces. I. The sliding of liquid drops on solid
+  surfaces and a theory for spray retention}.
+\newblock \emph{Journal of Colloid Science}, 17:\penalty0 309--324, 1962.
+\newblock \doi{10.1016/0095-8522(62)90011-9}.
+
+\bibitem[Extrand and Kumagai(1995)]{extrand1995}
+Charles~W. Extrand and Y.~Kumagai.
+\newblock {Liquid Drops on an Inclined Plane: The Relation between Contact
+  Angles, Drop Shape, and Retentive Force}.
+\newblock \emph{Journal of Colloid and Interface Science}, 170:\penalty0
+  515--521, 1995.
+\newblock \doi{10.1006/jcis.1995.1130}.
+
+\bibitem[ElSherbini and Jacobi(2006)]{elsherbini2006}
+A.I. ElSherbini and A.M. Jacobi.
+\newblock {Retention forces and contact angles for critical liquid drops on
+  non-horizontal surfaces}.
+\newblock \emph{Journal of Colloid and Interface Science}, 299:\penalty0
+  841--849, 2006.
+\newblock \doi{10.1016/j.jcis.2006.02.018}.
+
+\bibitem[Pilat et~al.(2012)Pilat, Papadopoulos, Sch\"affel, Vollmer, Berger, and
+  Butt]{pilat2012}
+D.~W. Pilat, P.~Papadopoulos, D.~Sch\"affel, D.~Vollmer, R.~Berger, and H.-J.
+  Butt.
+\newblock {Dynamic Measurement of the Force Required to Move a Liquid Drop on a
+  Solid Surface}.
+\newblock \emph{Langmuir}, 28:\penalty0 16812--16820, 2012.
+\newblock \doi{10.1021/la3041067}.
+
+\bibitem[Gao et~al.(2018)Gao, Geyer, Pilat, Wooh, Vollmer, Butt, and
+  Berger]{gao2018}
+Nan Gao, Florian Geyer, Dominik~W. Pilat, Sanghyuk Wooh, Doris Vollmer,
+  Hans-J\"urgen Butt, and R\"udiger Berger.
+\newblock {How drops start sliding over solid surfaces}.
+\newblock \emph{Nature Physics}, 14:\penalty0 191--196, 2018.
+\newblock \doi{10.1038/nphys4305}.
+
+\bibitem[de~la Madrid et~al.(2019)de~la Madrid, Garza, Kirk, Luong, Snowden,
+  Taylor, and Vizena]{tadmor2019}
+Rafael de~la Madrid, Fabian Garza, Justin Kirk, Huy Luong, Levi Snowden,
+  Jonathan Taylor, and Benjamin Vizena.
+\newblock {Comparison of the Lateral Retention Forces on Sessile, Pendant, and
+  Inverted Sessile Drops}.
+\newblock \emph{Langmuir}, 35:\penalty0 2871--2877, 2019.
+\newblock \doi{10.1021/acs.langmuir.8b03780}.
+
+\bibitem[McHale et~al.(2022)McHale, Gao, Wells, Barrio-Zhang, and
+  Ledesma-Aguilar]{mchale2022}
+Glen McHale, Nan Gao, Gary~G. Wells, Hern\'an Barrio-Zhang, and Rodrigo
+  Ledesma-Aguilar.
+\newblock {Friction Coefficients for Droplets on Solids: The Liquid--Solid
+  Amontons' Laws}.
+\newblock \emph{Langmuir}, 38:\penalty0 4425--4433, 2022.
+\newblock \doi{10.1021/acs.langmuir.2c00178}.
+
+\bibitem[Stern et~al.(2025)Stern, Tadmor, Miron, and Vinod]{stern2025}
+Yotam Stern, Rafael Tadmor, Assaf Miron, and Appu Vinod.
+\newblock {Furmidge Equation Revisited}.
+\newblock \emph{Langmuir}, 41:\penalty0 11785--11793, 2025.
+\newblock \doi{10.1021/acs.langmuir.5c01302}.
+
+\bibitem[Young(1805)]{young1805}
+Thomas Young.
+\newblock {III. An essay on the cohesion of fluids}.
+\newblock \emph{Philosophical Transactions of the Royal Society of London},
+  95:\penalty0 65--87, 1805.
+\newblock \doi{10.1098/rstl.1805.0005}.
+
+\bibitem[Finn(1986)]{finn1986}
+Robert Finn.
+\newblock \emph{{Equilibrium Capillary Surfaces}}.
+\newblock Springer New York, 1986.
+\newblock \doi{10.1007/978-1-4613-8584-4}.
+
+\bibitem[de~Gennes et~al.(2004)de~Gennes, Brochard-Wyart, and
+  Qu\'er\'e]{degennes2004}
+Pierre-Gilles de~Gennes, Fran\c{c}oise Brochard-Wyart, and David Qu\'er\'e.
+\newblock \emph{{Capillarity and Wetting Phenomena}}.
+\newblock Springer New York, 2004.
+\newblock \doi{10.1007/978-0-387-21656-0}.
+
+\bibitem[Maggi(2012)]{maggi2012}
+Francesco Maggi.
+\newblock \emph{{Sets of Finite Perimeter and Geometric Variational Problems}}.
+\newblock Cambridge University Press, 2012.
+\newblock \doi{10.1017/cbo9781139108133}.
+
+\bibitem[Concus and Finn(1974)]{concus1974}
+Paul Concus and Robert Finn.
+\newblock {On capillary free surfaces in a gravitational field}.
+\newblock \emph{Acta Mathematica}, 132:\penalty0 207--223, 1974.
+\newblock \doi{10.1007/bf02392115}.
+
+\bibitem[Giusti(1978)]{giusti1978}
+Enrico Giusti.
+\newblock {On the equation of surfaces of prescribed mean curvature}.
+\newblock \emph{Inventiones Mathematicae}, 46:\penalty0 111--137, 1978.
+\newblock \doi{10.1007/bf01393250}.
+
+\bibitem[Leonardi and Saracco(2018)]{leonardi2018}
+Gian~Paolo Leonardi and Giorgio Saracco.
+\newblock {The prescribed mean curvature equation in weakly regular domains}.
+\newblock \emph{Nonlinear Differential Equations and Applications NoDEA},
+  25:\penalty0 9, 2018.
+\newblock \doi{10.1007/s00030-018-0500-3}.
+
+\bibitem[Alberti and DeSimone(2011)]{alberti2011}
+Giovanni Alberti and Antonio DeSimone.
+\newblock Quasistatic evolution of sessile drops and contact angle hysteresis.
+\newblock \emph{Archive for Rational Mechanics and Analysis}, 202\penalty0
+  (1):\penalty0 295--348, 2011.
+\newblock \doi{10.1007/s00205-011-0427-x}.
+
+\bibitem[Patankar(2010)]{patankar2010}
+Neelesh~A. Patankar.
+\newblock {Consolidation of Hydrophobic Transition Criteria by Using an
+  Approximate Energy Minimization Approach}.
+\newblock \emph{Langmuir}, 26:\penalty0 8941--8945, 2010.
+\newblock \doi{10.1021/la9047424}.
+
+\bibitem[Giacomello et~al.(2012{\natexlab{b}})Giacomello, Meloni, Chinappi, and
+  Casciola]{giacomello2012langmuir}
+Alberto Giacomello, Simone Meloni, Mauro Chinappi, and Carlo~Massimo Casciola.
+\newblock {Cassie--Baxter and Wenzel States on a Nanostructured Surface: Phase
+  Diagram, Metastabilities, and Transition Mechanism by Atomistic Free Energy
+  Calculations}.
+\newblock \emph{Langmuir}, 28:\penalty0 10764--10772, 2012{\natexlab{b}}.
+\newblock \doi{10.1021/la3018453}.
+
+\bibitem[Amabili et~al.(2018)Amabili, Meloni, Giacomello, and
+  Casciola]{amabili2017}
+M.~Amabili, S.~Meloni, A.~Giacomello, and C.M. Casciola.
+\newblock {Activated Wetting of Nanostructured Surfaces: Reaction Coordinates,
+  Finite Size Effects, and Simulation Pitfalls}.
+\newblock \emph{The Journal of Physical Chemistry B}, 122:\penalty0 200--212,
+  2018.
+\newblock \doi{10.1021/acs.jpcb.7b07429}.
+
+\bibitem[Wang et~al.(2023)Wang, Wu, and Nestler]{wang2023adma}
+Fei Wang, Yanchen Wu, and Britta Nestler.
+\newblock {Wetting Effect on Patterned Substrates}.
+\newblock \emph{Advanced Materials}, 35:\penalty0 2210745, 2023.
+\newblock \doi{10.1002/adma.202210745}.
+
+\bibitem[Wenzel(1936)]{wenzel1936}
+Robert~N. Wenzel.
+\newblock {Resistance of Solid Surfaces to Wetting by Water}.
+\newblock \emph{Industrial \& Engineering Chemistry}, 28:\penalty0 988--994,
+  1936.
+\newblock \doi{10.1021/ie50320a024}.
+
+\bibitem[Cassie and Baxter(1944)]{cassie1944}
+A.~B.~D. Cassie and S.~Baxter.
+\newblock {Wettability of porous surfaces}.
+\newblock \emph{Transactions of the Faraday Society}, 40:\penalty0 546, 1944.
+\newblock \doi{10.1039/tf9444000546}.
+
+\bibitem[Alberti and DeSimone(2005)]{alberti2005}
+Giovanni Alberti and Antonio DeSimone.
+\newblock {Wetting of rough surfaces: a homogenization approach}.
+\newblock \emph{Proceedings of the Royal Society A: Mathematical, Physical and
+  Engineering Sciences}, 461:\penalty0 79--97, 2005.
+\newblock \doi{10.1098/rspa.2004.1364}.
+
+\bibitem[Caffarelli and Mellet(2007)]{caffarelli2007}
+L.~A. Caffarelli and A.~Mellet.
+\newblock {Capillary Drops: Contact angle hysteresis and sticking drops}.
+\newblock \emph{Calculus of Variations and Partial Differential Equations},
+  29:\penalty0 141--160, 2007.
+\newblock \doi{10.1007/s00526-006-0036-y}.
+
+\bibitem[Athanassenas(1987)]{athanassenas1987}
+Maria Athanassenas.
+\newblock {A variational problem for constant mean curvature surfaces with free
+  boundary.}
+\newblock \emph{Journal f\"ur die reine und angewandte Mathematik (Crelles
+  Journal)}, 1987:\penalty0 97--107, 1987.
+\newblock \doi{10.1515/crll.1987.377.97}.
+
+\bibitem[Ros and Souam(1997)]{ros1997}
+Antonio Ros and Rabah Souam.
+\newblock {On stability of capillary surfaces in a ball}.
+\newblock \emph{Pacific Journal of Mathematics}, 178:\penalty0 345--361, 1997.
+\newblock \doi{10.2140/pjm.1997.178.345}.
+
+\bibitem[Wang and Xia(2019)]{wang2019minkowski}
+Guofang Wang and Chao Xia.
+\newblock {Uniqueness of stable capillary hypersurfaces in a ball}.
+\newblock \emph{Mathematische Annalen}, 374:\penalty0 1845--1882, 2019.
+\newblock \doi{10.1007/s00208-019-01845-0}.
+
+\bibitem[Jia et~al.(2023)Jia, Wang, Xia, and Zhang]{jia2023}
+Xiaohan Jia, Guofang Wang, Chao Xia, and Xuwen Zhang.
+\newblock {Alexandrov's Theorem for Anisotropic Capillary Hypersurfaces in
+  the Half-Space}.
+\newblock \emph{Archive for Rational Mechanics and Analysis}, 247:\penalty0 25,
+  2023.
+\newblock \doi{10.1007/s00205-023-01861-0}.
+
+\bibitem[Mei et~al.(2026)Mei, Wang, and Weng]{mei2026}
+Xinqun Mei, Guofang Wang, and Liangjun Weng.
+\newblock {The capillary Christoffel--Minkowski problem}.
+\newblock \emph{Calculus of Variations and Partial Differential Equations},
+  65:\penalty0 186, 2026.
+\newblock \doi{10.1007/s00526-026-03355-9}.
+
+\bibitem[Nagy(2022)]{nagy2022}
+Norbert Nagy.
+\newblock {Capillary Bridges on Hydrophobic Surfaces: Analytical Contact Angle
+  Determination}.
+\newblock \emph{Langmuir}, 38:\penalty0 6201--6208, 2022.
+\newblock \doi{10.1021/acs.langmuir.2c00674}.
+
+\bibitem[De~Philippis and Maggi(2015)]{dephilippis2015}
+Guido De~Philippis and Francesco Maggi.
+\newblock {Regularity of Free Boundaries in Anisotropic Capillarity Problems
+  and the Validity of Young's Law}.
+\newblock \emph{Archive for Rational Mechanics and Analysis}, 216:\penalty0
+  473--568, 2015.
+\newblock \doi{10.1007/s00205-014-0813-2}.
+
+\bibitem[Simon(1983)]{simon_gmt}
+Leon Simon.
+\newblock \emph{{Lectures on Geometric Measure Theory}}.
+\newblock Centre for Mathematical Analysis, Australian National University,
+  Canberra, 1983.
+\newblock ISBN 978-0-86784-429-0.
+
+\bibitem[Winterbottom(1967)]{winterbottom1967}
+W.~L. Winterbottom.
+\newblock {Equilibrium shape of a small particle in contact with a foreign
+  substrate}.
+\newblock \emph{Acta Metallurgica}, 15:\penalty0 303--310, 1967.
+\newblock \doi{10.1016/0001-6160(67)90206-4}.
+
+\bibitem[Gilbarg and Trudinger(2001)]{gilbarg2001}
+David Gilbarg and Neil~S. Trudinger.
+\newblock \emph{{Elliptic Partial Differential Equations of Second Order}}.
+\newblock Springer, Berlin, reprint of the 1998 edition, 2001.
+\newblock ISBN 978-3-540-41160-4.
+
+\bibitem[Ambrosio et~al.(2000)Ambrosio, Fusco, and Pallara]{ambrosio2000}
+Luigi Ambrosio, Nicola Fusco, and Diego Pallara.
+\newblock \emph{{Functions of Bounded Variation and Free Discontinuity
+  Problems}}.
+\newblock Oxford University Press, Oxford, 2000.
+\newblock ISBN 978-0-19-850245-6.
+
+\bibitem[Chleb\'{\i}k et~al.(2005)Chleb\'{\i}k, Cianchi, and Fusco]{chlebik2005}
+Miroslav Chleb\'{\i}k, Andrea Cianchi, and Nicola Fusco.
+\newblock {The perimeter inequality under Steiner symmetrization: Cases of
+  equality}.
+\newblock \emph{Annals of Mathematics}, 162:\penalty0 525--555, 2005.
+\newblock \doi{10.4007/annals.2005.162.525}.
+
+\bibitem[Anzellotti(1983)]{anzellotti1983}
+Gabriele Anzellotti.
+\newblock {Pairings between measures and bounded functions and compensated
+  compactness}.
+\newblock \emph{Annali di Matematica Pura ed Applicata}, 135:\penalty0
+  293--318, 1983.
+\newblock \doi{10.1007/bf01781073}.
+
+\bibitem[Evans and Gariepy(2015)]{evans2015}
+Lawrence~C. Evans and Ronald~F. Gariepy.
+\newblock \emph{{Measure Theory and Fine Properties of Functions}}.
+\newblock CRC Press, Boca Raton, FL, revised edition, 2015.
+\newblock ISBN 978-1-4822-4238-6.
+
+\bibitem[Sternberg and Zumbrun(1998)]{sternberg1998}
+Peter Sternberg and Kevin Zumbrun.
+\newblock {Connectivity of Phase Boundaries in Strictly Convex Domains}.
+\newblock \emph{Archive for Rational Mechanics and Analysis}, 141:\penalty0
+  375--400, 1998.
+\newblock \doi{10.1007/s002050050081}.
+
+\bibitem[Gao and McCarthy(2007)]{gao2007}
+Lichao Gao and Thomas~J. McCarthy.
+\newblock {How Wenzel and Cassie Were Wrong}.
+\newblock \emph{Langmuir}, 23:\penalty0 3762--3765, 2007.
+\newblock \doi{10.1021/la062634a}.
+
+\bibitem[Rombaut et~al.(2018)Rombaut, Maniyara, Bellman, Acquard, Baca, Osmond,
+  Senaratne, Quesada, Baker, Mazumder, and Pruneri]{rombaut2018}
+Juan Rombaut, Rinu~Abraham Maniyara, Robert~A. Bellman, Daniel~F. Acquard,
+  Adra~S. Baca, Johann Osmond, Wageesha Senaratne, Mark~Alejandro Quesada,
+  David Baker, Prantik Mazumder, and Valerio Pruneri.
+\newblock {Antireflective Transparent Oleophobic Surfaces by Noninteracting
+  Cavities}.
+\newblock \emph{ACS Applied Materials \& Interfaces}, 10:\penalty0
+  43230--43235, 2018.
+\newblock \doi{10.1021/acsami.8b15507}.
+
+\end{thebibliography}
+
+\end{document}
