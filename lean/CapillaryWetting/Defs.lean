@@ -2,10 +2,12 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
@@ -60,6 +62,40 @@ noncomputable def areaVertScale (μM : MeasureTheory.Measure Vec3) (νE : Vec3 �
 /-- Horizontal scaling deformation of free-surface area `|M_λ| = ∫_M √(λ²(1 - ν_z²) + λ⁴ ν_z²) dμ_M`. -/
 noncomputable def areaHorizScale (μM : MeasureTheory.Measure Vec3) (νE : Vec3 → Vec3) (lam : ℝ) : ℝ :=
   ∫ x, Real.sqrt (lam ^ 2 * (1 - (vZ (νE x)) ^ 2) + lam ^ 4 * (vZ (νE x)) ^ 2) ∂μM
+
+/-- Pack `(xy, z) ∈ ℝ² × ℝ` into `Vec3`. -/
+noncomputable def vec3Pack (xy : Vec2) (z : ℝ) : Vec3 :=
+  WithLp.toLp 2 ![xy 0, xy 1, z]
+
+/-- Vertical scaling diffeomorphism `Φ_λ(x, y, z) = (x, y, λ z)` on `ℝ³`. -/
+noncomputable def vertScale (lam : ℝ) (x : Vec3) : Vec3 :=
+  WithLp.toLp 2 ![x 0, x 1, lam * x 2]
+
+/-- Horizontal dilation diffeomorphism `Ψ_λ(x, y, z) = (λ x, λ y, z)` on `ℝ³`. -/
+noncomputable def horizScale (lam : ℝ) (x : Vec3) : Vec3 :=
+  WithLp.toLp 2 ![lam * x 0, lam * x 1, x 2]
+
+/-- 2D horizontal dilation `(x, y) ↦ (λ x, λ y)` on `ℝ²`. -/
+noncomputable def horizScale2D (lam : ℝ) (p : Vec2) : Vec2 :=
+  WithLp.toLp 2 ![lam * p 0, lam * p 1]
+
+/-- Standard 3D vector cross product `u × v` in `ℝ³`. -/
+noncomputable def vecCross (u v : Vec3) : Vec3 :=
+  WithLp.toLp 2 ![u 1 * v 2 - u 2 * v 1, u 2 * v 0 - u 0 * v 2, u 0 * v 1 - u 1 * v 0]
+
+/-- Squared surface gradient `|∇_M f(x)|² = ‖∇f(x) - (∇f(x) · ν_E(x)) ν_E(x)‖²` computed
+    directly from the ambient Fréchet derivative `fderiv ℝ f x`. -/
+noncomputable def surfGradSq (νE : Vec3 → Vec3) (f : Vec3 → ℝ) (x : Vec3) : ℝ :=
+  let g : Vec3 := (InnerProductSpace.toDual ℝ Vec3).symm (fderiv ℝ f x)
+  ‖g - (inner ℝ g (νE x)) • νE x‖ ^ 2
+
+/-- Vertical fiber height `h(x, y) = |{z : (x, y, z) ∈ E}|` of a 3D set `E ⊂ ℝ³`. -/
+noncomputable def fiberHeight (E : Set Vec3) (xy : Vec2) : ℝ :=
+  (MeasureTheory.volume {z : ℝ | vec3Pack xy z ∈ E}).toReal
+
+/-- Projected horizontal support `S_proj(E) = {(x, y) ∈ ℝ² : h(x, y) > 0}`. -/
+def projectedSupport (E : Set Vec3) : Set Vec2 :=
+  {xy : Vec2 | 0 < fiberHeight E xy}
 
 /-! ## Theorem 1: 3D Omniphobic Overhangs, Projection Elimination, and Pore-Throat Ceilings -/
 
@@ -122,13 +158,15 @@ structure OverhangEquilibrium where
   hloc : MaxLocationData SigmaS θY_plus ψ_plus γ p_top
 
 /-- Global vertical force balance and contact-line geometry for Theorem 1B (`g = 0`).
-    Published input (`EXT-1`, surface divergence theorem Simon 1983 / Maggi 2012 on `X = e_z`
-    combined with Young--Laplace `γ H_M = Δp`): `Δp * A_proj = γ * ∫_Γ (m_M · e_z) dμ_Γ`. -/
+    Published input (`EXT-1`, surface divergence theorem Simon 1983 / Maggi 2012 on `X = e_z`):
+    `∫_M H_M (ν_E · e_z) dμ_M = -∫_Γ (m_M · e_z) dμ_Γ`, combined with Young--Laplace
+    `γ H_M = Δp` to derive Eq. (7) `Δp * A_proj = γ * ∫_Γ (m_M · e_z) dμ_Γ` in Lean. -/
 structure ProjectedForceData where
   γ : ℝ
   Δp : ℝ
   μM : MeasureTheory.Measure Vec3
   νE : Vec3 → Vec3
+  H_M : Vec3 → ℝ
   μΓ : MeasureTheory.Measure Vec3
   tΓ : Vec3 → Vec3
   mM : Vec3 → Vec3
@@ -140,7 +178,8 @@ structure ProjectedForceData where
   ht_unit : ∀ᵐ s ∂μΓ, ‖tΓ s‖ = 1
   hm_unit : ∀ᵐ s ∂μΓ, ‖mM s‖ = 1
   horth : ∀ᵐ s ∂μΓ, inner ℝ (mM s) (tΓ s) = 0
-  h_force_bal : Δp * (-∫ x, vZ (νE x) ∂μM) = γ * ∫ s, vZ (mM s) ∂μΓ
+  hYL : ∀ᵐ x ∂μM, γ * H_M x = Δp
+  h_surf_div_ez : ∫ x, H_M x * vZ (νE x) ∂μM = -∫ s, vZ (mM s) ∂μΓ
 
 /-- Signed horizontal projected area `A_proj(M) = -∫_M (ν_E · e_z) dμ_M`. -/
 noncomputable def signedProjArea (μM : MeasureTheory.Measure Vec3) (νE : Vec3 → Vec3) : ℝ :=
@@ -160,6 +199,17 @@ def RigidTransportable (U E V_air K : Set Vec3) : Prop :=
       (∀ t ∈ Set.Icc (0 : ℝ) 1, R t '' K ⊆ U) ∧
       R 0 '' K ⊆ interior E ∧
       (R 1 '' K ∩ V_air).Nonempty
+
+/-- Translation-invariant (`y`-periodic, Case (b) of Theorem 1C) rigid transportability of a
+    compact 2D cross-section `K_2D ⊂ ℝ²` inside a 2D quotient domain `U_2D` from `interior E_2D`
+    to `V_air_2D` via continuous `y`-axis-preserving Euclidean isometries (`Vec2 ≃ᵢ Vec2`). -/
+def PeriodicTransportable2D (U2 E2 V2 K2 : Set Vec2) : Prop :=
+  IsCompact K2 ∧ K2.Nonempty ∧
+    ∃ R : ℝ → (Vec2 ≃ᵢ Vec2),
+      Continuous (fun p : ℝ × Vec2 => R p.1 p.2) ∧
+      (∀ t ∈ Set.Icc (0 : ℝ) 1, R t '' K2 ⊆ U2) ∧
+      R 0 '' K2 ⊆ interior E2 ∧
+      (R 1 '' K2 ∩ V2).Nonempty
 
 /-- Purely geometric throat transportability of a nonempty compact body `K ⊂ ℝ³` inside `U` from
     liquid reservoir `R_L` to gas reservoir `R_G` via continuous Euclidean isometries (Theorem 1C). -/
@@ -185,6 +235,18 @@ def bevelledRidgePlate (R_th t β : ℝ) : Set Vec3 :=
   {x : Vec3 | R_th ≤ radXY x ∧
     -t + min ((radXY x - R_th) * (Real.cos β / Real.sin β)) (t / 2) ≤ x 2 ∧
     x 2 ≤ 0}
+
+/-- Constructed attaining 3D liquid domain `E_DR` suspended above the lower hemispherical meniscus
+    pinned at the sharp ridge `{r = R_th, z = -t}` of `bevelledRidgePlate R_th t β` (Theorem 1C). -/
+def bevelledRidgeLiquid (R_th t : ℝ) : Set Vec3 :=
+  {x : Vec3 | 0 < x 2} ∪
+    {x : Vec3 | radXY x < R_th ∧ -t ≤ x 2 ∧ x 2 ≤ 0} ∪
+    {x : Vec3 | x 2 < -t ∧ x 0 ^ 2 + x 1 ^ 2 + (x 2 + t) ^ 2 < R_th ^ 2}
+
+/-- Constructed lower hemispherical separating meniscus `M_DR` of radius `R_th` pinned at
+    `{r = R_th, z = -t}` attaining exact breakthrough pressure `Δp = 2 γ / R_th` (Theorem 1C). -/
+def bevelledRidgeMeniscus (R_th t : ℝ) : Set Vec3 :=
+  {x : Vec3 | x 2 ≤ -t ∧ x 0 ^ 2 + x 1 ^ 2 + (x 2 + t) ^ 2 = R_th ^ 2}
 
 /-- Renormalized grand-potential excess `ΔG_A = |A| (Δp - Q(A))` of an admissible air pocket `A`
     with individual equilibrium quotient `Q(A)` (Theorem 1C). -/
@@ -309,16 +371,35 @@ noncomputable def J1D (γ Δp βb H : ℝ) (Φ : ℝ → ℝ) (a a' : ℝ → �
 
 /-! ## Theorem 3: 3D Sessile-Drop Equipartition and All-Bond-Number Bounds -/
 
-/-- Grand-canonical energy along vertical scaling `Φ_λ(x, y, z) = (x, y, λ z)` for a sessile drop. -/
+/-- Grand-canonical energy along vertical scaling `Φ_λ(x, y, z) = (x, y, λ z)` for a sessile drop
+    (algebraic form used as an internal bridge). -/
 noncomputable def sessileGVert (γ p0 V W_wet Ugrav : ℝ)
     (μM : MeasureTheory.Measure Vec3) (νE : Vec3 → Vec3) (lam : ℝ) : ℝ :=
   γ * areaVertScale μM νE lam - γ * W_wet + lam ^ 2 * Ugrav - lam * (p0 * V)
 
-/-- Grand-canonical energy along horizontal dilation `Ψ_λ(x, y, z) = (λ x, λ y, z)` for a sessile drop. -/
+/-- Grand-canonical energy along horizontal dilation `Ψ_λ(x, y, z) = (λ x, λ y, z)` for a sessile
+    drop (algebraic form used as an internal bridge). -/
 noncomputable def sessileGHoriz (γ p0 V θY A0 Ugrav : ℝ)
     (μM : MeasureTheory.Measure Vec3) (νE : Vec3 → Vec3) (lam : ℝ) : ℝ :=
   γ * areaHorizScale μM νE lam - lam ^ 2 * (γ * Real.cos θY * A0) +
     lam ^ 2 * Ugrav - lam ^ 2 * (p0 * V)
+
+/-- Grand-canonical energy `G_{p_0}(Φ_λ(E))` evaluated on the actual vertically scaled 3D set
+    `Φ_λ(E)` using 3D Lebesgue volume and gravity integral. -/
+noncomputable def sessileGVertReal (γ drho_g p0 W_wet : ℝ) (E : Set Vec3)
+    (μM : MeasureTheory.Measure Vec3) (νE : Vec3 → Vec3) (lam : ℝ) : ℝ :=
+  γ * areaVertScale μM νE lam - γ * W_wet +
+    drho_g * (∫ x in vertScale lam '' E, vZ x) -
+    p0 * (MeasureTheory.volume (vertScale lam '' E)).toReal
+
+/-- Grand-canonical energy `G_{p_0}(Ψ_λ(E))` evaluated on the actual horizontally dilated 3D set
+    `Ψ_λ(E)` and 2D wetted footprint `Ψ_λ(W)` using Lebesgue measure. -/
+noncomputable def sessileGHorizReal (γ drho_g p0 θY : ℝ) (E : Set Vec3) (W : Set Vec2)
+    (μM : MeasureTheory.Measure Vec3) (νE : Vec3 → Vec3) (lam : ℝ) : ℝ :=
+  γ * areaHorizScale μM νE lam -
+    γ * Real.cos θY * (MeasureTheory.volume (horizScale2D lam '' W)).toReal +
+    drho_g * (∫ x in horizScale lam '' E, vZ x) -
+    p0 * (MeasureTheory.volume (horizScale lam '' E)).toReal
 
 /-- Exact 3D Winterbottom constant `c_cap(θ_Y) = (9 π (2 - 3 cos θ_Y + cos³ θ_Y))^(1/3)`. -/
 noncomputable def winterbottomConst (θY : ℝ) : ℝ :=
@@ -336,67 +417,128 @@ noncomputable def bondNumber (γ drho_g V : ℝ) : ℝ :=
 noncomputable def puddleEnergy (γ drho_g θY V : ℝ) : ℝ :=
   Real.sqrt (2 * γ * drho_g * (1 - Real.cos θY)) * V
 
-/-- Equilibrium 3D sessile drop on `{z = 0}` under vertical scaling stationarity (Theorem 3A).
-    Published input (`EXT-2`, Finn 1986 / Maggi 2012 / Alberti--DeSimone 2011):
-    `h_vert_stat` is first-variation stationarity `d/dλ|_{λ=1} G_{p_0}(Φ_λ(E)) = 0`. -/
+/-- Radius `R` of a spherical cap of contact angle `θ_Y ∈ (0, π)` and volume `V > 0`. -/
+noncomputable def sphericalCapRadius (θY V : ℝ) : ℝ :=
+  (3 * V / (Real.pi * (2 - 3 * Real.cos θY + (Real.cos θY) ^ 3))) ^ ((1 : ℝ) / 3)
+
+/-- Explicit 3D spherical-cap drop `E_cap(R, θ_Y) ⊂ {z > 0}` resting on `{z = 0}` with contact angle `θ_Y`. -/
+def sphericalCapSet (R θY : ℝ) : Set Vec3 :=
+  {x : Vec3 | 0 < x 2 ∧ x 0 ^ 2 + x 1 ^ 2 + (x 2 + R * Real.cos θY) ^ 2 < R ^ 2}
+
+/-- Total Gauss--Capillary energy `F(E_cap)` of the equal-volume 3D spherical cap trial shape. -/
+noncomputable def sphericalCapEnergy (γ drho_g θY V : ℝ) : ℝ :=
+  let R := sphericalCapRadius θY V
+  γ * (2 * Real.pi * R ^ 2 * (1 - Real.cos θY) -
+      Real.cos θY * (Real.pi * R ^ 2 * Real.sin θY ^ 2)) +
+    drho_g * (∫ x in sphericalCapSet R θY, vZ x)
+
+/-- Explicit 3D circular cylinder `E_cyl(R, h) = {x₀² + x₁² < R², 0 < z < h} ⊂ {z > 0}`. -/
+def cylinderSet (R h : ℝ) : Set Vec3 :=
+  {x : Vec3 | x 0 ^ 2 + x 1 ^ 2 < R ^ 2 ∧ 0 < x 2 ∧ x 2 < h}
+
+/-- Total Gauss--Capillary energy `F(E_cyl)` of the equal-volume circular cylinder trial shape of
+    thickness `h_∞ = puddleThickness γ drho_g θY` and radius `R = √(V / (π h_∞))`. -/
+noncomputable def cylinderEnergy (γ drho_g θY V : ℝ) : ℝ :=
+  let h_inf := puddleThickness γ drho_g θY
+  let R := Real.sqrt (V / (Real.pi * h_inf))
+  γ * ((Real.pi * R ^ 2 + 2 * Real.pi * R * h_inf) - Real.cos θY * (Real.pi * R ^ 2)) +
+    drho_g * (∫ x in cylinderSet R h_inf, vZ x)
+
+/-- Equilibrium 3D sessile drop `E ⊂ {z > 0}` resting on `{z = 0}` (Theorem 3A).
+    Published input (`EXT-2`, Finn 1986 / Maggi 2012 / Alberti--DeSimone 2011 Eqs. (3.6)--(3.9)):
+    `h_vert_stat` is first-variation stationarity `d/dλ|_{λ=1} G_{p_0}(Φ_λ(E)) = 0` under
+    the vertical scaling diffeomorphism `Φ_λ(x, y, z) = (x, y, λ z)` fixing `{z = 0}`. -/
 structure SessileDrop where
   γ : ℝ
+  drho_g : ℝ
   p0 : ℝ
-  V : ℝ
-  A0 : ℝ
   W_wet : ℝ
-  Ugrav : ℝ
+  E : Set Vec3
   μM : MeasureTheory.Measure Vec3
   νE : Vec3 → Vec3
   hγ : 0 < γ
-  hV : 0 < V
-  hA0 : 0 ≤ A0
-  hUgrav : 0 ≤ Ugrav
+  hg : 0 ≤ drho_g
+  hE_meas : MeasurableSet E
+  hE_pos : E ⊆ {x : Vec3 | 0 < vZ x}
+  hE_fin : MeasureTheory.volume E ≠ ⊤
+  hV_pos : 0 < (MeasureTheory.volume E).toReal
+  hz_int : MeasureTheory.IntegrableOn vZ E MeasureTheory.volume
   hfin : MeasureTheory.IsFiniteMeasure μM
   hmeas : MeasureTheory.AEStronglyMeasurable (fun x => vZ (νE x)) μM
   hunit : ∀ᵐ x ∂μM, ‖νE x‖ = 1
-  h_vert_stat : deriv (sessileGVert γ p0 V W_wet Ugrav μM νE) 1 = 0
+  h_vert_stat : deriv (sessileGVertReal γ drho_g p0 W_wet E μM νE) 1 = 0
 
 /-- Homogeneous free-contact-line 3D sessile equilibrium on `{z = 0}` (Theorem 3B).
-    Published input (`EXT-2`, Finn 1986 / Maggi 2012):
-    `h_horiz_stat` is first-variation stationarity `d/dλ|_{λ=1} G_{p_0}(Ψ_λ(E)) = 0`. -/
+    Published inputs:
+    - `EXT-2` (Finn 1986 / Maggi 2012): horizontal dilation stationarity `h_horiz_stat`.
+    - `EXT-1` (Simon 1983 / Maggi 2012 3D divergence theorem on `E` for `X(x) = (x_0, 0, 0)`):
+      `h_div_x : ∫_M x_0 ν_x dμ_M = |E|` (used to derive `I_⊥ > 0` from `V > 0`). -/
 structure HomogeneousSessileDrop extends SessileDrop where
   θY : ℝ
+  W : Set Vec2
   hθ0 : 0 < θY
   hθpi : θY < Real.pi
-  hW_wet : W_wet = Real.cos θY * A0
-  h_horiz_stat : deriv (sessileGHoriz γ p0 V θY A0 Ugrav μM νE) 1 = 0
+  hW_meas : MeasurableSet W
+  hW_fin : MeasureTheory.volume W ≠ ⊤
+  hW_wet : W_wet = Real.cos θY * (MeasureTheory.volume W).toReal
+  h_horiz_stat : deriv (sessileGHorizReal γ drho_g p0 θY E W μM νE) 1 = 0
+  h_div_x : ∫ x, x 0 * (νE x 0) ∂μM = (MeasureTheory.volume E).toReal
 
-/-- Global energy minimizer of a sessile drop at volume `V > 0` and gravity `drho_g > 0`
-    (Theorem 3B energy sandwich & `Bo → ∞` asymptotics).
+/-- Global energy minimizer `E ⊂ {z > 0}` of a 3D sessile drop at volume `V > 0` and gravity
+    `drho_g > 0` (Theorem 3B energy sandwich & `Bo → 0⁺`, `Bo → ∞` limit laws).
     Published inputs:
-    - `EXT-8` (Winterbottom 1967 / Maggi 2012): `F_cap ≥ γ c_cap(θ_Y) V^(2/3)`.
-    - Vertical fiber rearrangement + Cauchy--Schwarz: `U_grav ≥ drho_g V² / (2 A_proj)`.
-    - Vertical slicing: `F_cap ≥ γ (1 - cos θ_Y) A_proj`. -/
+    - `EXT-8` (Winterbottom 1967 / Maggi 2012 Thm 19.21): `F_cap ≥ γ c_cap(θ_Y) V^(2/3)`.
+    - `EXT-5` (Federer orthogonal-projection coarea formula / Maggi 2012 Thm 18.11): `h_proj_coarea`
+      bounds `∫_M |ν_z| dμ_M` from below by the integral of the 1D vertical-slice boundary
+      multiplicity `m(x, y) ≥ ℋ⁰(∂(E_{x,y}) ∩ (0, ∞))`.
+    - Global minimality against the constructed equal-volume 3D spherical cap (`h_le_cap`) and
+      puddle cylinder (`h_le_cyl`).
+    The `1`-on-`W` / `2`-on-`S_proj \ W` slice-multiplicity lower bounds, fiber rearrangement
+    `U_grav ≥ drho_g V² / (2 A_proj)`, vertical slicing `F_cap ≥ γ(1 - cos θ_Y) A_proj`,
+    positivity `A_proj > 0`, and all trial-shape volumes/energies are proved in Lean. -/
 structure GlobalSessileMinimizer where
   γ : ℝ
   drho_g : ℝ
   θY : ℝ
-  V : ℝ
-  Fcap_val : ℝ
-  Ugrav_val : ℝ
-  A_proj : ℝ
-  F_cap_trial : ℝ
+  E : Set Vec3
+  W : Set Vec2
+  μM : MeasureTheory.Measure Vec3
+  νE : Vec3 → Vec3
   hγ : 0 < γ
   hg : 0 < drho_g
   hθ0 : 0 < θY
   hθpi : θY < Real.pi
-  hV : 0 < V
-  hA_proj : 0 < A_proj
-  hUgrav : 0 ≤ Ugrav_val
-  h_winterbottom : γ * winterbottomConst θY * V ^ ((2 : ℝ) / 3) ≤ Fcap_val
-  h_slicing : γ * (1 - Real.cos θY) * A_proj ≤ Fcap_val
-  h_fiber : drho_g * V ^ 2 / (2 * A_proj) ≤ Ugrav_val
-  h_le_cap : Fcap_val + Ugrav_val ≤ F_cap_trial
-  h_le_cyl : Fcap_val + Ugrav_val ≤
-    puddleEnergy γ drho_g θY V +
-      2 * Real.pi * γ * Real.sqrt (V / (Real.pi * puddleThickness γ drho_g θY)) *
-        puddleThickness γ drho_g θY
+  hE_meas : MeasurableSet E
+  hE_pos : E ⊆ {x : Vec3 | 0 < vZ x}
+  hE_bdd : ∃ Zmax : ℝ, ∀ x ∈ E, vZ x ≤ Zmax
+  hE_fin : MeasureTheory.volume E ≠ ⊤
+  hV_pos : 0 < (MeasureTheory.volume E).toReal
+  hz_int : MeasureTheory.IntegrableOn vZ E MeasureTheory.volume
+  hS_fin : MeasureTheory.volume (projectedSupport E) ≠ ⊤
+  hW_meas : MeasurableSet W
+  hW_sub : W ⊆ projectedSupport E
+  hW_trace : ∀ xy : Vec2, xy ∉ W → (0 : ℝ) ∉ closure {z : ℝ | vec3Pack xy z ∈ E}
+  hfin : MeasureTheory.IsFiniteMeasure μM
+  hmeas : MeasureTheory.AEStronglyMeasurable (fun x => vZ (νE x)) μM
+  hunit : ∀ᵐ x ∂μM, ‖νE x‖ = 1
+  h_winterbottom :
+    γ * winterbottomConst θY * ((MeasureTheory.volume E).toReal) ^ ((2 : ℝ) / 3) ≤
+      Fcap γ μM (Real.cos θY * (MeasureTheory.volume W).toReal)
+  h_proj_coarea :
+    ∃ m : Vec2 → ℝ,
+      MeasureTheory.IntegrableOn m (projectedSupport E) MeasureTheory.volume ∧
+      (∀ xy ∈ projectedSupport E, ∀ F : Finset ℝ,
+        (↑F : Set ℝ) ⊆ frontier {z : ℝ | vec3Pack xy z ∈ E} ∩ Set.Ioi (0 : ℝ) →
+        (F.card : ℝ) ≤ m xy) ∧
+      (∫ xy in projectedSupport E, m xy) ≤ ∫ x, |vZ (νE x)| ∂μM
+  h_le_cap :
+    Fcap γ μM (Real.cos θY * (MeasureTheory.volume W).toReal) +
+        drho_g * (∫ x in E, vZ x) ≤
+      sphericalCapEnergy γ drho_g θY (MeasureTheory.volume E).toReal
+  h_le_cyl :
+    Fcap γ μM (Real.cos θY * (MeasureTheory.volume W).toReal) +
+        drho_g * (∫ x in E, vZ x) ≤
+      cylinderEnergy γ drho_g θY (MeasureTheory.volume E).toReal
 
 /-! ## Theorem 4: 3D Pendant-Drop Stability--Virial Duality and Strict Tate Improvement -/
 
@@ -411,180 +553,283 @@ noncomputable def pendantGHoriz (γ p0 V θY A0 Up : ℝ)
   γ * areaHorizScale μM νE lam - lam ^ 2 * (γ * Real.cos θY * A0) -
     lam ^ 2 * Up - lam ^ 2 * (p0 * V)
 
-/-- Equilibrium 3D pendant drop hanging from `{z = 0}` into `{z < 0}` (Theorem 4A).
+/-- Grand-canonical energy along vertical scaling `Φ_λ(x, y, z) = (x, y, λ z)` for a real 3D
+    pendant drop `E ⊂ {z < 0}` (note `∫_{Φ_λ(E)} z dV = λ² ∫_E z dV = -λ² ∫_E |z| dV`). -/
+noncomputable def pendantGVertReal (γ drho_g p0 W_wet : ℝ)
+    (E : Set Vec3) (μM : MeasureTheory.Measure Vec3) (νE : Vec3 → Vec3) (lam : ℝ) : ℝ :=
+  γ * areaVertScale μM νE lam - γ * W_wet +
+    drho_g * (∫ x in vertScale lam '' E, vZ x) -
+    p0 * (MeasureTheory.volume (vertScale lam '' E)).toReal
+
+/-- Grand-canonical energy along horizontal dilation `Ψ_λ(x, y, z) = (λ x, λ y, z)` for a
+    homogeneous free-CL 3D pendant drop `E ⊂ {z < 0}` with wetted ceiling footprint `W ⊂ ℝ²`. -/
+noncomputable def pendantGHorizReal (γ drho_g p0 θY : ℝ)
+    (E : Set Vec3) (W : Set Vec2)
+    (μM : MeasureTheory.Measure Vec3) (νE : Vec3 → Vec3) (lam : ℝ) : ℝ :=
+  γ * areaHorizScale μM νE lam -
+    γ * Real.cos θY * (MeasureTheory.volume (horizScale2D lam '' W)).toReal +
+    drho_g * (∫ x in horizScale lam '' E, vZ x) -
+    p0 * (MeasureTheory.volume (horizScale lam '' E)).toReal
+
+/-- Explicit 3D open lower hemisphere `E_hemi(R) = {x ∈ ℝ³ : z < 0, x² + y² + z² < R²}`. -/
+def hemisphereSet (R : ℝ) : Set Vec3 :=
+  {x : Vec3 | x 2 < 0 ∧ x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 < R ^ 2}
+
+/-- Spherical-coordinate parametrization of the lower hemisphere `S²_-(R)` of radius `R`:
+    `(α, θ) ∈ (0, π/2) × (0, 2π) ↦ (R sin α cos θ, R sin α sin θ, -R cos α)`. -/
+noncomputable def hemisphereParam (R : ℝ) (p : ℝ × ℝ) : Vec3 :=
+  WithLp.toLp 2 ![R * Real.sin p.1 * Real.cos p.2, R * Real.sin p.1 * Real.sin p.2, -R * Real.cos p.1]
+
+/-- Exact 2D surface area measure `dμ_hemi = R² sin α dα dθ` on the lower hemisphere `S²_-(R)`. -/
+noncomputable def hemisphereMeasure (R : ℝ) : MeasureTheory.Measure Vec3 :=
+  MeasureTheory.Measure.map (hemisphereParam R)
+    ((MeasureTheory.volume.restrict (Set.Ioo (0 : ℝ) (Real.pi / 2) ×ˢ Set.Ioo (0 : ℝ) (2 * Real.pi))).withDensity
+      (fun p => ENNReal.ofReal (R ^ 2 * Real.sin p.1)))
+
+/-- General cited 3D divergence theorem (`EXT-1`, Simon 1983 / Maggi 2012) on a bounded `C²`
+    pendant drop `E ⊂ {z < 0}` with ceiling footprint `W ⊂ {z = 0}` (outward normal `+e_z`)
+    and free surface `M` (measure `μM`, outward normal `νE`), for vertical `C¹` vector fields
+    `X(x) = (0, 0, g(x))` with vertical partial derivative `∂_z g = dg_dz`. -/
+def PendantDiv3D (E : Set Vec3) (W : Set Vec2)
+    (μM : MeasureTheory.Measure Vec3) (νE : Vec3 → Vec3) : Prop :=
+  ∀ (g dg_dz : Vec3 → ℝ),
+    (∀ x : Vec3, HasDerivAt (fun z => g (vec3Pack (WithLp.toLp 2 ![x 0, x 1]) z)) (dg_dz x) (vZ x)) →
+    MeasureTheory.Integrable (fun x => vZ (νE x) * g x) μM →
+    MeasureTheory.IntegrableOn (fun xy => g (vec3Pack xy 0)) W MeasureTheory.volume →
+    MeasureTheory.IntegrableOn dg_dz E MeasureTheory.volume →
+    (∫ x, vZ (νE x) * g x ∂μM) + (∫ xy in W, g (vec3Pack xy 0)) = ∫ x in E, dg_dz x
+
+/-- Equilibrium 3D pendant drop `E ⊂ {z < 0}` hanging from `{z = 0}` (Theorem 4A).
     Published inputs:
-    - `EXT-1` (3D divergence theorem on `e_z` and `(0,0,z²)`): vertical force balance
-      `drho_g V = γ S_Γ - p_0 A_0`, footprint projection `∫_M (-ν_z) dμ_M = A_0`, and
-      `∫_M (-ν_z) z² dμ_M = 2 V h̄`.
-    - `EXT-2` (first-variation vertical scaling): `deriv (pendantGVert ...) 1 = 0`.
-    - `EXT-3` (second-variation Dirichlet Jacobi stability, Sternberg--Zumbrun 1998 / Ros--Souam 1997):
-      `δ²G_{p_0}[z] = γ ∫_M ((1 - ν_z²) - |A_M|² z²) + drho_g ∫_M ν_z z² ≥ 0`. -/
+    - `EXT-1` (Simon 1983 / Maggi 2012): general 3D divergence theorem `h_div3D` (`PendantDiv3D`),
+      horizontal divergence `h_div_x`, and surface divergence of `e_z` (`h_surf_div_ez`).
+    - `EXT-2` (Finn 1986 / Maggi 2012): vertical scaling stationarity `h_vert_stat`.
+    - `EXT-3` (Sternberg--Zumbrun 1998 / Ros--Souam 1997): Dirichlet pressure stability
+      `h_dirichlet_stab` using the real Riemannian surface gradient `surfGradSq`.
+    All paper steps — footprint projection `∫ (-ν_z) = A_0`, moment `∫ (-ν_z) z² = 2 ∫_E |z|`,
+    Tate-suction balance Eq. (34), `|∇_M z|² = 1 - ν_z²`, `0 < h̄`, `0 < ∫ |A_M|² z²`,
+    and Eqs. (20)--(22) — are proved in Lean. -/
 structure PendantDrop where
   γ : ℝ
   drho_g : ℝ
   p0 : ℝ
-  V : ℝ
-  A0 : ℝ
   P0 : ℝ
   W_wet : ℝ
-  hBar : ℝ
   S_Gamma : ℝ
+  E : Set Vec3
+  W : Set Vec2
   μM : MeasureTheory.Measure Vec3
   νE : Vec3 → Vec3
+  H_M : Vec3 → ℝ
   A_M_sq : Vec3 → ℝ
   hγ : 0 < γ
   hg : 0 ≤ drho_g
-  hV : 0 < V
-  hA0 : 0 < A0
   hP0 : 0 < P0
-  hhBar : 0 < hBar
-  hM_pos : 0 < surfaceArea μM
   hS_le : S_Gamma ≤ P0
+  hE_meas : MeasurableSet E
+  hE_neg : E ⊆ {x : Vec3 | vZ x < 0}
+  hE_fin : MeasureTheory.volume E ≠ ⊤
+  hV_pos : 0 < (MeasureTheory.volume E).toReal
+  hW_meas : MeasurableSet W
+  hW_fin : MeasureTheory.volume W ≠ ⊤
+  hA0_pos : 0 < (MeasureTheory.volume W).toReal
+  h_bdd : ∃ R : ℝ, (∀ x ∈ E, ‖x‖ ≤ R) ∧ (∀ᵐ x ∂μM, ‖x‖ ≤ R)
+  hM_neg : ∀ᵐ x ∂μM, vZ x ≤ 0
+  hM_pos : 0 < surfaceArea μM
   hfin : MeasureTheory.IsFiniteMeasure μM
   hmeas : MeasureTheory.AEStronglyMeasurable (fun x => vZ (νE x)) μM
   hunit : ∀ᵐ x ∂μM, ‖νE x‖ = 1
   hA_sq_int : MeasureTheory.Integrable (fun x => A_M_sq x * (vZ x) ^ 2) μM
-  hQ_pos : 0 < ∫ x, A_M_sq x * (vZ x) ^ 2 ∂μM
+  hA_sq_ge : ∀ᵐ x ∂μM, (1 / 2 : ℝ) * (H_M x) ^ 2 ≤ A_M_sq x
+  hYL : ∀ᵐ x ∂μM, γ * H_M x = p0 - drho_g * vZ x
   -- EXT-1:
-  h_tate_bal : drho_g * V = γ * S_Gamma - p0 * A0
-  h_proj_A0 : ∫ x, (-vZ (νE x)) ∂μM = A0
-  h_div_z2 : ∫ x, (-vZ (νE x)) * (vZ x) ^ 2 ∂μM = 2 * V * hBar
+  h_div3D : PendantDiv3D E W μM νE
+  h_div_x : ∫ x, x 0 * (νE x 0) ∂μM = (MeasureTheory.volume E).toReal
+  h_surf_div_ez : ∫ x, H_M x * vZ (νE x) ∂μM = -S_Gamma
   -- EXT-2:
-  h_vert_stat : deriv (pendantGVert γ p0 V W_wet (drho_g * V * hBar) μM νE) 1 = 0
-  -- EXT-3 (Dirichlet pressure stability tested on φ = z ∈ H_0^1(M)):
-  h_jacobi_z :
-    0 ≤ γ * (normalPerpSqIntegral μM νE - ∫ x, A_M_sq x * (vZ x) ^ 2 ∂μM) +
-      drho_g * ∫ x, vZ (νE x) * (vZ x) ^ 2 ∂μM
+  h_vert_stat : deriv (pendantGVertReal γ drho_g p0 W_wet E μM νE) 1 = 0
+  -- EXT-3 (Dirichlet pressure stability over H_0^1(M) using real surfGradSq):
+  isAdmissibleH01 : (Vec3 → ℝ) → Prop
+  hadm_z : isAdmissibleH01 vZ
+  h_dirichlet_stab : ∀ φ : Vec3 → ℝ,
+    isAdmissibleH01 φ →
+    0 ≤ γ * ((∫ x, surfGradSq νE φ x ∂μM) - ∫ x, A_M_sq x * (φ x) ^ 2 ∂μM) +
+      drho_g * ∫ x, vZ (νE x) * (φ x) ^ 2 ∂μM
 
-/-- Homogeneous free-contact-line 3D pendant equilibrium (Theorem 4B; does NOT assume
-    Dirichlet pressure stability so it covers both pressure-stable and general hydrophobic drops). -/
+/-- Homogeneous free-contact-line 3D pendant equilibrium `E ⊂ {z < 0}` (Theorem 4B; does NOT assume
+    Dirichlet pressure stability so it covers both pressure-stable and general hydrophobic drops).
+    Published inputs (`EXT-1`, `EXT-2`): `PendantDiv3D`, `h_surf_div_ez` (`S_Γ = sin θ_Y P_0`),
+    vertical scaling `h_vert_stat`, and horizontal dilation `h_horiz_stat`. -/
 structure HomogeneousPendantDrop where
   γ : ℝ
   drho_g : ℝ
   θY : ℝ
   p0 : ℝ
-  V : ℝ
-  A0 : ℝ
   P0 : ℝ
-  Up : ℝ
+  E : Set Vec3
+  W : Set Vec2
   μM : MeasureTheory.Measure Vec3
   νE : Vec3 → Vec3
+  H_M : Vec3 → ℝ
   hγ : 0 < γ
   hg : 0 ≤ drho_g
   hθ0 : 0 < θY
   hθpi : θY < Real.pi
-  hV : 0 < V
-  hA0 : 0 < A0
   hP0 : 0 < P0
-  hUp : 0 ≤ Up
+  hE_meas : MeasurableSet E
+  hE_neg : E ⊆ {x : Vec3 | vZ x < 0}
+  hE_fin : MeasureTheory.volume E ≠ ⊤
+  hV_pos : 0 < (MeasureTheory.volume E).toReal
+  hW_meas : MeasurableSet W
+  hW_fin : MeasureTheory.volume W ≠ ⊤
+  hA0_pos : 0 < (MeasureTheory.volume W).toReal
+  h_bdd : ∃ R : ℝ, (∀ x ∈ E, ‖x‖ ≤ R) ∧ (∀ᵐ x ∂μM, ‖x‖ ≤ R)
   hM_pos : 0 < surfaceArea μM
   hfin : MeasureTheory.IsFiniteMeasure μM
   hmeas : MeasureTheory.AEStronglyMeasurable (fun x => vZ (νE x)) μM
   hunit : ∀ᵐ x ∂μM, ‖νE x‖ = 1
-  h_proj_A0 : ∫ x, (-vZ (νE x)) ∂μM = A0
-  h_tate_bal : drho_g * V = γ * Real.sin θY * P0 - p0 * A0
-  h_vert_stat : deriv (pendantGVert γ p0 V (Real.cos θY * A0) Up μM νE) 1 = 0
-  h_horiz_stat : deriv (pendantGHoriz γ p0 V θY A0 Up μM νE) 1 = 0
+  hYL : ∀ᵐ x ∂μM, γ * H_M x = p0 - drho_g * vZ x
+  h_div3D : PendantDiv3D E W μM νE
+  h_surf_div_ez : ∫ x, H_M x * vZ (νE x) ∂μM = -(Real.sin θY * P0)
+  h_vert_stat :
+    deriv (pendantGVertReal γ drho_g p0 (Real.cos θY * (MeasureTheory.volume W).toReal) E μM νE) 1 = 0
+  h_horiz_stat :
+    deriv (pendantGHorizReal γ drho_g p0 θY E W μM νE) 1 = 0
 
-/-- Single-global-volume-constraint Dirichlet stability data for a 3D pendant drop (Theorem 4C, Eqs. (26)--(27)).
-    Published inputs (`EXT-1`, `EXT-3`):
-    - `E`: the 3D drop domain `E ⊂ {z < 0}`.
-    - `isAdmissibleH01`: the `H_0^1(M)` subspace of boundary-vanishing normal variations
-      (restricting `h_stab` to admissible mean-zero `H_0^1(M)` tests, never arbitrary functions).
-    - `h_pinch_grad`: surface gradient identity `|∇_M(z(z-c))|² = (2z - c)² (1 - ν_z²)`.
-    - `h_div_pinch`, `h_div_tilt`: 3D divergence theorem (`EXT-1`, Step 4.4) converting the surface
-      gravity integrals `∫_M ν_z z²(z-c)²` and `∫_M ν_z r_⊥² z²` to the actual Lebesgue volume
-      integrals `∫_E 2 z (z - c)(2 z - c) dV` and `-2 ∫_E r_⊥² |z| dV`. -/
+/-- Single-global-volume-constraint Dirichlet stability data for a bounded 3D pendant drop
+    `E ⊂ {z < 0}` (Theorem 4C, Eqs. (26)--(27)).
+    Published inputs (`EXT-1`, `EXT-3`): general 3D divergence theorem `PendantDiv3D` and
+    volume-constrained second variation `h_stab` using the real Riemannian surface gradient
+    `surfGradSq`. Both `|∇_M(z(z-c))|² = (2z - c)²(1 - ν_z²)`, both 3D divergence conversions
+    (Eqs. (26)--(27)), `∫_M z < 0`, `∫_M z² > 0`, and mean-zero admissibility are proved in Lean. -/
 structure VolumeConstrainedPendant where
   γ : ℝ
   drho_g : ℝ
   E : Set Vec3
+  W : Set Vec2
   μM : MeasureTheory.Measure Vec3
   νE : Vec3 → Vec3
   A_M_sq : Vec3 → ℝ
   hγ : 0 < γ
   hg : 0 ≤ drho_g
-  hE_meas : MeasureTheory.NullMeasurableSet E MeasureTheory.volume
+  hE_meas : MeasurableSet E
+  hE_neg : E ⊆ {x : Vec3 | vZ x < 0}
+  hE_fin : MeasureTheory.volume E ≠ ⊤
+  hV_pos : 0 < (MeasureTheory.volume E).toReal
+  hW_meas : MeasurableSet W
+  hW_fin : MeasureTheory.volume W ≠ ⊤
+  h_bdd : ∃ R : ℝ, (∀ x ∈ E, ‖x‖ ≤ R) ∧ (∀ᵐ x ∂μM, ‖x‖ ≤ R)
+  hM_neg : ∀ᵐ x ∂μM, vZ x ≤ 0
   hfin : MeasureTheory.IsFiniteMeasure μM
-  hz_int : MeasureTheory.Integrable (fun x => vZ x) μM
-  hz2_int : MeasureTheory.Integrable (fun x => (vZ x) ^ 2) μM
-  hxz_int : MeasureTheory.Integrable (fun x => x 0 * vZ x) μM
-  hyz_int : MeasureTheory.Integrable (fun x => x 1 * vZ x) μM
-  hz_neg : ∫ x, vZ x ∂μM < 0
-  hz2_pos : 0 < ∫ x, (vZ x) ^ 2 ∂μM
+  hmeas : MeasureTheory.AEStronglyMeasurable (fun x => vZ (νE x)) μM
+  hunit : ∀ᵐ x ∂μM, ‖νE x‖ = 1
+  h_div3D : PendantDiv3D E W μM νE
   isAdmissibleH01 : (Vec3 → ℝ) → Prop
-  gradSq : (Vec3 → ℝ) → Vec3 → ℝ
-  -- The explicit boundary-vanishing H_0^1(M) test functions belong to the admissible subspace:
   hadm_pinch : ∀ c : ℝ, isAdmissibleH01 (fun p => vZ p * (vZ p - c))
   hadm_x : ∀ xBar : ℝ, isAdmissibleH01 (fun p => (p 0 - xBar) * vZ p)
   hadm_y : ∀ yBar : ℝ, isAdmissibleH01 (fun p => (p 1 - yBar) * vZ p)
-  -- Integrability of curvature, gradient, and 3D volume integrands (excluding Bochner default 0):
-  h_curv_int : ∀ φ : Vec3 → ℝ, isAdmissibleH01 φ →
-    MeasureTheory.Integrable (fun x => A_M_sq x * (φ x) ^ 2) μM
-  h_grad_int : ∀ φ : Vec3 → ℝ, isAdmissibleH01 φ → MeasureTheory.Integrable (gradSq φ) μM
-  h_grav_int : ∀ φ : Vec3 → ℝ, isAdmissibleH01 φ →
-    MeasureTheory.Integrable (fun x => vZ (νE x) * (φ x) ^ 2) μM
-  h_pinch_rhs_int : ∀ c : ℝ,
-    MeasureTheory.Integrable (fun x => (2 * vZ x - c) ^ 2 * (1 - (vZ (νE x)) ^ 2)) μM
-  h_vol_pinch_int : ∀ c : ℝ,
-    MeasureTheory.IntegrableOn (fun x => 2 * vZ x * (vZ x - c) * (2 * vZ x - c)) E
-  h_vol_tilt_int : ∀ xBar yBar : ℝ,
-    MeasureTheory.IntegrableOn (fun x => ((x 0 - xBar) ^ 2 + (x 1 - yBar) ^ 2) * |vZ x|) E
-  -- Surface gradient identity for φ_pinch = z(z - c):
-  h_pinch_grad : ∀ c : ℝ,
-    (∫ x, gradSq (fun p => vZ p * (vZ p - c)) x ∂μM) =
-      ∫ x, (2 * vZ x - c) ^ 2 * (1 - (vZ (νE x)) ^ 2) ∂μM
-  -- 3D divergence theorem on E ⊂ {z < 0} for (0,0,z²(z-c)²) and (0,0,r_⊥² z²) (Step 4.4, EXT-1):
-  h_div_pinch : ∀ c : ℝ,
-    (∫ x, vZ (νE x) * (vZ x * (vZ x - c)) ^ 2 ∂μM) =
-      ∫ x in E, 2 * vZ x * (vZ x - c) * (2 * vZ x - c)
-  h_div_tilt : ∀ xBar yBar : ℝ,
-    (∫ x, vZ (νE x) * ((x 0 - xBar) * vZ x) ^ 2 ∂μM) +
-      (∫ x, vZ (νE x) * ((x 1 - yBar) * vZ x) ^ 2 ∂μM) =
-      -2 * ∫ x in E, ((x 0 - xBar) ^ 2 + (x 1 - yBar) ^ 2) * |vZ x|
-  -- Volume-constrained second variation δ²F[φ] ≥ 0 for admissible φ ∈ H_0^1(M) with ∫ φ = 0:
   h_stab : ∀ φ : Vec3 → ℝ,
     isAdmissibleH01 φ →
     (∫ x, φ x ∂μM = 0) →
-    0 ≤ γ * ((∫ x, gradSq φ x ∂μM) - ∫ x, A_M_sq x * (φ x) ^ 2 ∂μM) +
+    0 ≤ γ * ((∫ x, surfGradSq νE φ x ∂μM) - ∫ x, A_M_sq x * (φ x) ^ 2 ∂μM) +
       drho_g * ∫ x, vZ (νE x) * (φ x) ^ 2 ∂μM
 
 /-! ## Theorem 5: Capillary Bridges, Rayleigh Ceilings, Furmidge Pinning & Homogenization -/
 
-/-- Gravity-included 3D capillary bridge between `{z = 0}` and `{z = H}` (Theorem 5A).
-    Published inputs (`EXT-1`, `EXT-2`): vertical and horizontal bridge virials from
-    surface divergence on `(0,0,z)` and `(x,y,0)` plus weight balance `F_top - F_bot = Δρ g V`. -/
+/-- General cited 3D divergence theorem (`EXT-1`, Simon 1983 / Maggi 2012) on a bounded `C²`
+    3D capillary bridge `E ⊂ ℝ² × (0, H)` with bottom plate footprint `W_0 ⊂ {z = 0}`
+    (outward normal `-e_z`), top plate footprint `W_H ⊂ {z = H}` (outward normal `+e_z`),
+    and free surface `M` (measure `μM`, outward normal `νE`), for vertical `C¹` fields
+    `X(x) = (0, 0, g(x))` with `∂_z g = dg_dz`. -/
+def BridgeDiv3DVert (E : Set Vec3) (W0 WH : Set Vec2) (H : ℝ)
+    (μM : MeasureTheory.Measure Vec3) (νE : Vec3 → Vec3) : Prop :=
+  ∀ (g dg_dz : Vec3 → ℝ),
+    (∀ x : Vec3, HasDerivAt (fun z => g (vec3Pack (WithLp.toLp 2 ![x 0, x 1]) z)) (dg_dz x) (vZ x)) →
+    MeasureTheory.Integrable (fun x => vZ (νE x) * g x) μM →
+    MeasureTheory.IntegrableOn (fun xy => g (vec3Pack xy H)) WH MeasureTheory.volume →
+    MeasureTheory.IntegrableOn (fun xy => g (vec3Pack xy 0)) W0 MeasureTheory.volume →
+    MeasureTheory.IntegrableOn dg_dz E MeasureTheory.volume →
+    (∫ x, vZ (νE x) * g x ∂μM) + (∫ xy in WH, g (vec3Pack xy H)) -
+      (∫ xy in W0, g (vec3Pack xy 0)) = ∫ x in E, dg_dz x
+
+/-- Gravity-included 3D capillary bridge `E ⊂ ℝ² × (0, H)` between `{z = 0}` and `{z = H}`
+    (Theorem 5A, Eq. (28)).
+    Published inputs (`EXT-1`, Simon 1983 / Maggi 2012):
+    - `h_div3D_vert`: general 3D divergence theorem on `E` for vertical `C¹` fields `(0, 0, g)`.
+    - `h_div3D_horiz`: 3D divergence theorem on `E` for `p(x) x_⊥` (`div(p x_⊥) = 2 p`).
+    - `h_surf_div_ez`, `h_surf_div_zez`, `h_surf_div_xperp`: surface divergence theorem Eq. (1)
+      on `M` for `e_z`, `z e_z`, and `x_⊥`.
+    Weight split `F_top - F_bot = Δρ g V`, vertical bridge virial, horizontal bridge virial,
+    and Eq. (28) are all derived in Lean. -/
 structure CapillaryBridge where
   γ : ℝ
   drho_g : ℝ
   p0 : ℝ
   H : ℝ
-  V : ℝ
-  zBar : ℝ
+  S0 : ℝ
+  SH : ℝ
   B0 : ℝ
   BH : ℝ
-  F_top : ℝ
-  F_bot : ℝ
+  E : Set Vec3
+  W0 : Set Vec2
+  WH : Set Vec2
   μM : MeasureTheory.Measure Vec3
   νE : Vec3 → Vec3
+  H_M : Vec3 → ℝ
   hγ : 0 < γ
   hg : 0 ≤ drho_g
   hH : 0 < H
-  hV : 0 < V
+  hE_meas : MeasurableSet E
+  hE_fin : MeasureTheory.volume E ≠ ⊤
+  hV_pos : 0 < (MeasureTheory.volume E).toReal
+  hW0_meas : MeasurableSet W0
+  hW0_fin : MeasureTheory.volume W0 ≠ ⊤
+  hWH_meas : MeasurableSet WH
+  hWH_fin : MeasureTheory.volume WH ≠ ⊤
+  h_bdd : ∃ R : ℝ, (∀ x ∈ E, ‖x‖ ≤ R) ∧ (∀ᵐ x ∂μM, ‖x‖ ≤ R)
   hfin : MeasureTheory.IsFiniteMeasure μM
   hmeas : MeasureTheory.AEStronglyMeasurable (fun x => vZ (νE x)) μM
   hunit : ∀ᵐ x ∂μM, ‖νE x‖ = 1
-  h_bal : F_top - F_bot = drho_g * V
-  h_vert_virial : H * F_top = γ * normalPerpSqIntegral μM νE + 2 * (drho_g * V * zBar) - p0 * V
-  h_horiz_virial : 2 * p0 * V - 2 * (drho_g * V * zBar) =
-    γ * (surfaceArea μM + normalZSqIntegral μM νE) - 2 * (B0 + BH)
+  hYL : ∀ᵐ x ∂μM, γ * H_M x = p0 - drho_g * vZ x
+  h_div3D_vert : BridgeDiv3DVert E W0 WH H μM νE
+  h_div3D_horiz :
+    (∫ x, (p0 - drho_g * vZ x) * (x 0 * (νE x 0) + x 1 * (νE x 1)) ∂μM) =
+      ∫ x in E, 2 * (p0 - drho_g * vZ x)
+  h_surf_div_ez : ∫ x, H_M x * vZ (νE x) ∂μM = S0 - SH
+  h_surf_div_zez :
+    normalPerpSqIntegral μM νE = (∫ x, H_M x * vZ x * vZ (νE x) ∂μM) + H * SH
+  h_surf_div_xperp :
+    surfaceArea μM + normalZSqIntegral μM νE =
+      (∫ x, H_M x * (x 0 * (νE x 0) + x 1 * (νE x 1)) ∂μM) + (2 / γ) * (B0 + BH)
+
+/-- Downward pull force `F_top = γ S_H - (p_0 - Δρ g H) |W_H|` on the top plate `{z = H}`. -/
+noncomputable def bridgeFTop (b : CapillaryBridge) : ℝ :=
+  b.γ * b.SH - (b.p0 - b.drho_g * b.H) * (MeasureTheory.volume b.WH).toReal
+
+/-- Upward pull force `F_bot = γ S_0 - p_0 |W_0|` on the bottom plate `{z = 0}`. -/
+noncomputable def bridgeFBot (b : CapillaryBridge) : ℝ :=
+  b.γ * b.S0 - b.p0 * (MeasureTheory.volume b.W0).toReal
+
+/-- Center-of-mass height `z̄ = (1 / |E|) ∫_E z dV` of a 3D capillary bridge. -/
+noncomputable def bridgeZBar (b : CapillaryBridge) : ℝ :=
+  (∫ x in b.E, vZ x) / (MeasureTheory.volume b.E).toReal
+
+/-- Cylindrical parametrization `(θ, z) ∈ (0, 2π) × (0, H) ↦ (R cos θ, R sin θ, z)` of the
+    3D lateral cylinder `M_cyl(R, H)`. -/
+noncomputable def cylinderSurfParam (R : ℝ) (p : ℝ × ℝ) : Vec3 :=
+  WithLp.toLp 2 ![R * Real.cos p.1, R * Real.sin p.1, p.2]
+
+/-- Exact 2D surface area measure `R dθ dz` on the lateral cylinder `M_cyl(R, H)`. -/
+noncomputable def cylinderSurfMeasure (R H : ℝ) : MeasureTheory.Measure Vec3 :=
+  MeasureTheory.Measure.map (cylinderSurfParam R)
+    ((MeasureTheory.volume.restrict (Set.Ioo (0 : ℝ) (2 * Real.pi) ×ˢ Set.Ioo (0 : ℝ) H)).withDensity
+      (fun _ => ENNReal.ofReal R))
 
 /-- Zero-gravity 3D capillary bridge with Dirichlet single-global-volume-constraint stability
-    and first two orthonormal Dirichlet eigenfunctions `u_1, u_2` of `-Δ_M` (Theorem 5B, Eq. (29), `eq:thm5b`).
-    Published input (`EXT-3`, Vogel 1987 / Ros--Souam 1997): spectral Rayleigh quotient
-    `∫_M |∇_M(c_1 u_1 + c_2 u_2)|² = c_1² λ_1 + c_2² λ_2`, `L^2` orthonormality
-    `∫_M (c_1 u_1 + c_2 u_2)² = c_1² + c_2²`, and integral stability
-    `∫_M (κ_1² + κ_2²) φ² ≤ c_1² λ_1 + c_2² λ_2` for mean-zero `φ = c_1 u_1 + c_2 u_2`. -/
+    and first two orthonormal Dirichlet eigenfunctions `u_1, u_2` of `-Δ_M` (Theorem 5B, Eq. (29)).
+    Published input (`EXT-3`, Vogel 1987 / Ros--Souam 1997): general volume-constrained Dirichlet
+    stability `h_stab` on `isAdmissibleH01` together with `L²`-orthonormality of `u_1, u_2` and
+    their Dirichlet energy `dirichletEnergy (c_1 u_1 + c_2 u_2) = c_1² λ_1 + c_2² λ_2`. -/
 structure BridgeDirichletStability where
   γ : ℝ
   p0 : ℝ
@@ -596,6 +841,8 @@ structure BridgeDirichletStability where
   lam2 : ℝ
   u1 : Vec3 → ℝ
   u2 : Vec3 → ℝ
+  isAdmissibleH01 : (Vec3 → ℝ) → Prop
+  dirichletEnergy : (Vec3 → ℝ) → ℝ
   hγ : 0 < γ
   hfin : MeasureTheory.IsFiniteMeasure μM
   hM_pos : 0 < surfaceArea μM
@@ -605,22 +852,28 @@ structure BridgeDirichletStability where
   hlam_le : lam1 ≤ lam2
   hu1_int : MeasureTheory.Integrable u1 μM
   hu2_int : MeasureTheory.Integrable u2 μM
-  h_l2_int : ∀ c1 c2 : ℝ, MeasureTheory.Integrable (fun x => (c1 * u1 x + c2 * u2 x) ^ 2) μM
+  hu1_sq_int : MeasureTheory.Integrable (fun x => (u1 x) ^ 2) μM
+  hu2_sq_int : MeasureTheory.Integrable (fun x => (u2 x) ^ 2) μM
+  hu12_int : MeasureTheory.Integrable (fun x => u1 x * u2 x) μM
+  hu1_norm : (∫ x, (u1 x) ^ 2 ∂μM) = 1
+  hu2_norm : (∫ x, (u2 x) ^ 2 ∂μM) = 1
+  hu12_orth : (∫ x, u1 x * u2 x ∂μM) = 0
+  hadm_lin : ∀ c1 c2 : ℝ, isAdmissibleH01 (fun x => c1 * u1 x + c2 * u2 x)
   h_curv_int : ∀ c1 c2 : ℝ,
     MeasureTheory.Integrable (fun x => ((κ1 x) ^ 2 + (κ2 x) ^ 2) * (c1 * u1 x + c2 * u2 x) ^ 2) μM
-  h_l2_norm : ∀ c1 c2 : ℝ, (∫ x, (c1 * u1 x + c2 * u2 x) ^ 2 ∂μM) = c1 ^ 2 + c2 ^ 2
-  h_dir_stab : ∀ c1 c2 : ℝ,
-    (∫ x, (c1 * u1 x + c2 * u2 x) ∂μM = 0) →
-    (∫ x, ((κ1 x) ^ 2 + (κ2 x) ^ 2) * (c1 * u1 x + c2 * u2 x) ^ 2 ∂μM) ≤
-      c1 ^ 2 * lam1 + c2 ^ 2 * lam2
+  h_rayleigh : ∀ c1 c2 : ℝ,
+    dirichletEnergy (fun x => c1 * u1 x + c2 * u2 x) = c1 ^ 2 * lam1 + c2 ^ 2 * lam2
+  h_stab : ∀ φ : Vec3 → ℝ,
+    isAdmissibleH01 φ →
+    (∫ x, φ x ∂μM = 0) →
+    (∫ x, ((κ1 x) ^ 2 + (κ2 x) ^ 2) * (φ x) ^ 2 ∂μM) ≤ dirichletEnergy φ
 
 /-- Zero-gravity 3D capillary bridge with boundary-free neutral-plate Neumann single-global-volume
     stability (Theorem 5B, Eq. (30), `eq:thm5b_neu`).
     Published input (`EXT-3`, Vogel 1987 / Ros--Souam 1997): vanishing Robin boundary terms for
-    `C^1` adhesion with `θ_Y = π/2` and `∂_{n_W}(-cos θ_Y) = 0`, so `φ = cos(π z / H) - c` lies in
-    the admissible space `isAdmissibleNeumann`, has surface gradient squared
-    `|∇_M(cos(π z/H) - c)|² = (π/H)² sin²(π z/H)(1 - ν_z²)`, and obeys volume-constrained Neumann
-    stability `∫_M |A_M|² φ² ≤ ∫_M |∇_M φ|²` for every mean-zero admissible `φ`. -/
+    `C^1` adhesion with `θ_Y = π/2` and `∂_{n_W}(-cos θ_Y) = 0`, using the real Riemannian
+    surface gradient `surfGradSq νE` (so `|∇_M(cos(π z/H) - c)|² = (π/H)² sin²(π z/H)(1 - ν_z²)`
+    is proved in Lean). -/
 structure BridgeNeumannStability where
   H : ℝ
   μM : MeasureTheory.Measure Vec3
@@ -629,24 +882,14 @@ structure BridgeNeumannStability where
   hH : 0 < H
   hfin : MeasureTheory.IsFiniteMeasure μM
   hM_pos : 0 < surfaceArea μM
+  hunit : ∀ᵐ x ∂μM, ‖νE x‖ = 1
   hcos_int : MeasureTheory.Integrable (fun x => Real.cos (Real.pi * vZ x / H)) μM
   isAdmissibleNeumann : (Vec3 → ℝ) → Prop
-  gradSq : (Vec3 → ℝ) → Vec3 → ℝ
   hadm_cos : ∀ c : ℝ, isAdmissibleNeumann (fun x => Real.cos (Real.pi * vZ x / H) - c)
-  h_curv_int : ∀ c : ℝ,
-    MeasureTheory.Integrable (fun x => A_M_sq x * (Real.cos (Real.pi * vZ x / H) - c) ^ 2) μM
-  h_grad_int : ∀ c : ℝ,
-    MeasureTheory.Integrable (gradSq (fun p => Real.cos (Real.pi * vZ p / H) - c)) μM
-  h_sin_int :
-    MeasureTheory.Integrable (fun x => (Real.sin (Real.pi * vZ x / H)) ^ 2 * (1 - (vZ (νE x)) ^ 2)) μM
-  h_cos_grad : ∀ c : ℝ,
-    (∫ x, gradSq (fun p => Real.cos (Real.pi * vZ p / H) - c) x ∂μM) =
-      (Real.pi / H) ^ 2 *
-        ∫ x, (Real.sin (Real.pi * vZ x / H)) ^ 2 * (1 - (vZ (νE x)) ^ 2) ∂μM
   h_neu_stab : ∀ φ : Vec3 → ℝ,
     isAdmissibleNeumann φ →
     (∫ x, φ x ∂μM = 0) →
-    (∫ x, A_M_sq x * (φ x) ^ 2 ∂μM) ≤ ∫ x, gradSq φ x ∂μM
+    (∫ x, A_M_sq x * (φ x) ^ 2 ∂μM) ≤ ∫ x, surfGradSq νE φ x ∂μM
 
 /-- Dimensionless concave parabola `u_B(ξ) = sin θ_R (1/2 - ξ) - sin θ_A (1/2 + ξ) + (B/2)(1/4 - ξ²)`
     governing the 2D narrow-stripe rivulet escape in Theorem 5C. -/
@@ -659,20 +902,27 @@ noncomputable def rivuletClosureIntegral (θR θA B : ℝ) : ℝ :=
   ∫ ξ in (-1 / 2 : ℝ)..(1 / 2 : ℝ),
     rivuletSlope θR θA B ξ / Real.sqrt (1 - (rivuletSlope θR θA B ξ) ^ 2)
 
+/-- Constructed dimensionless 2D equilibrium rivulet graph profile
+    `ζ_B(ξ) = ∫_{-1/2}^ξ u_B(s) / √(1 - u_B(s)²) ds` on `[-1/2, 1/2]`. -/
+noncomputable def rivuletProfile (θR θA B ξ : ℝ) : ℝ :=
+  ∫ s in (-1 / 2 : ℝ)..ξ,
+    rivuletSlope θR θA B s / Real.sqrt (1 - (rivuletSlope θR θA B s) ^ 2)
+
 /-- Explicit closed-form upper threshold `B_max` for the 2D narrow-stripe rivulet closure integral
     in Theorem 5C (used for `0 < θ_R < θ_A < π/2`). -/
 noncomputable def rivuletBMax (θR θA : ℝ) : ℝ :=
   2 * ((2 - (Real.sin θR - Real.sin θA)) +
     Real.sqrt ((2 - (Real.sin θR - Real.sin θA)) ^ 2 - (Real.sin θR + Real.sin θA) ^ 2))
 
-/-- Non-asymptotic finite-drop `Y`-periodic chemical homogenization data (Theorem 5D, Eq. (32), `eq:thm5d`).
+/-- Non-asymptotic finite-drop `Y`-periodic chemical homogenization data (Theorem 5D, Eq. (32)).
     Published inputs (`EXT-9`): Calderón--Zygmund periodic Poisson field `w ∈ L^∞(Y; ℝ²)` solving
-    `div w = cos θ_Y - cos θ_CB` and 2D Gauss--Green on bounded finite-perimeter footprint `W`. -/
+    `div w = cos θ_Y - cos θ_CB` (with `cos θ_CB = (1 / |Y|) ∫_Y cos θ_Y`) and 2D Gauss--Green on
+    bounded finite-perimeter footprint `W`. -/
 structure PeriodicHomogenizationData where
   γ : ℝ
   freeArea : ℝ
   Ugrav : ℝ
-  cosθ_CB : ℝ
+  μY : MeasureTheory.Measure Vec2
   μW : MeasureTheory.Measure Vec2
   μBdryW : MeasureTheory.Measure Vec2
   cosθ_Y : Vec2 → ℝ
@@ -681,6 +931,8 @@ structure PeriodicHomogenizationData where
   wInf : ℝ
   hγ : 0 < γ
   hwInf : 0 ≤ wInf
+  hfinY : MeasureTheory.IsFiniteMeasure μY
+  hY_pos : 0 < (μY Set.univ).toReal
   hfinW : MeasureTheory.IsFiniteMeasure μW
   hfinBdry : MeasureTheory.IsFiniteMeasure μBdryW
   hcos_int : MeasureTheory.Integrable cosθ_Y μW
@@ -689,7 +941,12 @@ structure PeriodicHomogenizationData where
   hn_unit : ∀ᵐ s ∂μBdryW, ‖nOut s‖ = 1
   -- Published input EXT-9 (2D Gauss-Green on W for div w = cos θ_Y - cos θ_CB):
   h_gauss_green :
-    (∫ x, (cosθ_Y x - cosθ_CB) ∂μW) = ∫ s, inner ℝ (wField s) (nOut s) ∂μBdryW
+    (∫ x, (cosθ_Y x - (∫ y, cosθ_Y y ∂μY) / (μY Set.univ).toReal) ∂μW) =
+      ∫ s, inner ℝ (wField s) (nOut s) ∂μBdryW
+
+/-- Cell-mean Cassie--Baxter cosine `cos θ_CB = (1 / |Y|) ∫_Y cos θ_Y dA`. -/
+noncomputable def cassieBaxterCos (d : PeriodicHomogenizationData) : ℝ :=
+  (∫ y, d.cosθ_Y y ∂d.μY) / (d.μY Set.univ).toReal
 
 /-- Capillary + gravitational free energy `F(E)` on a chemically patterned flat plate. -/
 noncomputable def patternedEnergy (d : PeriodicHomogenizationData) : ℝ :=
@@ -697,7 +954,7 @@ noncomputable def patternedEnergy (d : PeriodicHomogenizationData) : ℝ :=
 
 /-- Homogenized Cassie--Baxter energy `F_CB(E)` on the same drop `E`. -/
 noncomputable def homogenizedCBEnergy (d : PeriodicHomogenizationData) : ℝ :=
-  d.γ * (d.freeArea - d.cosθ_CB * (d.μW Set.univ).toReal) + d.Ugrav
+  d.γ * (d.freeArea - cassieBaxterCos d * (d.μW Set.univ).toReal) + d.Ugrav
 
 end CapillaryWetting
 

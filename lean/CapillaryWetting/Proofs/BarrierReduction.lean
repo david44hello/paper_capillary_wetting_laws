@@ -1022,6 +1022,77 @@ theorem theorem_2C_strict_barrier_positivity
   have hG := hdom t_star ht_mem ht_eq
   exact ⟨t_star, ht_mem, ht_eq, by linarith, by linarith⟩
 
+/-- **Theorem 2B (Critical Pressure Ceiling `Δp ≤ Δp_crit^mean` and Supremum Bound `Δp_crit ≤ Δp_crit^mean`).**
+    Any pressure `Δp` admitting a pinned equilibrium `bc : BregmanCalibrationData d` on a pore
+    with `|D_0| > 0` satisfies `Δp ≤ Δp_crit^mean = γ β_w |∂D_0| / |D_0|`. Consequently, the
+    supremum `Δp_crit` over any nonempty set `P_pin` of pressures admitting pinned equilibria
+    satisfies `Δp_crit ≤ Δp_crit^mean`. -/
+theorem theorem_2B_crit_le_mean (d : CylindricalIntrusion) (bc : BregmanCalibrationData d)
+    (hD0_pos : 0 < (d.μD0 Set.univ).toReal) :
+    let βw := -Real.cos d.θw
+    let Δp_crit_mean := d.γ * βw * (bc.μBdry Set.univ).toReal / (d.μD0 Set.univ).toReal
+    d.Δp ≤ Δp_crit_mean := by
+  have : IsFiniteMeasure d.μD0 := d.hfin
+  have : IsFiniteMeasure bc.μBdry := bc.hfinBdry
+  intro βw Δp_crit_mean
+  have h2B := theorem_2B_bregman_calibration d bc
+  have hδ_eq := h2B.2.2.2.1.resolve_right (ne_of_gt hD0_pos)
+  have hδ_nn : 0 ≤ ∫ x, (βw + bc.qnTrace x) ∂bc.μBdry :=
+    integral_nonneg_of_ae bc.hδ_pin
+  rw [hδ_eq] at hδ_nn
+  have hmul : 0 ≤ (Δp_crit_mean - d.Δp) * (d.μD0 Set.univ).toReal := by
+    have h1 := mul_nonneg hδ_nn (le_of_lt d.hγ)
+    have hγne : d.γ ≠ 0 := ne_of_gt d.hγ
+    rwa [div_mul_cancel₀ _ hγne] at h1
+  have hdiff : 0 ≤ Δp_crit_mean - d.Δp := nonneg_of_mul_nonneg_left hmul hD0_pos
+  linarith
+
+/-- **Theorem 2C (All-Path Minimax Barrier Positivity `ΔE‡ := inf_γ sup_t ΔG_excess(γ, t) ≥ m_*/2 > 0`).**
+    Quantifying over every admissible transition pathway `p ∈ Paths` from `E_C` to `U` with bounded
+    peak energy, the global minimax barrier `ΔE‡ = sInf {sSup_t ΔG_excess(p, t) | p ∈ Paths}`
+    satisfies `ΔE‡ ≥ m_* / 2 > 0`. -/
+theorem theorem_2C_all_path_barrier_positivity
+    {Path : Type*} (Paths : Set Path) (hne : Paths.Nonempty)
+    {ρ_star m_star : ℝ} (hρ_pos : 0 < ρ_star) (hm_pos : 0 < m_star)
+    (dist ΔG_excess J_excess : Path → ℝ → ℝ)
+    (hdist_cont : ∀ p ∈ Paths, ContinuousOn (dist p) (Set.Icc 0 1))
+    (hdist0 : ∀ p ∈ Paths, dist p 0 = 0)
+    (hdist1 : ∀ p ∈ Paths, ρ_star ≤ dist p 1)
+    (hdom : ∀ p ∈ Paths, ∀ t ∈ Set.Icc (0 : ℝ) 1, dist p t = ρ_star →
+      (1 / 2 : ℝ) * J_excess p t ≤ ΔG_excess p t)
+    (hsphere_min : ∀ p ∈ Paths, ∀ t ∈ Set.Icc (0 : ℝ) 1, dist p t = ρ_star →
+      m_star ≤ J_excess p t)
+    (hbdd : ∀ p ∈ Paths, BddAbove ((ΔG_excess p) '' Set.Icc 0 1)) :
+    let ΔE_ddagger := sInf ((fun p => sSup ((ΔG_excess p) '' Set.Icc 0 1)) '' Paths)
+    0 < m_star / 2 ∧ m_star / 2 ≤ ΔE_ddagger := by
+  intro ΔE_ddagger
+  refine ⟨by linarith, le_csInf (hne.image _) ?_⟩
+  rintro _ ⟨p, hp, rfl⟩
+  obtain ⟨t_star, ht_mem, _, _, hle⟩ :=
+    theorem_2C_strict_barrier_positivity hρ_pos hm_pos
+      (hdist_cont p hp) (hdist0 p hp) (hdist1 p hp) (hdom p hp) (hsphere_min p hp)
+  exact le_trans hle (le_csSup (hbdd p hp) ⟨t_star, ht_mem, rfl⟩)
+
+/-- **Theorem 2C (Logarithmic-Dimple `o(γ δ_0²)` Asymptotic Limit as `r_p → 0⁺`).**
+    As the dimple throat radius `r_p → 0⁺`, the excess-area ratio
+    `(π δ_0² / log(1 / r_p)) / δ_0² = π / log(1 / r_p) → 0`, showing that the logarithmic-dimple
+    nucleation barrier is strictly `o(γ δ_0²)` for shallow pores. -/
+theorem theorem_2C_log_dimple_little_o {δ0 : ℝ} (hδ0 : 0 < δ0) :
+    Filter.Tendsto (fun rp : ℝ => (Real.pi * δ0 ^ 2 / Real.log (1 / rp)) / δ0 ^ 2)
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) := by
+  have hinv : Filter.Tendsto (fun rp : ℝ => (1 : ℝ) / rp)
+      (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop := by
+    simpa [one_div] using tendsto_inv_nhdsGT_zero
+  have hlog : Filter.Tendsto (fun rp : ℝ => Real.log (1 / rp))
+      (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop :=
+    Real.tendsto_log_atTop.comp hinv
+  have hdiv : Filter.Tendsto (fun rp : ℝ => Real.pi / Real.log (1 / rp))
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) :=
+    tendsto_const_nhds.div_atTop hlog
+  refine hdiv.congr (fun rp => ?_)
+  have hδne : δ0 ^ 2 ≠ 0 := by positivity
+  field_simp [hδne]
+
 end CapillaryWetting.Barrier
 
 end

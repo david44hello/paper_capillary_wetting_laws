@@ -4,6 +4,7 @@ module
 public import CapillaryWetting.Defs
 public import CapillaryWetting.Proofs.SessileEquipartition
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Tactic
 
@@ -13,7 +14,175 @@ namespace CapillaryWetting.Omniphobic
 
 open MeasureTheory CapillaryWetting.Sessile
 
+/-! ### 3D Orthonormal Frame Parseval Identity & 2nd-Derivative Local Maximum Test -/
+
+/-- **3D Parseval Identity for Any Orthonormal Frame `{e₁, e₂, e₃} ⊂ ℝ³`:**
+    `(e₁ · v)² + (e₂ · v)² + (e₃ · v)² = ‖v‖²` for every `v ∈ ℝ³`. -/
+lemma orthonormal_three_parseval {e1 e2 e3 v : Vec3}
+    (h1 : ‖e1‖ = 1) (h2 : ‖e2‖ = 1) (h3 : ‖e3‖ = 1)
+    (h12 : inner ℝ e1 e2 = 0) (h13 : inner ℝ e1 e3 = 0) (h23 : inner ℝ e2 e3 = 0) :
+    (inner ℝ e1 v) ^ 2 + (inner ℝ e2 v) ^ 2 + (inner ℝ e3 v) ^ 2 = ‖v‖ ^ 2 := by
+  have hinner_eq : ∀ u w : Vec3, inner ℝ u w = u 0 * w 0 + u 1 * w 1 + u 2 * w 2 := by
+    intro u w
+    rw [EuclideanSpace.inner_eq_star_dotProduct]
+    simp [dotProduct, Fin.sum_univ_three, mul_comm]
+  have hnorm_eq : ∀ u : Vec3, ‖u‖ ^ 2 = u 0 ^ 2 + u 1 ^ 2 + u 2 ^ 2 := by
+    intro u
+    rw [EuclideanSpace.norm_sq_eq]
+    simp [Fin.sum_univ_three, Real.norm_eq_abs, sq_abs]
+  have hlagrange : ∀ a b : Vec3, ‖vecCross a b‖ ^ 2 + (inner ℝ a b) ^ 2 = ‖a‖ ^ 2 * ‖b‖ ^ 2 := by
+    intro a b
+    rw [hnorm_eq, hinner_eq, hnorm_eq, hnorm_eq]
+    simp [vecCross]; ring
+  have htriple : ∀ a b c : Vec3,
+      vecCross a (vecCross b c) = (inner ℝ a c) • b - (inner ℝ a b) • c := by
+    intro a b c
+    ext i
+    rw [hinner_eq, hinner_eq]
+    fin_cases i <;> simp [vecCross] <;> ring
+  have h21 : inner ℝ e2 e1 = 0 := by rw [real_inner_comm]; exact h12
+  have h31 : inner ℝ e3 e1 = 0 := by rw [real_inner_comm]; exact h13
+  have h32 : inner ℝ e3 e2 = 0 := by rw [real_inner_comm]; exact h23
+  set u := vecCross e1 e2
+  have hu_norm : ‖u‖ ^ 2 = 1 := by
+    have hL := hlagrange e1 e2
+    rw [h1, h2, h12] at hL; linarith
+  have he3_x_u : vecCross e3 u = 0 := by
+    rw [htriple e3 e1 e2, h32, h31]
+    simp
+  have he3u_sq : (inner ℝ e3 u) ^ 2 = 1 := by
+    have hL := hlagrange e3 u
+    rw [he3_x_u, norm_zero, h3, hu_norm] at hL; linarith
+  have he3_eq : e3 = (inner ℝ e3 u) • u := by
+    have hsub : ‖e3 - (inner ℝ e3 u) • u‖ ^ 2 = 0 := by
+      rw [norm_sub_sq_real, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs, hu_norm,
+        h3, inner_smul_right]
+      linarith [he3u_sq]
+    exact sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp hsub))
+  have huv_eq : (inner ℝ e3 v) ^ 2 = (inner ℝ u v) ^ 2 := by
+    rw [he3_eq, inner_smul_left, conj_trivial, mul_pow, he3u_sq, one_mul]
+  have hu1 : inner ℝ u e1 = 0 := by rw [hinner_eq]; simp [u, vecCross]; ring
+  have hu2 : inner ℝ u e2 = 0 := by rw [hinner_eq]; simp [u, vecCross]; ring
+  have h1u : inner ℝ e1 u = 0 := by rw [real_inner_comm]; exact hu1
+  have h2u : inner ℝ e2 u = 0 := by rw [real_inner_comm]; exact hu2
+  have hv1 : inner ℝ v e1 = inner ℝ e1 v := real_inner_comm _ _
+  have hv2 : inner ℝ v e2 = inner ℝ e2 v := real_inner_comm _ _
+  have hvu : inner ℝ v u = inner ℝ u v := real_inner_comm _ _
+  set w := v - (inner ℝ e1 v) • e1 - (inner ℝ e2 v) • e2 - (inner ℝ u v) • u
+  have he11 : inner ℝ e1 e1 = 1 := by rw [real_inner_self_eq_norm_sq, h1]; norm_num
+  have he22 : inner ℝ e2 e2 = 1 := by rw [real_inner_self_eq_norm_sq, h2]; norm_num
+  have huu : inner ℝ u u = 1 := by rw [real_inner_self_eq_norm_sq, hu_norm]
+  have hw1 : inner ℝ w e1 = 0 := by
+    simp only [w, inner_sub_left, inner_smul_left, conj_trivial, he11, hu1, h21, hv1]
+    ring
+  have hw2 : inner ℝ w e2 = 0 := by
+    simp only [w, inner_sub_left, inner_smul_left, conj_trivial, he22, hu2, h12, hv2]
+    ring
+  have hwu : inner ℝ w u = 0 := by
+    simp only [w, inner_sub_left, inner_smul_left, conj_trivial, huu, h1u, h2u, hvu]
+    ring
+  have hwxu : vecCross w u = 0 := by
+    rw [htriple w e1 e2, hw2, hw1]; simp
+  have hw_zero : ‖w‖ ^ 2 = 0 := by
+    have hL := hlagrange w u
+    rw [hwxu, norm_zero, hwu, hu_norm] at hL; linarith
+  have hw_exp : ‖w‖ ^ 2 = ‖v‖ ^ 2 - (inner ℝ e1 v) ^ 2 - (inner ℝ e2 v) ^ 2 - (inner ℝ u v) ^ 2 := by
+    rw [← real_inner_self_eq_norm_sq]
+    simp only [w, inner_sub_left, inner_sub_right, inner_smul_left, inner_smul_right,
+      conj_trivial, he11, he22, huu, h12, h21, hu1, hu2, h1u, h2u, hv1, hv2, hvu]
+    rw [real_inner_self_eq_norm_sq]
+    ring
+  linarith
+
+/-- **1D Second-Derivative Local Maximum Test (proved from Mean Value Theorem):**
+    If `f` attains a local maximum at `x₀` with `f'(x₀) = 0` and `f''(x₀) = d₂`, then `d₂ ≤ 0`. -/
+lemma localMax_secondDeriv_nonpos {f f' : ℝ → ℝ} {x0 d2 : ℝ}
+    (hmax : ∀ᶠ x in nhds x0, f x ≤ f x0)
+    (hderiv : ∀ᶠ x in nhds x0, HasDerivAt f (f' x) x)
+    (hf'0 : f' x0 = 0)
+    (hf'' : HasDerivAt f' d2 x0) :
+    d2 ≤ 0 := by
+  by_contra hpos
+  push Not at hpos
+  have hgt : ∀ᶠ x in nhdsWithin x0 {x0}ᶜ, d2 / 2 < slope f' x0 x :=
+    (hasDerivAt_iff_tendsto_slope.mp hf'').eventually (Ioi_mem_nhds (by linarith))
+  rw [eventually_nhdsWithin_iff] at hgt
+  have hall := (hmax.and hderiv).and hgt
+  rw [Metric.eventually_nhds_iff] at hall
+  rcases hall with ⟨ε, hε, hε_prop⟩
+  have h_pos_on : ∀ t ∈ Set.Ioo x0 (x0 + ε / 2), 0 < f' t := by
+    intro t ht
+    have ht_dist : dist t x0 < ε := by
+      rw [Real.dist_eq, abs_of_pos (by linarith [ht.1])]; linarith [ht.2]
+    have ht_ne : t ≠ x0 := ne_of_gt ht.1
+    have hqt := (hε_prop ht_dist).2 ht_ne
+    rw [slope_def_field, hf'0, sub_zero] at hqt
+    have hdx : 0 < t - x0 := by linarith [ht.1]
+    have hmul := (lt_div_iff₀ hdx).mp hqt
+    nlinarith
+  have hcont_seg : ContinuousOn f (Set.Icc x0 (x0 + ε / 2)) := by
+    intro t ht
+    have ht_dist : dist t x0 < ε := by
+      rw [Real.dist_eq, abs_of_nonneg (by linarith [ht.1])]; linarith [ht.2]
+    exact (hε_prop ht_dist).1.2.continuousAt.continuousWithinAt
+  have hderiv_seg : ∀ t ∈ Set.Ioo x0 (x0 + ε / 2), HasDerivAt f (f' t) t := by
+    intro t ht
+    have ht_dist : dist t x0 < ε := by
+      rw [Real.dist_eq, abs_of_pos (by linarith [ht.1])]; linarith [ht.2]
+    exact (hε_prop ht_dist).1.2
+  obtain ⟨c, hc_mem, hc_eq⟩ := exists_hasDerivAt_eq_slope f f' (by linarith : x0 < x0 + ε / 2)
+    hcont_seg hderiv_seg
+  have hfc_pos : 0 < f' c := h_pos_on c hc_mem
+  have hdiff_pos : 0 < f (x0 + ε / 2) - f x0 := by
+    have hden : 0 < (x0 + ε / 2) - x0 := by linarith
+    have hmul := mul_pos hfc_pos hden
+    rw [hc_eq, div_mul_cancel₀ _ hden.ne'] at hmul
+    exact hmul
+  have hend_dist : dist (x0 + ε / 2) x0 < ε := by
+    rw [Real.dist_eq, show x0 + ε / 2 - x0 = ε / 2 by ring, abs_of_pos (by linarith)]; linarith
+  have hend_le : f (x0 + ε / 2) ≤ f x0 := (hε_prop hend_dist).1.1
+  linarith
+
+/-- **Theorem 1A Case 1 (Interior Local Maximum of a `C²` Graph Has `Δu(x_*, y_*) ≤ 0`):**
+    If `u : ℝ × ℝ → ℝ` has a local maximum at `(x_*, y_*)` with vanishing first coordinate
+    derivatives and second coordinate derivatives `u_xx, u_yy`, then `u_xx ≤ 0`, `u_yy ≤ 0`,
+    and the graph mean curvature `H_M(x_*, y_*) = Δu(x_*, y_*) = u_xx + u_yy ≤ 0`. -/
+theorem theorem_1A_case1_interior_max_laplacian_nonpos
+    {u : ℝ × ℝ → ℝ} {ux uy : ℝ → ℝ} {xStar yStar uxx uyy : ℝ}
+    (hmax : ∀ᶠ p in nhds (xStar, yStar), u p ≤ u (xStar, yStar))
+    (hdx : ∀ᶠ x in nhds xStar, HasDerivAt (fun t => u (t, yStar)) (ux x) x)
+    (hdy : ∀ᶠ y in nhds yStar, HasDerivAt (fun t => u (xStar, t)) (uy y) y)
+    (hux0 : ux xStar = 0) (huy0 : uy yStar = 0)
+    (huxx : HasDerivAt ux uxx xStar) (huyy : HasDerivAt uy uyy yStar) :
+    uxx ≤ 0 ∧ uyy ≤ 0 ∧ uxx + uyy ≤ 0 := by
+  have hmax_x : ∀ᶠ x in nhds xStar, u (x, yStar) ≤ u (xStar, yStar) :=
+    (continuous_id.prodMk continuous_const).continuousAt.eventually hmax
+  have hmax_y : ∀ᶠ y in nhds yStar, u (xStar, y) ≤ u (xStar, yStar) :=
+    (continuous_const.prodMk continuous_id).continuousAt.eventually hmax
+  have h1 : uxx ≤ 0 := localMax_secondDeriv_nonpos hmax_x hdx hux0 huxx
+  have h2 : uyy ≤ 0 := localMax_secondDeriv_nonpos hmax_y hdy huy0 huyy
+  exact ⟨h1, h2, by linarith⟩
+
 /-! ## Theorem 1A: 3D Non-Graph Overhang Necessity -/
+
+/-- **Theorem 1A Case 2 Geometric Identity (`n_2 · e_z = -sin ψ_2`):**
+    Derived unconditionally from the orthonormal contact-line frame `{t_Γ, n_2, ν_2}` with
+    horizontal contact tangent `t_Γ · e_z = 0`, downward dry-facet tangent `n_2 · e_z ≤ 0`,
+    and overhang angle `ν_2 · e_z = cos ψ_2` (`ψ_2 ∈ [0, π]`). -/
+theorem contactMax_n2_z_eq_neg_sin {SigmaS : Set Vec3} {θY_plus ψ_plus : Vec3 → ℝ} {p_top : ℝ}
+    (c : ContactMaxData SigmaS θY_plus ψ_plus p_top) :
+    inner ℝ c.n2 ez = -Real.sin c.ψ2 := by
+  have hp := orthonormal_three_parseval c.ht_unit c.hn_unit c.hν_unit c.ht_n c.ht_ν c.hn_ν (v := ez)
+  have hez : ‖ez‖ = 1 := by simp [ez]
+  rw [c.ht_horiz, c.hν2_z, hez] at hp
+  have hsq : (inner ℝ c.n2 ez) ^ 2 = (Real.sin c.ψ2) ^ 2 := by
+    have htrig := Real.sin_sq_add_cos_sq c.ψ2
+    linarith
+  have hsin_nn : 0 ≤ Real.sin c.ψ2 := Real.sin_nonneg_of_nonneg_of_le_pi c.hψ2_0 c.hψ2_pi
+  have habs : |inner ℝ c.n2 ez| = Real.sin c.ψ2 := by
+    rw [← Real.sqrt_sq_eq_abs, hsq, Real.sqrt_sq hsin_nn]
+  rw [abs_of_nonpos c.hn_down] at habs
+  linarith
 
 /-- Local contact-line angular inequality at an attained gas-pocket height maximum
     (Case 2 of Theorem 1A). From Gibbs' one-sided advancing inequality
@@ -149,6 +318,77 @@ theorem theorem_1A_conical_pore_sharpness {θY ψ : ℝ}
       linarith
     linarith
 
+/-- **Theorem 1A (Complete-Wetting Limit `sup θ_Y^+ → 0⁺ ⇒ sup ψ_+ → π`):**
+    For any sequence of positive-pressure equilibria (`p_top > 0`) whose upper contact-angle
+    bound `sup_Σ θ_Y^+ ≤ θ_n → 0⁺`, the substrate overhang supremum satisfies
+    `π - θ_n < sup_Σ ψ_+ ≤ π` and hence converges to `π` (double re-entrancy is asymptotically
+    mandatory for completely wetting liquids). -/
+theorem theorem_1A_complete_wetting_limit (eqs : ℕ → OverhangEquilibrium) (θ_ub : ℕ → ℝ)
+    (hp : ∀ n, 0 < (eqs n).p_top)
+    (hθ_le : ∀ n, ∀ x ∈ (eqs n).SigmaS, (eqs n).θY_plus x ≤ θ_ub n)
+    (hθ_tend : Filter.Tendsto θ_ub Filter.atTop (nhds 0)) :
+    (∀ n, Real.pi - θ_ub n < sSup ((eqs n).ψ_plus '' (eqs n).SigmaS) ∧
+      sSup ((eqs n).ψ_plus '' (eqs n).SigmaS) ≤ Real.pi) ∧
+    Filter.Tendsto (fun n => sSup ((eqs n).ψ_plus '' (eqs n).SigmaS)) Filter.atTop (nhds Real.pi) := by
+  have hbounds : ∀ n, Real.pi - θ_ub n < sSup ((eqs n).ψ_plus '' (eqs n).SigmaS) ∧
+      sSup ((eqs n).ψ_plus '' (eqs n).SigmaS) ≤ Real.pi := by
+    intro n
+    obtain ⟨⟨xStar, hxStar, hgt⟩, _⟩ := theorem_1A_overhang_necessity (eqs n) (hp n)
+    have hbdd : BddAbove ((eqs n).ψ_plus '' (eqs n).SigmaS) :=
+      ⟨Real.pi, by rintro y ⟨x, hx, rfl⟩; exact ((eqs n).hψ_bounds x hx).2⟩
+    have hne : ((eqs n).ψ_plus '' (eqs n).SigmaS).Nonempty := ⟨_, xStar, hxStar, rfl⟩
+    have hψ_gt : Real.pi - θ_ub n < (eqs n).ψ_plus xStar := by linarith [hθ_le n xStar hxStar]
+    exact ⟨lt_csSup_of_lt hbdd ⟨xStar, hxStar, rfl⟩ hψ_gt,
+      csSup_le hne (by rintro y ⟨x, hx, rfl⟩; exact ((eqs n).hψ_bounds x hx).2)⟩
+  refine ⟨hbounds, ?_⟩
+  have hlo : Filter.Tendsto (fun n => Real.pi - θ_ub n) Filter.atTop (nhds Real.pi) := by
+    simpa using tendsto_const_nhds.sub hθ_tend
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le hlo tendsto_const_nhds
+    (fun n => (hbounds n).1.le) (fun n => (hbounds n).2)
+
+/-- **Theorem 1A (3D Conical Pore Sharpness with Explicit 3D Normal Vectors):**
+    On a smooth circular conical pore at overhang angle `ψ ∈ [0, π]` and azimuth `α`,
+    the explicit 3D outward solid normal `ν_S = (sin ψ cos α, sin ψ sin α, cos ψ)` and
+    downward meridian tangent `n_S = (cos ψ cos α, cos ψ sin α, -sin ψ)` are orthogonal
+    unit vectors with `ν_S · e_z = cos ψ`, `n_S · e_z = -sin ψ`, and Young conormal
+    `m_M = cos θ_Y n_S - sin θ_Y ν_S` satisfying `m_M · e_z = -sin(θ_Y + ψ) > 0 ↔ θ_Y + ψ > π`. -/
+theorem theorem_1A_conical_pore_3D {θY ψ α : ℝ}
+    (hθ0 : 0 < θY) (hθpi : θY < Real.pi) (hψ0 : 0 ≤ ψ) (hψpi : ψ ≤ Real.pi) :
+    let νS : Vec3 := WithLp.toLp 2 ![Real.sin ψ * Real.cos α, Real.sin ψ * Real.sin α, Real.cos ψ]
+    let nS : Vec3 := WithLp.toLp 2 ![Real.cos ψ * Real.cos α, Real.cos ψ * Real.sin α, -Real.sin ψ]
+    let mM : Vec3 := Real.cos θY • nS - Real.sin θY • νS
+    ‖νS‖ = 1 ∧ ‖nS‖ = 1 ∧ inner ℝ νS nS = 0 ∧
+      vZ νS = Real.cos ψ ∧ vZ nS = -Real.sin ψ ∧
+      vZ mM = -Real.sin (θY + ψ) ∧
+      (0 < vZ mM ↔ Real.pi < θY + ψ) := by
+  intro νS nS mM
+  have hsc_α := Real.sin_sq_add_cos_sq α
+  have hsc_ψ := Real.sin_sq_add_cos_sq ψ
+  have hν_norm : ‖νS‖ = 1 := by
+    have hsq : ‖νS‖ ^ 2 = 1 := by
+      rw [EuclideanSpace.norm_sq_eq]; simp [Fin.sum_univ_three, νS, Real.norm_eq_abs, sq_abs]
+      nlinarith
+    nlinarith [norm_nonneg νS]
+  have hn_norm : ‖nS‖ = 1 := by
+    have hsq : ‖nS‖ ^ 2 = 1 := by
+      rw [EuclideanSpace.norm_sq_eq]; simp [Fin.sum_univ_three, nS, Real.norm_eq_abs, sq_abs]
+      nlinarith
+    nlinarith [norm_nonneg nS]
+  have horth : inner ℝ νS nS = 0 := by
+    rw [EuclideanSpace.inner_eq_star_dotProduct]
+    simp [dotProduct, Fin.sum_univ_three, νS, nS]
+    linear_combination (Real.cos ψ * Real.sin ψ) * hsc_α
+  have hνz : vZ νS = Real.cos ψ := by simp [vZ_eq_apply, νS]
+  have hnz : vZ nS = -Real.sin ψ := by simp [vZ_eq_apply, nS]
+  have hm_z : vZ mM = -Real.sin (θY + ψ) := by
+    unfold vZ mM
+    rw [inner_sub_left, inner_smul_left, inner_smul_left]
+    simp only [conj_trivial]
+    change Real.cos θY * vZ nS - Real.sin θY * vZ νS = -Real.sin (θY + ψ)
+    rw [hnz, hνz, Real.sin_add]; ring
+  have hiff := (theorem_1A_conical_pore_sharpness hθ0 hθpi hψ0 hψpi).2
+  exact ⟨hν_norm, hn_norm, horth, hνz, hnz, hm_z, by rwa [hm_z]⟩
+
 /-! ## Theorem 1B: Universal Horizontal-Projection Ceiling and Three-Tier Classification -/
 
 /-- Two-vector Bessel inequality in `ℝ³`: if `m` and `t` are orthogonal unit vectors,
@@ -186,10 +426,49 @@ lemma smooth_frame_trig_identity (ψ φ : ℝ) :
   have h2 : (Real.sin ψ) ^ 2 + (Real.cos ψ) ^ 2 = 1 := Real.sin_sq_add_cos_sq ψ
   nlinarith
 
+/-- **Derived Eq. (7) Vertical Force Balance (`Δp · A_proj(M) = γ ∫_Γ (m_M · e_z) dμ_Γ`):**
+    proved directly from Young--Laplace `γ H_M = Δp` and the surface divergence theorem of `e_z`. -/
+theorem theorem_1B_force_balance_of_surf_div (d : ProjectedForceData) :
+    d.Δp * signedProjArea d.μM d.νE = d.γ * ∫ s, vZ (d.mM s) ∂d.μΓ := by
+  have hcongr : (∫ x, d.Δp * vZ (d.νE x) ∂d.μM) = ∫ x, d.γ * (d.H_M x * vZ (d.νE x)) ∂d.μM := by
+    refine integral_congr_ae ?_
+    filter_upwards [d.hYL] with x hx
+    rw [← hx]; ring
+  rw [integral_const_mul, integral_const_mul, d.h_surf_div_ez] at hcongr
+  unfold signedProjArea
+  linarith
+
+/-- **Smooth-Frame Traction & Projected-Arc-Length Identity (Step 1.2, proved via 3D Parseval):**
+    For any smooth contact-line orthonormal frame `{t_Γ, n_S, ν_S}` with Young's law
+    `m_M = cos θ_Y n_S - sin θ_Y ν_S`, setting `c := -ν_S · e_z` and `u := -n_S · e_z`:
+    (1) `projArcDensity t_Γ = √(1 - (t_Γ · e_z)²) = √(c² + u²)`, and
+    (2) `m_M · e_z = c sin θ_Y - u cos θ_Y`. -/
+theorem smooth_frame_traction_and_density {tΓ nS νS : Vec3} {θY : ℝ}
+    (ht : ‖tΓ‖ = 1) (hn : ‖nS‖ = 1) (hν : ‖νS‖ = 1)
+    (htn : inner ℝ tΓ nS = 0) (htν : inner ℝ tΓ νS = 0) (hnν : inner ℝ nS νS = 0) :
+    let c := -vZ νS
+    let u := -vZ nS
+    let mM := Real.cos θY • nS - Real.sin θY • νS
+    Real.sqrt (1 - (vZ tΓ) ^ 2) = Real.sqrt (c ^ 2 + u ^ 2) ∧
+      vZ mM = c * Real.sin θY - u * Real.cos θY := by
+  intro c u mM
+  have hp := orthonormal_three_parseval ht hn hν htn htν hnν (v := ez)
+  have hez : ‖ez‖ = 1 := by simp [ez]
+  rw [hez] at hp
+  have hsq : 1 - (vZ tΓ) ^ 2 = c ^ 2 + u ^ 2 := by
+    change 1 - (inner ℝ tΓ ez) ^ 2 = (-inner ℝ νS ez) ^ 2 + (-inner ℝ nS ez) ^ 2
+    linarith
+  have hm : vZ mM = c * Real.sin θY - u * Real.cos θY := by
+    unfold vZ mM c u
+    rw [inner_sub_left, inner_smul_left, inner_smul_left]
+    simp only [conj_trivial, vZ]
+    ring
+  exact ⟨by rw [hsq], hm⟩
+
 /-- **Theorem 1B (Universal Horizontal-Projection Ceiling, Eqs. (7)--(8), `eq:thm1b_force`, `eq:thm1b_proj`).**
-    Purely from `m_M ⊥ t_Γ`, `|m_M · e_z| ≤ √(1 - (t_Γ · e_z)²)` holds a.e. along `Γ`,
-    and hence `|Δp · A_proj(M)| ≤ γ ∫_Γ dσ_{xy}` (giving `Δp ≤ (γ / A_proj(M)) ∫_Γ dσ_{xy}`
-    whenever `A_proj(M) > 0`). -/
+    Deriving Eq. (7) from Young--Laplace + surface divergence of `e_z`, and purely from `m_M ⊥ t_Γ`,
+    `|m_M · e_z| ≤ √(1 - (t_Γ · e_z)²)` holds a.e. along `Γ`, hence `|Δp · A_proj(M)| ≤ γ ∫_Γ dσ_{xy}`
+    (giving `Δp ≤ (γ / A_proj(M)) ∫_Γ dσ_{xy}` whenever `A_proj(M) > 0`). -/
 theorem theorem_1B_universal_proj_bound (d : ProjectedForceData) :
     d.Δp * signedProjArea d.μM d.νE = d.γ * ∫ s, vZ (d.mM s) ∂d.μΓ ∧
       (∀ᵐ s ∂d.μΓ, |vZ (d.mM s)| ≤ projArcDensity d.tΓ s) ∧
@@ -197,6 +476,7 @@ theorem theorem_1B_universal_proj_bound (d : ProjectedForceData) :
       (0 < signedProjArea d.μM d.νE →
         d.Δp ≤ (d.γ / signedProjArea d.μM d.νE) * ∫ s, projArcDensity d.tΓ s ∂d.μΓ) := by
   have : IsFiniteMeasure d.μΓ := d.hfinΓ
+  have h_force_bal := theorem_1B_force_balance_of_surf_div d
   have hpt : ∀ᵐ s ∂d.μΓ, |vZ (d.mM s)| ≤ projArcDensity d.tΓ s := by
     filter_upwards [d.hm_unit, d.ht_unit, d.horth] with s hm ht ho
     exact (bessel_orth_unit_vec3 hm ht ho).2
@@ -224,9 +504,9 @@ theorem theorem_1B_universal_proj_bound (d : ProjectedForceData) :
       _ ≤ ∫ s, projArcDensity d.tΓ s ∂d.μΓ :=
           integral_mono_ae hint_m.abs hint_proj hpt
   have habs_bal : |d.Δp * signedProjArea d.μM d.νE| ≤ d.γ * ∫ s, projArcDensity d.tΓ s ∂d.μΓ := by
-    rw [signedProjArea, d.h_force_bal, abs_mul, abs_of_pos d.hγ]
+    rw [h_force_bal, abs_mul, abs_of_pos d.hγ]
     exact mul_le_mul_of_nonneg_left habs_int (le_of_lt d.hγ)
-  refine ⟨d.h_force_bal, hpt, habs_bal, ?_⟩
+  refine ⟨h_force_bal, hpt, habs_bal, ?_⟩
   intro hA
   have hle : d.Δp * signedProjArea d.μM d.νE ≤ d.γ * ∫ s, projArcDensity d.tΓ s ∂d.μΓ :=
     le_trans (le_abs_self _) habs_bal
@@ -235,6 +515,41 @@ theorem theorem_1B_universal_proj_bound (d : ProjectedForceData) :
     mul_div_cancel_right₀ d.Δp (ne_of_gt hA)
   have h2 : d.γ * (∫ s, projArcDensity d.tΓ s ∂d.μΓ) / signedProjArea d.μM d.νE =
       d.γ / signedProjArea d.μM d.νE * ∫ s, projArcDensity d.tΓ s ∂d.μΓ := by ring
+  linarith
+
+/-- **Theorem 1B (Local Tier II Strict Monotonicity in `u ≥ 0`):**
+    For wetting liquids `θ_Y ∈ (0, π/2)` and `c > 0`, `f(u) = (c sin θ_Y - u cos θ_Y) / √(c² + u²)`
+    is strictly decreasing on `[0, ∞)` (tilting `Γ` decreases `u` and raises `f(u)` toward `sin θ_Y`). -/
+theorem theorem_1B_tier2_strictAnti {θY c : ℝ}
+    (hθ0 : 0 < θY) (hθhalf : θY < Real.pi / 2) (hc : 0 < c) :
+    StrictAntiOn (fun u => (c * Real.sin θY - u * Real.cos θY) / Real.sqrt (c ^ 2 + u ^ 2))
+      (Set.Ici 0) := by
+  intro u1 hu1 u2 hu2 hlt
+  have hsin : 0 < Real.sin θY := Real.sin_pos_of_pos_of_lt_pi hθ0 (by linarith)
+  have hcos : 0 < Real.cos θY := Real.cos_pos_of_mem_Ioo ⟨by linarith, hθhalf⟩
+  have hr1 : 0 < Real.sqrt (c ^ 2 + u1 ^ 2) := Real.sqrt_pos.mpr (by positivity)
+  have hr2 : 0 < Real.sqrt (c ^ 2 + u2 ^ 2) := Real.sqrt_pos.mpr (by positivity)
+  have hr1_lt_r2 : Real.sqrt (c ^ 2 + u1 ^ 2) < Real.sqrt (c ^ 2 + u2 ^ 2) :=
+    Real.sqrt_lt_sqrt (by positivity) (by nlinarith [hu1.out, hu2.out])
+  rw [div_lt_div_iff₀ hr2 hr1]
+  have h1 : c * Real.sin θY * Real.sqrt (c ^ 2 + u1 ^ 2) <
+      c * Real.sin θY * Real.sqrt (c ^ 2 + u2 ^ 2) :=
+    mul_lt_mul_of_pos_left hr1_lt_r2 (mul_pos hc hsin)
+  have h2 : u1 * Real.cos θY * Real.sqrt (c ^ 2 + u2 ^ 2) <
+      u2 * Real.cos θY * Real.sqrt (c ^ 2 + u1 ^ 2) := by
+    have hsq : (u1 * Real.sqrt (c ^ 2 + u2 ^ 2)) ^ 2 < (u2 * Real.sqrt (c ^ 2 + u1 ^ 2)) ^ 2 := by
+      rw [mul_pow, mul_pow, Real.sq_sqrt (by positivity), Real.sq_sqrt (by positivity)]
+      have hdiff : u2 ^ 2 * (c ^ 2 + u1 ^ 2) - u1 ^ 2 * (c ^ 2 + u2 ^ 2) = c ^ 2 * (u2 - u1) * (u2 + u1) := by ring
+      have hpos : 0 < c ^ 2 * (u2 - u1) * (u2 + u1) := by
+        have : 0 < u2 - u1 := by linarith
+        have : 0 < u2 + u1 := by linarith [hu1.out]
+        positivity
+      linarith
+    have hL : 0 ≤ u1 * Real.sqrt (c ^ 2 + u2 ^ 2) := mul_nonneg hu1.out hr2.le
+    have hR : 0 ≤ u2 * Real.sqrt (c ^ 2 + u1 ^ 2) := mul_nonneg hu2.out hr1.le
+    have hlt_u : u1 * Real.sqrt (c ^ 2 + u2 ^ 2) < u2 * Real.sqrt (c ^ 2 + u1 ^ 2) := by nlinarith
+    have hmul := mul_lt_mul_of_pos_left hlt_u hcos
+    linarith
   linarith
 
 /-- **Theorem 1B (Local Tier II Smooth-Facet Bound & Strict Monotonicity).**
@@ -274,17 +589,43 @@ theorem theorem_1B_tier2_pointwise {θY c u : ℝ}
     exact hle
   exact ⟨hrt_pos, hle, heq, hdiv⟩
 
-/-- **Theorem 1B (Integrated Tier II Bound).**
-    Whenever `A_proj(M) > 0` and every segment of `Γ` satisfies the Tier II pointwise ceiling
-    `m_M · e_z ≤ sin(θ_Y) dσ_{xy}/ds`, we have
-    `Δp ≤ (γ / A_proj(M)) ∫_Γ sin(θ_Y(s)) dσ_{xy}`. -/
+/-- **Theorem 1B (Integrated Tier II Bound & Linear Vanishing Derived from Smooth Frame):**
+    On a smooth Tier II overhanging contact line (`n_S, ν_S` orthonormal with `t_Γ`,
+    Young's law `m_M = cos θ_Y n_S - sin θ_Y ν_S`, `θ_Y ∈ (0, π/2)`, `ν_S · e_z < 0`,
+    `n_S · e_z ≤ 0`), derives the pointwise ceiling `m_M · e_z ≤ sin(θ_Y) dσ_{xy}/ds`
+    from 3D Parseval and proves:
+    (1) `Δp ≤ (γ / A_proj(M)) ∫_Γ sin(θ_Y(s)) dσ_{xy}`, and
+    (2) whenever `θ_Y(s) ≤ θ_max`, `Δp ≤ (γ / A_proj(M)) θ_max ∫_Γ dσ_{xy}` (linear vanishing
+        as `θ_max → 0⁺`). -/
 theorem theorem_1B_tier2_integrated (d : ProjectedForceData) (θY : Vec3 → ℝ)
+    (nS νS : Vec3 → Vec3)
     (hA : 0 < signedProjArea d.μM d.νE)
     (hsin_int : Integrable (fun s => Real.sin (θY s) * projArcDensity d.tΓ s) d.μΓ)
-    (htier2 : ∀ᵐ s ∂d.μΓ, vZ (d.mM s) ≤ Real.sin (θY s) * projArcDensity d.tΓ s) :
-    d.Δp ≤ (d.γ / signedProjArea d.μM d.νE) *
-      ∫ s, Real.sin (θY s) * projArcDensity d.tΓ s ∂d.μΓ := by
+    (hn_unit : ∀ᵐ s ∂d.μΓ, ‖nS s‖ = 1)
+    (hν_unit : ∀ᵐ s ∂d.μΓ, ‖νS s‖ = 1)
+    (htn : ∀ᵐ s ∂d.μΓ, inner ℝ (d.tΓ s) (nS s) = 0)
+    (htν : ∀ᵐ s ∂d.μΓ, inner ℝ (d.tΓ s) (νS s) = 0)
+    (hnν : ∀ᵐ s ∂d.μΓ, inner ℝ (nS s) (νS s) = 0)
+    (hYoung : ∀ᵐ s ∂d.μΓ, d.mM s = Real.cos (θY s) • nS s - Real.sin (θY s) • νS s)
+    (hθ_wet : ∀ᵐ s ∂d.μΓ, 0 < θY s ∧ θY s < Real.pi / 2)
+    (hoverhang : ∀ᵐ s ∂d.μΓ, vZ (νS s) < 0 ∧ vZ (nS s) ≤ 0) :
+    (∀ᵐ s ∂d.μΓ, vZ (d.mM s) ≤ Real.sin (θY s) * projArcDensity d.tΓ s) ∧
+      d.Δp ≤ (d.γ / signedProjArea d.μM d.νE) *
+        ∫ s, Real.sin (θY s) * projArcDensity d.tΓ s ∂d.μΓ ∧
+      (∀ θ_max : ℝ, (∀ᵐ s ∂d.μΓ, θY s ≤ θ_max) →
+        d.Δp ≤ (d.γ / signedProjArea d.μM d.νE) * θ_max * ∫ s, projArcDensity d.tΓ s ∂d.μΓ) := by
   have : IsFiniteMeasure d.μΓ := d.hfinΓ
+  have h_force_bal := theorem_1B_force_balance_of_surf_div d
+  have htier2 : ∀ᵐ s ∂d.μΓ, vZ (d.mM s) ≤ Real.sin (θY s) * projArcDensity d.tΓ s := by
+    filter_upwards [d.ht_unit, hn_unit, hν_unit, htn, htν, hnν, hYoung, hθ_wet, hoverhang]
+      with s ht hn hν h1 h2 h3 hY ⟨hθ0, hθh⟩ ⟨hc_neg, hu_nonpos⟩
+    have hsf := smooth_frame_traction_and_density ht hn hν h1 h2 h3 (θY := θY s)
+    have hpt := (theorem_1B_tier2_pointwise hθ0 hθh (by linarith : 0 < -vZ (νS s))
+      (by linarith : 0 ≤ -vZ (nS s))).2.1
+    rw [hY, hsf.2]
+    unfold projArcDensity
+    rw [hsf.1]
+    exact hpt
   have hint_m : Integrable (fun s => vZ (d.mM s)) d.μΓ := by
     refine Integrable.mono' (integrable_const (1 : ℝ)) d.hm_meas ?_
     filter_upwards [d.hm_unit] with s hm
@@ -295,7 +636,7 @@ theorem theorem_1B_tier2_integrated (d : ProjectedForceData) (θY : Vec3 → ℝ
     integral_mono_ae hint_m hsin_int htier2
   have hbal : d.Δp * signedProjArea d.μM d.νE ≤
       d.γ * ∫ s, Real.sin (θY s) * projArcDensity d.tΓ s ∂d.μΓ := by
-    rw [signedProjArea, d.h_force_bal]
+    rw [h_force_bal]
     exact mul_le_mul_of_nonneg_left hint_le (le_of_lt d.hγ)
   have hdiv := div_le_div_of_nonneg_right hbal (le_of_lt hA)
   have h1 : d.Δp * signedProjArea d.μM d.νE / signedProjArea d.μM d.νE = d.Δp :=
@@ -303,6 +644,30 @@ theorem theorem_1B_tier2_integrated (d : ProjectedForceData) (θY : Vec3 → ℝ
   have h2 : d.γ * (∫ s, Real.sin (θY s) * projArcDensity d.tΓ s ∂d.μΓ) / signedProjArea d.μM d.νE =
       d.γ / signedProjArea d.μM d.νE * ∫ s, Real.sin (θY s) * projArcDensity d.tΓ s ∂d.μΓ := by
     ring
+  have hmain : d.Δp ≤ (d.γ / signedProjArea d.μM d.νE) *
+      ∫ s, Real.sin (θY s) * projArcDensity d.tΓ s ∂d.μΓ := by linarith
+  refine ⟨htier2, hmain, ?_⟩
+  intro θ_max hθ_ub
+  have hint_proj : Integrable (projArcDensity d.tΓ) d.μΓ := by
+    have hmeas_p : AEStronglyMeasurable (projArcDensity d.tΓ) d.μΓ :=
+      Real.continuous_sqrt.comp_aestronglyMeasurable
+        (aestronglyMeasurable_const.sub (d.ht_meas.pow 2))
+    refine Integrable.mono' (integrable_const (1 : ℝ)) hmeas_p ?_
+    filter_upwards [d.ht_unit] with s ht
+    simp only [projArcDensity]
+    rw [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
+    have h1' : 1 - (vZ (d.tΓ s)) ^ 2 ≤ 1 := by nlinarith [sq_nonneg (vZ (d.tΓ s))]
+    calc Real.sqrt (1 - (vZ (d.tΓ s)) ^ 2) ≤ Real.sqrt 1 := Real.sqrt_le_sqrt h1'
+      _ = 1 := Real.sqrt_one
+  have hlin_int : (∫ s, Real.sin (θY s) * projArcDensity d.tΓ s ∂d.μΓ) ≤
+      θ_max * ∫ s, projArcDensity d.tΓ s ∂d.μΓ := by
+    rw [← integral_const_mul]
+    refine integral_mono_ae hsin_int (hint_proj.const_mul θ_max) ?_
+    filter_upwards [hθ_wet, hθ_ub] with s ⟨hθ0, _⟩ hle
+    have hsin_le : Real.sin (θY s) ≤ θY s := Real.sin_le hθ0.le
+    exact mul_le_mul_of_nonneg_right (le_trans hsin_le hle) (Real.sqrt_nonneg _)
+  have hcoef : 0 ≤ d.γ / signedProjArea d.μM d.νE := div_nonneg d.hγ.le hA.le
+  have hmul := mul_le_mul_of_nonneg_left hlin_int hcoef
   linarith
 
 /-- **Theorem 1B (Local Tier III Smooth-Lip Bound & Exact Attainment).**
@@ -748,6 +1113,354 @@ theorem theorem_1C_bevelled_ridge_sharpness {R_th t β θY : ℝ}
       ⟨le_of_lt hθ0, le_of_lt hθpi⟩ hlt
     linarith
   exact ⟨hpass, hblock, hsup_eq, hrec, hadv, hadv_strict⟩
+
+/-- **Theorem 1C Case (b) (`Y`-Periodic / Translation-Invariant 2D Quotient First Contact):**
+    For a `y`-translation-invariant geometry `(U₂, E₂, V₂)` and compact 2D cross-section `K₂`
+    transported by `y`-axis-preserving Euclidean isometries (`PeriodicTransportable2D`),
+    the first-contact time `t_* ∈ (0, 1]` exists and is attained cleanly in the 2D quotient. -/
+theorem first_contact_periodic_2D_exists {U2 E2 V2 K2 : Set Vec2}
+    (htrans : PeriodicTransportable2D U2 E2 V2 K2)
+    (hdisj : Disjoint (interior E2) V2) :
+    ∃ R : ℝ → (Vec2 ≃ᵢ Vec2),
+      Continuous (fun p : ℝ × Vec2 => R p.1 p.2) ∧
+      (∀ t ∈ Set.Icc (0 : ℝ) 1, R t '' K2 ⊆ U2) ∧
+      R 0 '' K2 ⊆ interior E2 ∧
+      (R 1 '' K2 ∩ V2).Nonempty ∧
+      ∃ tStar : ℝ, 0 < tStar ∧ tStar ≤ 1 ∧
+        (R tStar '' K2 ∩ closure V2).Nonempty ∧
+        (∀ t ∈ Set.Ico (0 : ℝ) tStar, Disjoint (R t '' K2) (closure V2)) := by
+  rcases htrans with ⟨hK_comp, _hK_ne, R, hR_cont, hR_U, hR0, hR1⟩
+  have hdisj_cl : Disjoint (interior E2) (closure V2) := hdisj.closure_right isOpen_interior
+  let A : Set (ℝ × Vec2) := (Set.Icc (0 : ℝ) 1 ×ˢ K2) ∩ {p | R p.1 p.2 ∈ closure V2}
+  let S_hit : Set ℝ := Prod.fst '' A
+  have hA_comp : IsCompact A :=
+    (isCompact_Icc.prod hK_comp).inter_right (isClosed_closure.preimage hR_cont)
+  have hS_cl : IsClosed S_hit := (hA_comp.image continuous_fst).isClosed
+  have h1_mem : (1 : ℝ) ∈ S_hit := by
+    rcases hR1 with ⟨y, ⟨x, hxK, rfl⟩, hyV⟩
+    exact ⟨(1, x), ⟨⟨⟨by norm_num, le_rfl⟩, hxK⟩, subset_closure hyV⟩, rfl⟩
+  have hS_ne : S_hit.Nonempty := ⟨1, h1_mem⟩
+  have hS_bdd : BddBelow S_hit := ⟨0, by rintro t ⟨⟨t', x⟩, ⟨⟨ht', _⟩, _⟩, rfl⟩; exact ht'.1⟩
+  let tStar := sInf S_hit
+  have htStar_mem : tStar ∈ S_hit := hS_cl.csInf_mem hS_ne hS_bdd
+  have htStar_ge0 : 0 ≤ tStar := le_csInf hS_ne fun t ⟨⟨_, _⟩, ⟨⟨ht', _⟩, _⟩, heq⟩ => heq ▸ ht'.1
+  have htStar_le1 : tStar ≤ 1 := csInf_le hS_bdd h1_mem
+  have h0_not_mem : (0 : ℝ) ∉ S_hit := by
+    rintro ⟨⟨t', x⟩, ⟨⟨_, hxK⟩, hxcl⟩, ht0⟩
+    have ht0' : t' = 0 := ht0; subst ht0'
+    exact Set.disjoint_left.mp hdisj_cl (hR0 ⟨x, hxK, rfl⟩) hxcl
+  have htStar_pos : 0 < tStar := lt_of_le_of_ne htStar_ge0 fun h => h0_not_mem (h ▸ htStar_mem)
+  have hhit : (R tStar '' K2 ∩ closure V2).Nonempty := by
+    rcases htStar_mem with ⟨⟨t', x⟩, ⟨⟨_, hxK⟩, hxcl⟩, ht'⟩
+    have ht'' : t' = tStar := ht'; subst ht''
+    exact ⟨R tStar x, ⟨x, hxK, rfl⟩, hxcl⟩
+  have hbefore : ∀ t ∈ Set.Ico (0 : ℝ) tStar, Disjoint (R t '' K2) (closure V2) := by
+    intro t ht
+    rw [Set.disjoint_left]
+    rintro y ⟨x, hxK, rfl⟩ hycl
+    have ht_mem : t ∈ S_hit :=
+      ⟨(t, x), ⟨⟨⟨ht.1, le_trans ht.2.le htStar_le1⟩, hxK⟩, hycl⟩, rfl⟩
+    linarith [csInf_le hS_bdd ht_mem, ht.2]
+  exact ⟨R, hR_cont, hR_U, hR0, hR1, tStar, htStar_pos, htStar_le1, hhit, hbefore⟩
+
+/-- **Theorem 1C Case (b) (Exact 2D Slit Sharpness via `y`-Periodic Cylinder Transport):**
+    In a 2D vertical slit of width `w > 0` (`S_slit = {|x| ≥ w/2, -1 ≤ z ≤ 0}`, `U₂ = S_slitᶜ`,
+    `E₂ = {z > 0}`, `V₂ = {z < -1 - w}`):
+    (1) every circular cylinder of radius `0 < r < w/2` (`H_max = 1/r`) is `PeriodicTransportable2D`,
+    (2) no cylinder of radius `r ≥ w/2` clears the slit, and
+    (3) the comparison-curvature infimum equals `inf_{0 < r < w/2} (1/r) = 2/w` (attained by
+        the semicircular meniscus `H_M = 2/w`, giving `Δp = 2 γ / w`). -/
+theorem theorem_1C_2D_slit_sharpness {w : ℝ} (hw : 0 < w) :
+    let S_slit : Set Vec2 := {p : Vec2 | w / 2 ≤ |p 0| ∧ -1 ≤ p 1 ∧ p 1 ≤ 0}
+    let U2 : Set Vec2 := S_slitᶜ
+    let E2 : Set Vec2 := {p : Vec2 | 0 < p 1}
+    let V2 : Set Vec2 := {p : Vec2 | p 1 < -1 - w}
+    (∀ r : ℝ, 0 < r → r < w / 2 → PeriodicTransportable2D U2 E2 V2 (Metric.closedBall (0 : Vec2) r)) ∧
+    (∀ r : ℝ, w / 2 ≤ r → ¬PeriodicTransportable2D U2 E2 V2 (Metric.closedBall (0 : Vec2) r)) ∧
+    sInf {h : ℝ | ∃ r : ℝ, 0 < r ∧ PeriodicTransportable2D U2 E2 V2 (Metric.closedBall (0 : Vec2) r) ∧
+      h = 1 / r} = 2 / w := by
+  intro S_slit U2 E2 V2
+  have hE2_open : IsOpen E2 := isOpen_lt continuous_const (EuclideanSpace.proj (1 : Fin 2)).continuous
+  have hpass : ∀ r : ℝ, 0 < r → r < w / 2 →
+      PeriodicTransportable2D U2 E2 V2 (Metric.closedBall (0 : Vec2) r) := by
+    intro r hr hrw
+    refine ⟨isCompact_closedBall 0 r, ⟨0, Metric.mem_closedBall_self hr.le⟩, ?_⟩
+    let e1 : Vec2 := EuclideanSpace.single 1 (1 : ℝ)
+    let z0 : ℝ := r + 1
+    let z1 : ℝ := -1 - w - r - 1
+    let shift : ℝ → Vec2 := fun s => (z0 + s * (z1 - z0)) • e1
+    let R : ℝ → (Vec2 ≃ᵢ Vec2) := fun s => IsometryEquiv.addRight (shift s)
+    refine ⟨R, ?_, ?_, ?_, ?_⟩
+    · exact continuous_snd.add (((continuous_const.add (continuous_id.mul continuous_const)).smul
+        continuous_const).comp continuous_fst)
+    · intro s _hs
+      rintro y ⟨x, hx, rfl⟩ hmem
+      have hx0 : (R s x) 0 = x 0 := by simp [R, shift, e1]
+      have hxnorm : ‖x‖ ≤ r := by simpa [Metric.mem_closedBall, dist_zero_right] using hx
+      have habs : |x 0| ≤ ‖x‖ := by simpa [Real.norm_eq_abs] using PiLp.norm_apply_le x (0 : Fin 2)
+      have hge := hmem.1; rw [hx0] at hge
+      linarith
+    · rw [hE2_open.interior_eq]
+      rintro y ⟨x, hx, rfl⟩
+      show 0 < (R 0 x) 1
+      have h1 : (R 0 x) 1 = x 1 + z0 := by simp [R, shift, e1]
+      have hxnorm : ‖x‖ ≤ r := by simpa [Metric.mem_closedBall, dist_zero_right] using hx
+      have habs : |x 1| ≤ ‖x‖ := by simpa [Real.norm_eq_abs] using PiLp.norm_apply_le x (1 : Fin 2)
+      have hlo : -r ≤ x 1 := by linarith [(abs_le.mp (le_trans habs hxnorm)).1]
+      linarith [h1]
+    · refine ⟨R 1 0, ⟨0, Metric.mem_closedBall_self hr.le, rfl⟩, ?_⟩
+      show (R 1 0) 1 < -1 - w
+      have h1 : (R 1 0) 1 = z1 := by simp [R, shift, e1]
+      linarith [h1]
+  have hblock : ∀ r : ℝ, w / 2 ≤ r →
+      ¬PeriodicTransportable2D U2 E2 V2 (Metric.closedBall (0 : Vec2) r) := by
+    intro r hr htr
+    rcases htr with ⟨_, _, R, hcont, hU, h0, h1⟩
+    let c : ℝ → Vec2 := fun s => R s 0
+    have hc_cont : Continuous (fun s => (c s) 1) :=
+      (EuclideanSpace.proj (1 : Fin 2)).continuous.comp (hcont.comp (continuous_id.prodMk continuous_const))
+    have h0_mem : (0 : Vec2) ∈ Metric.closedBall (0 : Vec2) r :=
+      Metric.mem_closedBall_self (by linarith)
+    have hc0 : 0 < (c 0) 1 := by
+      have := h0 ⟨0, h0_mem, rfl⟩; rwa [hE2_open.interior_eq] at this
+    rcases h1 with ⟨y1, ⟨x1, hx1, rfl⟩, hy1V⟩
+    by_cases hc1_le : (c 1) 1 ≤ -1 / 2
+    · have htarget : (-1 / 2 : ℝ) ∈ Set.Icc ((c 1) 1) ((c 0) 1) := ⟨hc1_le, by linarith⟩
+      obtain ⟨sStar, hsStar, hcz⟩ :=
+        intermediate_value_Icc' (by norm_num : (0 : ℝ) ≤ 1) hc_cont.continuousOn htarget
+      let δ : ℝ := if 0 ≤ (c sStar) 0 then w / 2 else -(w / 2)
+      let e0 : Vec2 := EuclideanSpace.single 0 (1 : ℝ)
+      let xPt : Vec2 := c sStar + δ • e0
+      have hδ_abs : |δ| = w / 2 := by
+        by_cases h0c : 0 ≤ (c sStar) 0 <;> simp [δ, h0c, abs_of_pos (by linarith : 0 < w / 2)]
+      have hdist : dist xPt (c sStar) = w / 2 := by
+        rw [dist_eq_norm, show xPt - c sStar = δ • e0 by simp [xPt], norm_smul, Real.norm_eq_abs, hδ_abs]
+        simp [e0]
+      let pre : Vec2 := (R sStar).symm xPt
+      have hpre_mem : pre ∈ Metric.closedBall (0 : Vec2) r := by
+        rw [Metric.mem_closedBall, ← (R sStar).dist_eq pre 0, (R sStar).apply_symm_apply xPt]
+        change dist xPt (c sStar) ≤ r; linarith
+      have hxU : xPt ∈ U2 := hU sStar hsStar ⟨pre, hpre_mem, (R sStar).apply_symm_apply xPt⟩
+      have hxS : xPt ∈ S_slit := by
+        refine ⟨?_, ?_, ?_⟩
+        · have hx0 : xPt 0 = (c sStar) 0 + δ := by simp [xPt, e0]
+          rw [hx0]
+          by_cases h0c : 0 ≤ (c sStar) 0
+          · simp only [δ, h0c, ↓reduceIte]; rw [abs_of_nonneg (by linarith)]; linarith
+          · push Not at h0c; simp only [δ, not_le.mpr h0c, ↓reduceIte]
+            rw [abs_of_neg (by linarith)]; linarith
+        · have hx1 : xPt 1 = -1 / 2 := by simp [xPt, e0, hcz]
+          linarith
+        · have hx1 : xPt 1 = -1 / 2 := by simp [xPt, e0, hcz]
+          linarith
+      exact hxU hxS
+    · push Not at hc1_le
+      have hdist1 : dist (R 1 x1) (c 1) ≤ r := by
+        show dist (R 1 x1) (R 1 0) ≤ r
+        rw [(R 1).dist_eq]; simpa [Metric.mem_closedBall] using hx1
+      have hdiff : |(R 1 x1) 1 - (c 1) 1| ≤ r := by
+        have := PiLp.norm_apply_le (R 1 x1 - c 1) (1 : Fin 2)
+        rw [Real.norm_eq_abs] at this
+        have hsub : (R 1 x1 - c 1) 1 = (R 1 x1) 1 - (c 1) 1 := rfl
+        rw [hsub] at this; rw [dist_eq_norm] at hdist1; linarith
+      have hy1 : (R 1 x1) 1 < -1 - w := hy1V
+      set h := (c 1) 1 - (-1 / 2 : ℝ)
+      have hh_pos : 0 < h := by simp only [h]; linarith
+      have hh_lt : h < r - w / 2 := by simp only [h]; linarith [(abs_le.mp hdiff).1]
+      let δ : ℝ := if 0 ≤ (c 1) 0 then w / 2 else -(w / 2)
+      let xPt : Vec2 := WithLp.toLp 2 ![(c 1) 0 + δ, -1 / 2]
+      have hδ_sq : δ ^ 2 = (w / 2) ^ 2 := by
+        by_cases h0c : 0 ≤ (c 1) 0 <;> simp [δ, h0c]
+      have hdist_le : dist xPt (c 1) ≤ r := by
+        have hsq : ‖xPt - c 1‖ ^ 2 ≤ r ^ 2 := by
+          rw [EuclideanSpace.norm_sq_eq]
+          simp only [Fin.sum_univ_two, Real.norm_eq_abs, sq_abs]
+          have h0 : (xPt - c 1) 0 = δ := by simp [xPt]
+          have h1' : (xPt - c 1) 1 = -h := by
+            show (-1 / 2 : ℝ) - (c 1) 1 = -((c 1) 1 - (-1 / 2)); ring
+          rw [h0, h1', hδ_sq, neg_sq]
+          nlinarith
+        rw [dist_eq_norm]
+        nlinarith [norm_nonneg (xPt - c 1)]
+      let pre : Vec2 := (R 1).symm xPt
+      have hpre_mem : pre ∈ Metric.closedBall (0 : Vec2) r := by
+        rw [Metric.mem_closedBall, ← (R 1).dist_eq pre 0, (R 1).apply_symm_apply xPt]
+        exact hdist_le
+      have hxU : xPt ∈ U2 := hU 1 ⟨by norm_num, le_rfl⟩ ⟨pre, hpre_mem, (R 1).apply_symm_apply xPt⟩
+      have hxS : xPt ∈ S_slit := by
+        refine ⟨?_, ?_, ?_⟩
+        · have hx0 : xPt 0 = (c 1) 0 + δ := by simp [xPt]
+          rw [hx0]
+          by_cases h0c : 0 ≤ (c 1) 0
+          · simp only [δ, h0c, ↓reduceIte]; rw [abs_of_nonneg (by linarith)]; linarith
+          · push Not at h0c; simp only [δ, not_le.mpr h0c, ↓reduceIte]
+            rw [abs_of_neg (by linarith)]; linarith
+        · show (-1 : ℝ) ≤ -1 / 2; norm_num
+        · show (-1 / 2 : ℝ) ≤ 0; norm_num
+      exact hxU hxS
+  have hinf : sInf {h : ℝ | ∃ r : ℝ, 0 < r ∧ PeriodicTransportable2D U2 E2 V2 (Metric.closedBall (0 : Vec2) r) ∧
+      h = 1 / r} = 2 / w := by
+    set S := {h : ℝ | ∃ r : ℝ, 0 < r ∧ PeriodicTransportable2D U2 E2 V2 (Metric.closedBall (0 : Vec2) r) ∧ h = 1 / r}
+    have hne : S.Nonempty := ⟨1 / (w / 4), w / 4, by linarith, hpass (w / 4) (by linarith) (by linarith), rfl⟩
+    have hbdd : BddBelow S := by
+      refine ⟨2 / w, ?_⟩
+      rintro h ⟨r, hr, htr, rfl⟩
+      have hrlt : r < w / 2 := by
+        by_contra hge; push Not at hge; exact hblock r hge htr
+      rw [div_le_div_iff₀ hw hr]; linarith
+    apply le_antisymm
+    · by_contra hgt
+      push Not at hgt
+      have hpos : 0 < sInf S := lt_trans (by positivity) hgt
+      -- Pick `r ∈ (1 / sInf S, w / 2)`!
+      have hlt_w2 : 1 / sInf S < w / 2 := by
+        rw [div_lt_div_iff₀ hpos (by norm_num : (0 : ℝ) < 2)]
+        have := (div_lt_iff₀ hw).mp hgt; linarith
+      set r := (1 / sInf S + w / 2) / 2
+      have hr_pos : 0 < r := by positivity
+      have hr_lt : r < w / 2 := by simp only [r]; linarith
+      have hr_gt : 1 / sInf S < r := by simp only [r]; linarith
+      have hmem : 1 / r ∈ S := ⟨r, hr_pos, hpass r hr_pos hr_lt, rfl⟩
+      have hle := csInf_le hbdd hmem
+      have hmul1 : sInf S * r ≤ 1 := (le_div_iff₀ hr_pos).mp hle
+      have hmul2 : 1 < sInf S * r := by
+        have := (div_lt_iff₀ hpos).mp hr_gt; linarith
+      linarith
+    · exact le_csInf hne fun h ⟨r, hr, htr, heq⟩ => by
+        subst heq
+        have hrlt : r < w / 2 := by by_contra hge; push Not at hge; exact hblock r hge htr
+        rw [div_le_div_iff₀ hw hr]; linarith
+  exact ⟨hpass, hblock, hinf⟩
+
+/-- **Theorem 1C (Constructed Attaining Lower Hemispherical Meniscus on `bevelledRidgePlate`):**
+    On the unbounded separating plate `S_DR = bevelledRidgePlate R_th t β` (`R_th, t > 0`,
+    `0 < β ≤ min(θ_Y, π/2)`), the explicitly constructed 3D liquid domain `E_DR = bevelledRidgeLiquid R_th t`
+    and lower hemispherical separating meniscus `M_DR = bevelledRidgeMeniscus R_th t`:
+    (1) `E_DR ⊆ S_DRᶜ` (liquid lies strictly inside the open fluid domain `U`),
+    (2) `M_DR ∩ S_DR = {x : radXY x = R_th ∧ x 2 = -t}` (meniscus meets solid ONLY on the sharp
+        lower circular ridge of radius `R_th`),
+    (3) at every ridge point `x ∈ M_DR ∩ S_DR`, the outward meniscus conormal `m_M = +e_z` has
+        receding vertical-throat Gibbs margin `1 + cos θ_Y > 0` and dry-bevel advancing Gibbs
+        margin `cos β - cos θ_Y ≥ 0` (`> 0` when `β < θ_Y`), and
+    (4) constant spherical mean curvature `H_M = 2 / R_th` attains exact breakthrough pressure
+        `Δp = γ H_M = 2 γ / R_throat`. -/
+theorem theorem_1C_bevelled_ridge_meniscus {γ R_th t β θY : ℝ}
+    (_hγ : 0 < γ) (hR : 0 < R_th) (ht : 0 < t)
+    (hβ0 : 0 < β) (hβhalf : β ≤ Real.pi / 2)
+    (hθ0 : 0 < θY) (hθpi : θY < Real.pi) (hβθ : β ≤ θY) :
+    let S_DR := bevelledRidgePlate R_th t β
+    let E_DR := bevelledRidgeLiquid R_th t
+    let M_DR := bevelledRidgeMeniscus R_th t
+    E_DR ⊆ S_DRᶜ ∧
+      (M_DR ∩ S_DR = {x : Vec3 | radXY x = R_th ∧ x 2 = -t}) ∧
+      (∀ x ∈ M_DR ∩ S_DR,
+        let er : Vec3 := WithLp.toLp 2 ![x 0 / R_th, x 1 / R_th, 0]
+        let n_bevel : Vec3 := Real.sin β • er + Real.cos β • ez
+        ‖er‖ = 1 ∧ ‖n_bevel‖ = 1 ∧
+        inner ℝ ez ez + Real.cos θY > 0 ∧
+        inner ℝ ez n_bevel - Real.cos θY ≥ 0 ∧
+        (β < θY → inner ℝ ez n_bevel - Real.cos θY > 0)) ∧
+      γ * (2 / R_th) = 2 * γ / R_throat_inv S_DRᶜ {x : Vec3 | 0 < x 2} {x : Vec3 | x 2 < -t - R_th} := by
+  intro S_DR E_DR M_DR
+  have hcot_nn : 0 ≤ Real.cos β / Real.sin β :=
+    div_nonneg (Real.cos_nonneg_of_mem_Icc ⟨by linarith, hβhalf⟩)
+      (Real.sin_pos_of_pos_of_lt_pi hβ0 (by linarith)).le
+  have hE_sub : E_DR ⊆ S_DRᶜ := by
+    intro x hx hS
+    rcases hx with (h1 | h2) | h3
+    · linarith [h1.out, hS.2.2]
+    · linarith [h2.1, hS.1]
+    · have hmin : 0 ≤ min ((radXY x - R_th) * (Real.cos β / Real.sin β)) (t / 2) :=
+        le_min (mul_nonneg (by linarith [hS.1]) hcot_nn) (by linarith)
+      linarith [h3.1, hS.2.1]
+  have hM_inter : M_DR ∩ S_DR = {x : Vec3 | radXY x = R_th ∧ x 2 = -t} := by
+    ext x
+    constructor
+    · rintro ⟨⟨hzle, hsph⟩, ⟨hrge, hzge, _⟩⟩
+      have hmin : 0 ≤ min ((radXY x - R_th) * (Real.cos β / Real.sin β)) (t / 2) :=
+        le_min (mul_nonneg (by linarith) hcot_nn) (by linarith)
+      have hzeq : x 2 = -t := by linarith
+      have hr2 : x 0 ^ 2 + x 1 ^ 2 = R_th ^ 2 := by rw [hzeq] at hsph; linarith
+      have hreq : radXY x = R_th := by unfold radXY; rw [hr2, Real.sqrt_sq hR.le]
+      exact ⟨hreq, hzeq⟩
+    · rintro ⟨hreq, hzeq⟩
+      have hr2 : x 0 ^ 2 + x 1 ^ 2 = R_th ^ 2 := by
+        have hsq := congrArg (fun u => u ^ 2) hreq
+        unfold radXY at hsq
+        rwa [Real.sq_sqrt (by positivity)] at hsq
+      refine ⟨⟨by linarith, by rw [hzeq]; linarith⟩, ⟨by linarith, ?_, by linarith⟩⟩
+      rw [hreq, sub_self, zero_mul, min_eq_left (by linarith : (0 : ℝ) ≤ t / 2)]
+      linarith
+  have hsharp := theorem_1C_bevelled_ridge_sharpness hR ht hβ0 hβhalf hθ0 hθpi hβθ
+  have hridge : ∀ x ∈ M_DR ∩ S_DR,
+      let er : Vec3 := WithLp.toLp 2 ![x 0 / R_th, x 1 / R_th, 0]
+      let n_bevel : Vec3 := Real.sin β • er + Real.cos β • ez
+      ‖er‖ = 1 ∧ ‖n_bevel‖ = 1 ∧
+      inner ℝ ez ez + Real.cos θY > 0 ∧
+      inner ℝ ez n_bevel - Real.cos θY ≥ 0 ∧
+      (β < θY → inner ℝ ez n_bevel - Real.cos θY > 0) := by
+    intro x hx
+    rw [hM_inter] at hx
+    rcases hx with ⟨hreq, _hzeq⟩
+    have hr2 : x 0 ^ 2 + x 1 ^ 2 = R_th ^ 2 := by
+      have hsq := congrArg (fun u => u ^ 2) hreq
+      unfold radXY at hsq
+      rwa [Real.sq_sqrt (by positivity)] at hsq
+    dsimp only
+    set er : Vec3 := WithLp.toLp 2 ![x 0 / R_th, x 1 / R_th, 0]
+    set n_bevel : Vec3 := Real.sin β • er + Real.cos β • ez
+    have her_norm : ‖er‖ = 1 := by
+      have hsq : ‖er‖ ^ 2 = 1 := by
+        rw [EuclideanSpace.norm_sq_eq]; simp [Fin.sum_univ_three, er, Real.norm_eq_abs, sq_abs]
+        have hRne : R_th ≠ 0 := hR.ne'
+        field_simp [hRne]; linarith
+      nlinarith [norm_nonneg er]
+    have her_ez : inner ℝ er ez = 0 := by
+      rw [EuclideanSpace.inner_eq_star_dotProduct]
+      simp [dotProduct, er, ez]
+    have hez_er : inner ℝ ez er = 0 := by rw [real_inner_comm]; exact her_ez
+    have hez_ez : inner ℝ ez ez = 1 := by simp [ez]
+    have hnb_norm : ‖n_bevel‖ = 1 := by
+      have hsq : ‖n_bevel‖ ^ 2 = 1 := by
+        rw [← real_inner_self_eq_norm_sq]
+        simp only [n_bevel, inner_add_left, inner_add_right, inner_smul_left, inner_smul_right,
+          conj_trivial, her_ez, hez_er, hez_ez]
+        rw [real_inner_self_eq_norm_sq, her_norm]
+        have hsc := Real.sin_sq_add_cos_sq β
+        linarith
+      nlinarith [norm_nonneg n_bevel]
+    have hez_nb : inner ℝ ez n_bevel = Real.cos β := by
+      simp only [n_bevel, inner_add_right, inner_smul_right, hez_er, hez_ez]
+      ring
+    refine ⟨her_norm, hnb_norm, ?_, ?_, ?_⟩
+    · rw [hez_ez]; exact hsharp.2.2.2.1
+    · rw [hez_nb]; exact hsharp.2.2.2.2.1
+    · intro hlt; rw [hez_nb]; exact hsharp.2.2.2.2.2 hlt
+  have hdp : γ * (2 / R_th) =
+      2 * γ / R_throat_inv S_DRᶜ {x : Vec3 | 0 < x 2} {x : Vec3 | x 2 < -t - R_th} := by
+    rw [hsharp.2.2.1]; ring
+  exact ⟨hE_sub, hM_inter, hridge, hdp⟩
+
+/-- **Theorem 1C (Unrenormalized vs Renormalized Grand-Potential Excess `ΔG_A = G(U \ A) - G(U)`):**
+    When `U` has finite volume `V_U`, finite wetted solid boundary `W_U`, and zero artificial-boundary
+    jump on `∂U ∩ Ω`, replacing liquid in `A ⊆ U` by gas yields
+    `G_{Δp}(U \ A) - G_{Δp}(U) = γ |∂*A ∩ U| + γ W_A + Δp |A| = |A| (Δp - Q(A)) = airPocketExcess Δp |A| Q(A)`. -/
+theorem theorem_1C_airPocketExcess_eq_potential_diff
+    {γ Δp V_U W_U perim_AU W_A volA : ℝ} (hvolA : 0 < volA) :
+    let G_U := γ * (-W_U) - Δp * V_U
+    let G_U_minus_A := γ * (perim_AU - (W_U - W_A)) - Δp * (V_U - volA)
+    let Q_A := -(γ * (perim_AU + W_A)) / volA
+    G_U_minus_A - G_U = γ * perim_AU + γ * W_A + Δp * volA ∧
+      G_U_minus_A - G_U = airPocketExcess Δp volA Q_A := by
+  intro G_U G_U_minus_A Q_A
+  have h1 : G_U_minus_A - G_U = γ * perim_AU + γ * W_A + Δp * volA := by
+    simp only [G_U, G_U_minus_A]; ring
+  have h2 : G_U_minus_A - G_U = airPocketExcess Δp volA Q_A := by
+    rw [h1]
+    simp only [airPocketExcess, Q_A]
+    field_simp [hvolA.ne']
+    ring
+  exact ⟨h1, h2⟩
 
 /-- **Theorem 1C (Weighted Equilibrium Quotient & Competitor Trichotomy).**
     For any admissible air pocket `A` with positive volume `volA > 0`:

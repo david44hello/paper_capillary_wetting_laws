@@ -4,6 +4,9 @@ module
 public import CapillaryWetting.Paper.Statements
 public import CapillaryWetting.Witnesses
 
+#check @CapillaryWetting.Paper.main_theorem_1A_case1_interior_max_laplacian_nonpos
+#print axioms CapillaryWetting.Paper.main_theorem_1A_case1_interior_max_laplacian_nonpos
+
 #check @CapillaryWetting.Paper.main_theorem_1A_overhang_necessity
 #print axioms CapillaryWetting.Paper.main_theorem_1A_overhang_necessity
 
@@ -13,11 +16,20 @@ public import CapillaryWetting.Witnesses
 #check @CapillaryWetting.Paper.main_theorem_1A_wetting_impossibility
 #print axioms CapillaryWetting.Paper.main_theorem_1A_wetting_impossibility
 
+#check @CapillaryWetting.Paper.main_theorem_1A_complete_wetting_limit
+#print axioms CapillaryWetting.Paper.main_theorem_1A_complete_wetting_limit
+
 #check @CapillaryWetting.Paper.main_theorem_1A_conical_pore_sharpness
 #print axioms CapillaryWetting.Paper.main_theorem_1A_conical_pore_sharpness
 
+#check @CapillaryWetting.Paper.main_theorem_1A_conical_pore_3D
+#print axioms CapillaryWetting.Paper.main_theorem_1A_conical_pore_3D
+
 #check @CapillaryWetting.Paper.main_theorem_1B_universal_proj_bound
 #print axioms CapillaryWetting.Paper.main_theorem_1B_universal_proj_bound
+
+#check @CapillaryWetting.Paper.main_theorem_1B_tier2_strictAnti
+#print axioms CapillaryWetting.Paper.main_theorem_1B_tier2_strictAnti
 
 #check @CapillaryWetting.Paper.main_theorem_1B_tier2_pointwise
 #print axioms CapillaryWetting.Paper.main_theorem_1B_tier2_pointwise
@@ -31,11 +43,23 @@ public import CapillaryWetting.Witnesses
 #check @CapillaryWetting.Paper.main_theorem_1C_first_contact_time
 #print axioms CapillaryWetting.Paper.main_theorem_1C_first_contact_time
 
+#check @CapillaryWetting.Paper.main_theorem_1C_first_contact_periodic_2D
+#print axioms CapillaryWetting.Paper.main_theorem_1C_first_contact_periodic_2D
+
 #check @CapillaryWetting.Paper.main_theorem_1C_general_body_ceiling
 #print axioms CapillaryWetting.Paper.main_theorem_1C_general_body_ceiling
 
+#check @CapillaryWetting.Paper.main_theorem_1C_2D_slit_sharpness
+#print axioms CapillaryWetting.Paper.main_theorem_1C_2D_slit_sharpness
+
 #check @CapillaryWetting.Paper.main_theorem_1C_bevelled_ridge_sharpness
 #print axioms CapillaryWetting.Paper.main_theorem_1C_bevelled_ridge_sharpness
+
+#check @CapillaryWetting.Paper.main_theorem_1C_bevelled_ridge_meniscus
+#print axioms CapillaryWetting.Paper.main_theorem_1C_bevelled_ridge_meniscus
+
+#check @CapillaryWetting.Paper.main_theorem_1C_airPocketExcess_eq_potential_diff
+#print axioms CapillaryWetting.Paper.main_theorem_1C_airPocketExcess_eq_potential_diff
 
 #check @CapillaryWetting.Paper.main_theorem_1C_weighted_quotient
 #print axioms CapillaryWetting.Paper.main_theorem_1C_weighted_quotient
@@ -49,6 +73,9 @@ public import CapillaryWetting.Witnesses
 #check @CapillaryWetting.Paper.main_theorem_2B_bregman_calibration
 #print axioms CapillaryWetting.Paper.main_theorem_2B_bregman_calibration
 
+#check @CapillaryWetting.Paper.main_theorem_2B_crit_le_mean
+#print axioms CapillaryWetting.Paper.main_theorem_2B_crit_le_mean
+
 #check @CapillaryWetting.Paper.main_theorem_2C_1D_beltrami_reduction
 #print axioms CapillaryWetting.Paper.main_theorem_2C_1D_beltrami_reduction
 
@@ -61,11 +88,17 @@ public import CapillaryWetting.Witnesses
 #check @CapillaryWetting.Paper.main_theorem_2C_strict_barrier_positivity
 #print axioms CapillaryWetting.Paper.main_theorem_2C_strict_barrier_positivity
 
+#check @CapillaryWetting.Paper.main_theorem_2C_all_path_barrier_positivity
+#print axioms CapillaryWetting.Paper.main_theorem_2C_all_path_barrier_positivity
+
 #check @CapillaryWetting.Paper.main_theorem_2C_uniform_shift_depinning
 #print axioms CapillaryWetting.Paper.main_theorem_2C_uniform_shift_depinning
 
 #check @CapillaryWetting.Paper.main_theorem_2C_log_dimple_upper_bound
 #print axioms CapillaryWetting.Paper.main_theorem_2C_log_dimple_upper_bound
+
+#check @CapillaryWetting.Paper.main_theorem_2C_log_dimple_little_o
+#print axioms CapillaryWetting.Paper.main_theorem_2C_log_dimple_little_o
 
 #check @CapillaryWetting.Paper.main_theorem_3A_vertical_virial
 #print axioms CapillaryWetting.Paper.main_theorem_3A_vertical_virial
@@ -82,6 +115,12 @@ public import CapillaryWetting.Witnesses
 #check @CapillaryWetting.Paper.main_theorem_3B_high_bond_asymptotics
 #print axioms CapillaryWetting.Paper.main_theorem_3B_high_bond_asymptotics
 
+#check @CapillaryWetting.Paper.main_theorem_3B_bond_limit_laws
+#print axioms CapillaryWetting.Paper.main_theorem_3B_bond_limit_laws
+
+#check @CapillaryWetting.Paper.main_theorem_3B_equilibrium_minimizer_sharpened_rate
+#print axioms CapillaryWetting.Paper.main_theorem_3B_equilibrium_minimizer_sharpened_rate
+
 #check @CapillaryWetting.Paper.main_theorem_4A_dirichlet_pressure_stability
 #print axioms CapillaryWetting.Paper.main_theorem_4A_dirichlet_pressure_stability
 
@@ -91,11 +130,17 @@ public import CapillaryWetting.Witnesses
 #check @CapillaryWetting.Paper.main_theorem_4B_duality_and_hydrophobic_ceilings
 #print axioms CapillaryWetting.Paper.main_theorem_4B_duality_and_hydrophobic_ceilings
 
+#check @CapillaryWetting.Paper.main_theorem_4AB_pressure_stable_half_cap
+#print axioms CapillaryWetting.Paper.main_theorem_4AB_pressure_stable_half_cap
+
 #check @CapillaryWetting.Paper.main_theorem_4C_volume_constrained_ceilings
 #print axioms CapillaryWetting.Paper.main_theorem_4C_volume_constrained_ceilings
 
 #check @CapillaryWetting.Paper.main_theorem_5A_bridge_pull_off_virial
 #print axioms CapillaryWetting.Paper.main_theorem_5A_bridge_pull_off_virial
+
+#check @CapillaryWetting.Paper.main_theorem_5A_homogeneous_boundary_sum
+#print axioms CapillaryWetting.Paper.main_theorem_5A_homogeneous_boundary_sum
 
 #check @CapillaryWetting.Paper.main_theorem_5A_origin_shift_invariance
 #print axioms CapillaryWetting.Paper.main_theorem_5A_origin_shift_invariance
@@ -106,6 +151,9 @@ public import CapillaryWetting.Witnesses
 #check @CapillaryWetting.Paper.main_theorem_5B_dirichlet_rayleigh_ceiling
 #print axioms CapillaryWetting.Paper.main_theorem_5B_dirichlet_rayleigh_ceiling
 
+#check @CapillaryWetting.Paper.main_theorem_5B_cylinder_dirichlet_spectral
+#print axioms CapillaryWetting.Paper.main_theorem_5B_cylinder_dirichlet_spectral
+
 #check @CapillaryWetting.Paper.main_theorem_5B_neumann_rayleigh_ceiling
 #print axioms CapillaryWetting.Paper.main_theorem_5B_neumann_rayleigh_ceiling
 
@@ -114,6 +162,12 @@ public import CapillaryWetting.Witnesses
 
 #check @CapillaryWetting.Paper.main_theorem_5C_affine_profile_identity
 #print axioms CapillaryWetting.Paper.main_theorem_5C_affine_profile_identity
+
+#check @CapillaryWetting.Paper.main_theorem_5C_rough_pocket_3D_equilibrium
+#print axioms CapillaryWetting.Paper.main_theorem_5C_rough_pocket_3D_equilibrium
+
+#check @CapillaryWetting.Paper.main_theorem_5C_narrow_stripe_rivulet_profile
+#print axioms CapillaryWetting.Paper.main_theorem_5C_narrow_stripe_rivulet_profile
 
 #check @CapillaryWetting.Paper.main_theorem_5C_escape_mechanisms
 #print axioms CapillaryWetting.Paper.main_theorem_5C_escape_mechanisms
