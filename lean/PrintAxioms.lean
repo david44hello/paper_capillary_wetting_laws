@@ -1,0 +1,128 @@
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
+module
+
+public import CapillaryWetting.Paper.Statements
+public import CapillaryWetting.Witnesses
+
+#check @CapillaryWetting.Paper.main_theorem_1A_overhang_necessity
+#print axioms CapillaryWetting.Paper.main_theorem_1A_overhang_necessity
+
+#check @CapillaryWetting.Paper.main_theorem_1A_zero_pressure
+#print axioms CapillaryWetting.Paper.main_theorem_1A_zero_pressure
+
+#check @CapillaryWetting.Paper.main_theorem_1A_wetting_impossibility
+#print axioms CapillaryWetting.Paper.main_theorem_1A_wetting_impossibility
+
+#check @CapillaryWetting.Paper.main_theorem_1A_conical_pore_sharpness
+#print axioms CapillaryWetting.Paper.main_theorem_1A_conical_pore_sharpness
+
+#check @CapillaryWetting.Paper.main_theorem_1B_universal_proj_bound
+#print axioms CapillaryWetting.Paper.main_theorem_1B_universal_proj_bound
+
+#check @CapillaryWetting.Paper.main_theorem_1B_tier2_pointwise
+#print axioms CapillaryWetting.Paper.main_theorem_1B_tier2_pointwise
+
+#check @CapillaryWetting.Paper.main_theorem_1B_tier2_integrated
+#print axioms CapillaryWetting.Paper.main_theorem_1B_tier2_integrated
+
+#check @CapillaryWetting.Paper.main_theorem_1B_tier3_pointwise
+#print axioms CapillaryWetting.Paper.main_theorem_1B_tier3_pointwise
+
+#check @CapillaryWetting.Paper.main_theorem_1C_first_contact_time
+#print axioms CapillaryWetting.Paper.main_theorem_1C_first_contact_time
+
+#check @CapillaryWetting.Paper.main_theorem_1C_general_body_ceiling
+#print axioms CapillaryWetting.Paper.main_theorem_1C_general_body_ceiling
+
+#check @CapillaryWetting.Paper.main_theorem_1C_bevelled_ridge_sharpness
+#print axioms CapillaryWetting.Paper.main_theorem_1C_bevelled_ridge_sharpness
+
+#check @CapillaryWetting.Paper.main_theorem_1C_weighted_quotient
+#print axioms CapillaryWetting.Paper.main_theorem_1C_weighted_quotient
+
+#check @CapillaryWetting.Paper.main_theorem_2A_vertical_rearrangement
+#print axioms CapillaryWetting.Paper.main_theorem_2A_vertical_rearrangement
+
+#check @CapillaryWetting.Paper.main_theorem_2A_two_wedge_counterexample
+#print axioms CapillaryWetting.Paper.main_theorem_2A_two_wedge_counterexample
+
+#check @CapillaryWetting.Paper.main_theorem_2B_bregman_calibration
+#print axioms CapillaryWetting.Paper.main_theorem_2B_bregman_calibration
+
+#check @CapillaryWetting.Paper.main_theorem_2C_1D_beltrami_reduction
+#print axioms CapillaryWetting.Paper.main_theorem_2C_1D_beltrami_reduction
+
+#check @CapillaryWetting.Paper.main_theorem_2C_minimax_floor
+#print axioms CapillaryWetting.Paper.main_theorem_2C_minimax_floor
+
+#check @CapillaryWetting.Paper.main_theorem_2C_fingering_dominance
+#print axioms CapillaryWetting.Paper.main_theorem_2C_fingering_dominance
+
+#check @CapillaryWetting.Paper.main_theorem_2C_strict_barrier_positivity
+#print axioms CapillaryWetting.Paper.main_theorem_2C_strict_barrier_positivity
+
+#check @CapillaryWetting.Paper.main_theorem_2C_uniform_shift_depinning
+#print axioms CapillaryWetting.Paper.main_theorem_2C_uniform_shift_depinning
+
+#check @CapillaryWetting.Paper.main_theorem_2C_log_dimple_upper_bound
+#print axioms CapillaryWetting.Paper.main_theorem_2C_log_dimple_upper_bound
+
+#check @CapillaryWetting.Paper.main_theorem_3A_vertical_virial
+#print axioms CapillaryWetting.Paper.main_theorem_3A_vertical_virial
+
+#check @CapillaryWetting.Paper.main_theorem_3B_equipartition
+#print axioms CapillaryWetting.Paper.main_theorem_3B_equipartition
+
+#check @CapillaryWetting.Paper.main_theorem_3B_spherical_cap_and_zero_gravity
+#print axioms CapillaryWetting.Paper.main_theorem_3B_spherical_cap_and_zero_gravity
+
+#check @CapillaryWetting.Paper.main_theorem_3B_all_bond_sandwich
+#print axioms CapillaryWetting.Paper.main_theorem_3B_all_bond_sandwich
+
+#check @CapillaryWetting.Paper.main_theorem_3B_high_bond_asymptotics
+#print axioms CapillaryWetting.Paper.main_theorem_3B_high_bond_asymptotics
+
+#check @CapillaryWetting.Paper.main_theorem_4A_dirichlet_pressure_stability
+#print axioms CapillaryWetting.Paper.main_theorem_4A_dirichlet_pressure_stability
+
+#check @CapillaryWetting.Paper.main_theorem_4A_hemisphere_sharpness
+#print axioms CapillaryWetting.Paper.main_theorem_4A_hemisphere_sharpness
+
+#check @CapillaryWetting.Paper.main_theorem_4B_duality_and_hydrophobic_ceilings
+#print axioms CapillaryWetting.Paper.main_theorem_4B_duality_and_hydrophobic_ceilings
+
+#check @CapillaryWetting.Paper.main_theorem_4C_volume_constrained_ceilings
+#print axioms CapillaryWetting.Paper.main_theorem_4C_volume_constrained_ceilings
+
+#check @CapillaryWetting.Paper.main_theorem_5A_bridge_pull_off_virial
+#print axioms CapillaryWetting.Paper.main_theorem_5A_bridge_pull_off_virial
+
+#check @CapillaryWetting.Paper.main_theorem_5A_origin_shift_invariance
+#print axioms CapillaryWetting.Paper.main_theorem_5A_origin_shift_invariance
+
+#check @CapillaryWetting.Paper.main_theorem_5A_homogeneous_repulsion_and_attraction
+#print axioms CapillaryWetting.Paper.main_theorem_5A_homogeneous_repulsion_and_attraction
+
+#check @CapillaryWetting.Paper.main_theorem_5B_dirichlet_rayleigh_ceiling
+#print axioms CapillaryWetting.Paper.main_theorem_5B_dirichlet_rayleigh_ceiling
+
+#check @CapillaryWetting.Paper.main_theorem_5B_neumann_rayleigh_ceiling
+#print axioms CapillaryWetting.Paper.main_theorem_5B_neumann_rayleigh_ceiling
+
+#check @CapillaryWetting.Paper.main_theorem_5C_lateral_and_furmidge
+#print axioms CapillaryWetting.Paper.main_theorem_5C_lateral_and_furmidge
+
+#check @CapillaryWetting.Paper.main_theorem_5C_affine_profile_identity
+#print axioms CapillaryWetting.Paper.main_theorem_5C_affine_profile_identity
+
+#check @CapillaryWetting.Paper.main_theorem_5C_escape_mechanisms
+#print axioms CapillaryWetting.Paper.main_theorem_5C_escape_mechanisms
+
+#check @CapillaryWetting.Paper.main_theorem_5D_periodic_homogenization
+#print axioms CapillaryWetting.Paper.main_theorem_5D_periodic_homogenization
+
+#check @CapillaryWetting.Paper.main_theorem_5D_rough_graph_wenzel
+#print axioms CapillaryWetting.Paper.main_theorem_5D_rough_graph_wenzel
+
+#check @CapillaryWetting.Witnesses.all_input_structures_nonempty
+#print axioms CapillaryWetting.Witnesses.all_input_structures_nonempty
